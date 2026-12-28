@@ -32,6 +32,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -110,6 +111,10 @@ fun BackupScreen(app: SmsortedApp, makeDefault: () -> Unit, back: () -> Unit) {
 
 @Composable
 fun BackupPage(state: BackupState, form: BackupForm, fileName: String?, isDefault: Boolean, actions: BackupActions) =
+    // A phone that falls asleep may stop the work halfway.
+    val view = LocalView.current
+    val busy = state is BackupState.Running
+    DisposableEffect(busy) { view.keepScreenOn = busy; onDispose { view.keepScreenOn = false } }
     PageFrame(stringResource(R.string.backup), actions.back) {
         Column(
             Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 24.dp),

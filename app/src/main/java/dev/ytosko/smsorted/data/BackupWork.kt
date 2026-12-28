@@ -117,29 +117,33 @@ class AndroidSmsWriter(private val context: Context) : SmsWriter {
     private val resolver = context.contentResolver
     private val threads = HashMap<String, Long>()
 
-    override fun insert(sms: Sms): Long? = runCatching {
-        val values = ContentValues().apply {
-            if (sms.address.isNotBlank()) {
-                put(Table.THREAD_ID, threads.getOrPut(sms.address) { Telephony.Threads.getOrCreateThreadId(context, sms.address) })
-                put(Table.ADDRESS, sms.address)
-            }
-            put(Table.BODY, sms.body)
-            put(Table.DATE, sms.date)
-            put(Table.READ, if (sms.read) 1 else 0)
-            // Old messages are not news, so no app should announce them.
-            put(Table.SEEN, 1)
-            put(
-                Table.TYPE,
-                when {
-                    sms.incoming -> Table.MESSAGE_TYPE_INBOX
-                    sms.status == SendStatus.FAILED || sms.status == SendStatus.SENDING -> Table.MESSAGE_TYPE_FAILED
-                    else -> Table.MESSAGE_TYPE_SENT
-                },
-            )
-            if (sms.status == SendStatus.DELIVERED) put(Table.STATUS, Table.STATUS_COMPLETE)
+    override fun insert(sms: Sms): Long? =
+        runCatching { resolver.insert(Table.CONTENT_URI, values(sms))?.let(ContentUris::parseId) }.getOrNull()
+
+    /** One bad message must not cost the other 199, so a refused batch is tried again one by one. */
+    override fun insertAll(messages: List<Sms>): Int =
+        runCatching { resolver.bulkInsert(Table.CONTENT_URI, Array(messages.size) { values(messages[it]) }) }.getOrElse { super.insertAll(messages) }
+
+    private fun values(sms: Sms) = ContentValues().apply {
+        if (sms.address.isNotBlank()) {
+            put(Table.THREAD_ID, threads.getOrPut(sms.address) { Telephony.Threads.getOrCreateThreadId(context, sms.address) })
+            put(Table.ADDRESS, sms.address)
         }
-        resolver.insert(Table.CONTENT_URI, values)?.let(ContentUris::parseId)
-    }.getOrNull()
+        put(Table.BODY, sms.body)
+        put(Table.DATE, sms.date)
+        put(Table.READ, if (sms.read) 1 else 0)
+        // Old messages are not news, so no app should announce them.
+        put(Table.SEEN, 1)
+        put(
+            Table.TYPE,
+            when {
+                sms.incoming -> Table.MESSAGE_TYPE_INBOX
+                sms.status == SendStatus.FAILED || sms.status == SendStatus.SENDING -> Table.MESSAGE_TYPE_FAILED
+                else -> Table.MESSAGE_TYPE_SENT
+            },
+        )
+        if (sms.status == SendStatus.DELIVERED) put(Table.STATUS, Table.STATUS_COMPLETE)
+    }
 
     /** Android shows the message written last as a conversation's newest. Writing the real newest again puts that right for other apps. */
     override fun finish() {

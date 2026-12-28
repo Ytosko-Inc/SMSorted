@@ -182,7 +182,6 @@ class SettingsActions(
 )
 
 const val WEBSITE = "https://smsorted.ytosko.dev"
-const val SOURCE = "https://github.com/Ytosko-Inc/smsorted"
 
 @Composable
 fun SettingsPage(choices: Choices, actions: SettingsActions) = PageFrame(stringResource(R.string.settings), actions.back) {
@@ -225,7 +224,6 @@ fun SettingsPage(choices: Choices, actions: SettingsActions) = PageFrame(stringR
         }
         Card(stringResource(R.string.set_about)) {
             MenuLine(stringResource(R.string.privacy), Icons.shield, stringResource(R.string.privacy_detail)) { actions.link("$WEBSITE/privacy") }
-            MenuLine(stringResource(R.string.source_code), Icons.folder, stringResource(R.string.source_code_detail)) { actions.link(SOURCE) }
             Text(stringResource(R.string.version, BuildConfig.VERSION_NAME), Modifier.padding(20.dp, 10.dp), style = Sms.preview, color = Sms.colors.mute)
         }
     }

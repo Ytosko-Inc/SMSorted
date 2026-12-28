@@ -14,11 +14,13 @@ import java.nio.ByteBuffer
 import java.security.MessageDigest
 
 private const val PAGE = 500
-private const val REPORT_EVERY = 100
+private const val BATCH = 200
 
 /** Puts one old message back on the phone as it was. The id and thread are ignored. Returns the new id, or null if the phone refused it. */
 fun interface SmsWriter {
     fun insert(sms: Sms): Long?
+    /** Many at once, which is far faster. Returns how many the phone accepted. */
+    fun insertAll(messages: List<Sms>): Int = messages.count { insert(it) != null }
     /** Called once after the last message. */
     fun finish() = Unit
 }
@@ -99,7 +101,7 @@ class Backup(
         return Saved(done, labels.size)
     }
 
-    private class Marked(val id: Long, val byHand: Boolean, val label: Label?, val labels: List<Long>)
+    private class Marked(val key: Key, val byHand: Boolean, val label: Label?, val labels: List<Long>)
 
     /**
      * Reads the file twice: once to prove that all of it is genuine, and only then to use it. Wipes the password.
@@ -110,13 +112,21 @@ class Backup(
         val lock = open().use { FileLock.open(it, password) }
         val found = check(open, lock, onStep)
 
-        val here = HashMap<Key, Long>()
-        store.pages { page -> page.forEach { here[it.key()] = it.id } }
+        val here = HashSet<Key>()
+        store.pages { page -> page.forEach { here += it.key() } }
         val labels = HashMap<Long, Long>()
         val marked = mutableListOf<Marked>()
         val conversations = mutableListOf<Entry.Conversation>()
         var date = 0L
         var newLabels = 0; var added = 0; var skipped = 0; var failed = 0
+        val waiting = ArrayList<Sms>(BATCH)
+        fun write() {
+            val accepted = if (waiting.isEmpty()) 0 else writer.insertAll(waiting)
+            added += accepted
+            failed += waiting.size - accepted
+            waiting.clear()
+            onStep(Step.ADDING, added + skipped + failed, found)
+        }
         onStep(Step.ADDING, 0, found)
         open().use { file ->
             read(file, lock) { entry ->
@@ -130,26 +140,25 @@ class Backup(
                     is Entry.Choice -> merge(entry.choice)
                     is Entry.Message -> {
                         val key = entry.sms.key()
-                        var id = here[key]
-                        if (id != null) skipped++ else {
-                            id = writer.insert(entry.sms.settled())
-                            if (id != null) { here[key] = id; added++ } else failed++
-                        }
-                        if (id != null && (entry.byHand || entry.labels.isNotEmpty())) marked += Marked(id, entry.byHand, entry.label, entry.labels)
-                        val done = added + skipped + failed
-                        if (done % REPORT_EVERY == 0 || done == found) onStep(Step.ADDING, done, found)
+                        if (here.add(key)) waiting += entry.sms.settled() else skipped++
+                        if (entry.byHand || entry.labels.isNotEmpty()) marked += Marked(key, entry.byHand, entry.label, entry.labels)
+                        if (waiting.size == BATCH || (waiting.isEmpty() && skipped % BATCH == 0)) write()
                     }
                     is Entry.Conversation -> conversations += entry
                     is Entry.End -> Unit
                 }
             }
         }
+        write()
         if (added > 0) writer.finish()
         // Everything below belongs to messages and conversations our own copy has to know first.
         organizer.indexAll { done, total -> onStep(Step.SORTING, done, total) }
+        val ids = HashMap<Key, Long>()
+        if (marked.isNotEmpty()) store.pages { page -> page.forEach { ids[it.key()] = it.id } }
         marked.forEach { mark ->
-            mark.labels.forEach { number -> labels[number]?.let { organizer.labelMessage(mark.id, it) } }
-            if (mark.byHand && dao.message(mark.id)?.labelByUser == false) organizer.setLabel(mark.id, mark.label, always = false)
+            val id = ids[mark.key] ?: return@forEach
+            mark.labels.forEach { number -> labels[number]?.let { organizer.labelMessage(id, it) } }
+            if (mark.byHand && dao.message(id)?.labelByUser == false) organizer.setLabel(id, mark.label, always = false)
         }
         conversations.forEach { bringBack(it, labels, date) }
         return Restored(added, skipped, newLabels, failed)

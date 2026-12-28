@@ -159,8 +159,6 @@
     <string name="set_about">অ্যাপ সম্পর্কে</string>
     <string name="privacy">গোপনীয়তা</string>
     <string name="privacy_detail">SMSorted ইন্টারনেটে যুক্ত হতে পারে না। এটি আপনার ব্রাউজার খুলবে।</string>
-    <string name="source_code">সোর্স কোড</string>
-    <string name="source_code_detail">এটি কীভাবে কাজ করে নিজেই দেখুন</string>
     <string name="version">ভার্সন %1$s</string>
     <string name="no_labels">এখনো কোনো লেবেল নেই</string>
     <string name="no_labels_more">পরিবার, ভ্রমণ বা যেকোনো কিছুর জন্য একটি বানিয়ে নিন।</string>
