@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+# private planning notes, kept on this computer only
+docs/superpowers/
+docs/store/
+.superpowers/
