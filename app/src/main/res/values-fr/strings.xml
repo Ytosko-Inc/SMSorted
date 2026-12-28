@@ -31,7 +31,7 @@
     <string name="not_default">SMSorted n\'est pas votre appli de SMS en ce moment, les nouveaux messages n\'arriveront donc pas ici.</string>
     <string name="fix_this">Corriger</string>
     <string name="sorting_progress">Tri de vos messages\u00A0: %1$d sur %2$d</string>
-    <string name="cleanup_on">Les codes utilisés sont supprimés après 24 heures.</string>
+    <string name="cleanup_on">Les codes à usage unique sont supprimés après 24 heures.</string>
     <string name="cleanup_off">Les codes restent jusqu\'à ce que vous les supprimiez.</string>
     <string name="cleanup_question">Supprimer les codes après 24 heures\u00A0?</string>
     <string name="cleanup_question_short">Supprimer les codes après 24 heures</string>

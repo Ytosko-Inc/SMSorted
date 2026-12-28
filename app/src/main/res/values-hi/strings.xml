@@ -31,7 +31,7 @@
     <string name="not_default">SMSorted अभी आपका SMS ऐप नहीं है, इसलिए नए मैसेज यहाँ नहीं आएँगे।</string>
     <string name="fix_this">ठीक करें</string>
     <string name="sorting_progress">मैसेज छाँटे जा रहे हैं: %2$d में से %1$d</string>
-    <string name="cleanup_on">इस्तेमाल हुए कोड 24 घंटे बाद डिलीट हो जाते हैं।</string>
+    <string name="cleanup_on">एक बार वाले कोड 24 घंटे बाद डिलीट हो जाते हैं।</string>
     <string name="cleanup_off">जब तक आप डिलीट न करें, कोड बने रहते हैं।</string>
     <string name="cleanup_question">24 घंटे बाद कोड डिलीट कर दें?</string>
     <string name="cleanup_question_short">24 घंटे बाद कोड डिलीट करें</string>

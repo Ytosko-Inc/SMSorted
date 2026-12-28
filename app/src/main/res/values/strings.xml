@@ -32,7 +32,7 @@
     <string name="not_default">SMSorted is not your SMS app right now, so new texts will not arrive here.</string>
     <string name="fix_this">Fix this</string>
     <string name="sorting_progress">Sorting your messages: %1$d of %2$d</string>
-    <string name="cleanup_on">Used codes are deleted after 24 hours.</string>
+    <string name="cleanup_on">One-time codes are deleted after 24 hours.</string>
     <string name="cleanup_off">Codes stay until you delete them.</string>
     <string name="cleanup_question">Delete codes after 24 hours?</string>
     <string name="cleanup_question_short">Delete codes after 24 hours</string>

@@ -11,7 +11,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
-/** Looks for used codes about once an hour, using Android's own scheduler. */
+/** Looks for old one-time codes about once an hour, using Android's own scheduler. */
 class CleanupJob : JobService() {
     private var work: Job? = null
 

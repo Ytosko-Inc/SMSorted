@@ -131,7 +131,7 @@ class MessagingTest {
     @Test fun `the SIM that is shown is the SIM that is used`() {
         val two = listOf(Sim(4, 1, "Red"), Sim(7, 2, "Blue"))
         assertEquals(7, pickSim(two, 7, usual = 4))
-        assertEquals("the old SIM was taken out", 4, pickSim(two, 9, usual = 4))
+        assertEquals("the old SIM was taken out", 7, pickSim(two, 9, usual = 7))
         assertEquals("no usual SIM chosen", 4, pickSim(two, null, usual = -1))
         assertEquals("the phone does not say", 9, pickSim(emptyList(), 9, usual = 4))
     }
@@ -213,7 +213,7 @@ class MessagingTest {
         assertNull(texts.send("+15550100001", "   ")); assertEquals(1, store.messages.size)
     }
 
-    @Test fun `cleanup deletes only used codes, only after a day, only new ones`() = runTest {
+    @Test fun `cleanup deletes only one-time codes, only after a day, only new ones`() = runTest {
         people["+15550100001"] = Person("Mom", null)
         val old = store.add("MYBANK", "111111 is your login code", 1 * hour)
         val code = store.add("MYBANK", "482913 is your login code", 10 * hour)
