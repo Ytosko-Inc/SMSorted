@@ -14,6 +14,7 @@ import dev.ytosko.smsorted.cleanup.CleanupJob
 import dev.ytosko.smsorted.data.AndroidContacts
 import dev.ytosko.smsorted.data.AndroidMessageStore
 import dev.ytosko.smsorted.data.AppDatabase
+import dev.ytosko.smsorted.data.BackupWork
 import dev.ytosko.smsorted.data.Organizer
 import dev.ytosko.smsorted.data.Settings
 import dev.ytosko.smsorted.notify.AndroidNotifier
@@ -42,6 +43,7 @@ class SmsortedApp : Application() {
     val outgoing by lazy {
         OutgoingTexts(store, organizer, AndroidSmsGateway(this) { settings.choices.value.deliveryReports }, System::currentTimeMillis)
     }
+    val backup by lazy { BackupWork(this, store) }
     val progress = MutableStateFlow<SortingProgress?>(null)
 
     val isDefault: Boolean get() = getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_SMS)

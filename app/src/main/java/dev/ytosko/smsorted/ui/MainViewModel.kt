@@ -48,6 +48,7 @@ sealed interface Page {
     data object Archived : Page
     data object Blocked : Page
     data object Choices : Page
+    data object Backup : Page
 }
 
 /** A short message at the bottom, with a way back when the action can be undone. */

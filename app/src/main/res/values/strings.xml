@@ -227,4 +227,70 @@
         <item quantity="one">%1$d old code will be deleted for good.</item>
         <item quantity="other">%1$d old codes will be deleted for good.</item>
     </plurals>
+    <string name="backup">Backup</string>
+    <string name="backup_line">Save or restore a backup</string>
+    <string name="backup_line_detail">Keep a safe copy, or move to a new phone</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_save_text">Puts your messages, labels and choices into one file. You choose where it is kept. Photos and group messages are not included.</string>
+    <string name="backup_restore">Restore a backup</string>
+    <string name="backup_restore_text">Brings back the messages from a backup file. Nothing on this phone is removed, and messages you already have are skipped.</string>
+    <string name="backup_make_password">Make up a password</string>
+    <string name="backup_make_password_text">It locks the file, so nobody else can read your messages. You need it to restore the backup.</string>
+    <string name="backup_password">Password</string>
+    <string name="backup_password_again">Same password again</string>
+    <string name="backup_password_short">Use at least %1$d characters.</string>
+    <string name="backup_password_differs">The two passwords are not the same yet.</string>
+    <string name="backup_warning">Write this password down. If you forget it, nobody can open the backup, not even us.</string>
+    <string name="backup_show">Show</string>
+    <string name="backup_hide">Hide</string>
+    <string name="backup_choose_place">Choose where to save it</string>
+    <string name="backup_choose_file">Choose the backup file</string>
+    <string name="backup_other_file">Choose another file</string>
+    <string name="backup_enter_password">Enter the backup password</string>
+    <string name="backup_enter_password_text">It is the password you made up when you saved this backup.</string>
+    <string name="backup_file">File: %1$s</string>
+    <string name="backup_saving">Saving your backup</string>
+    <string name="backup_restoring">Restoring your backup</string>
+    <string name="backup_step_preparing">Getting ready</string>
+    <string name="backup_step_saving">Saved %1$d of %2$d messages</string>
+    <string name="backup_step_checking">Checking that the file is complete</string>
+    <string name="backup_step_adding">Went through %1$d of %2$d messages</string>
+    <string name="backup_keep_open">You can leave this page. Just do not close SMSorted until this is done.</string>
+    <string name="backup_saved">Your backup is saved</string>
+    <string name="backup_saved_more">Keep the file and its password somewhere safe.</string>
+    <string name="backup_restored">Your backup is restored</string>
+    <string name="backup_save_failed">The backup was not saved</string>
+    <string name="backup_save_failed_more">Check that there is enough free space, or choose another place. Then try again.</string>
+    <string name="backup_restore_failed">The restore did not finish</string>
+    <string name="backup_restore_failed_more">You can safely try again. Messages that were already added are skipped.</string>
+    <string name="backup_wrong_password">That password is not right</string>
+    <string name="backup_wrong_password_more">Nothing was changed. Check capital letters and spaces, then try again.</string>
+    <string name="backup_damaged">This file is damaged</string>
+    <string name="backup_damaged_more">Part of it is missing or changed, so nothing was restored. Copy the file again, or use another backup.</string>
+    <string name="backup_not_ours">This is not an SMSorted backup</string>
+    <string name="backup_not_ours_more">Choose the file you saved from SMSorted. Its name usually ends in .smsorted.</string>
+    <string name="backup_too_new">This backup is from a newer SMSorted</string>
+    <string name="backup_too_new_more">Update SMSorted on this phone, then try again.</string>
+    <string name="backup_not_default">SMSorted has to be your SMS app before it can save or restore messages.</string>
+    <string name="backup_try_again">Try again</string>
+    <plurals name="backup_saved_count">
+        <item quantity="one">%1$d message is in the file.</item>
+        <item quantity="other">%1$d messages are in the file.</item>
+    </plurals>
+    <plurals name="backup_added">
+        <item quantity="one">%1$d message was added.</item>
+        <item quantity="other">%1$d messages were added.</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%1$d was already on this phone.</item>
+        <item quantity="other">%1$d were already on this phone.</item>
+    </plurals>
+    <plurals name="backup_labels">
+        <item quantity="one">%1$d label was added.</item>
+        <item quantity="other">%1$d labels were added.</item>
+    </plurals>
+    <plurals name="backup_not_added">
+        <item quantity="one">%1$d message could not be added. You can try again.</item>
+        <item quantity="other">%1$d messages could not be added. You can try again.</item>
+    </plurals>
 </resources>

@@ -380,6 +380,7 @@ private fun DetailPane(
             val saved by remember { vm.dao.choices() }.collectAsStateWithLifecycle(emptyList())
             ChoicesPage(saved, vm::forgetChoice, vm::back)
         }
+        Page.Backup -> BackupScreen(vm.app, outside.makeDefault, vm::back)
         Page.Archived, Page.Blocked -> {
             val blocked = page == Page.Blocked
             val rows by remember(page) { if (blocked) vm.dao.blocked() else vm.dao.archived() }.collectAsStateWithLifecycle(emptyList())
