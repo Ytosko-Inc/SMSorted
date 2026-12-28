@@ -31,5 +31,15 @@ class CleanupTest {
         for (text in listOf("Your verification code is 482913", "Your OTP is 5527", "Enter 318604 to sign in", "Your login code: K7P-4QX"))
             assertTrue(text, may(text))
     }
+    @Test fun `in every language, codes people keep using are never deleted`() {
+        for (text in listOf("আপনার মেম্বার কোড 482913", "Su código de socio es 482913", "Votre code adhérent est 482913", "आपका सदस्य कोड 482913 है", "Votre code secret est 4829", "Tu código de acceso al gimnasio es 4829"))
+            assertFalse(text, may(text))
+    }
+
+    @Test fun `in every language, clear one-time codes may go`() {
+        for (text in listOf("আপনার ওটিপি ৪৮২৯১৩", "Tu código de verificación es 482913", "Votre code de vérification est 482913", "आपका ओटीपी 482913 है"))
+            assertTrue(text, may(text))
+    }
+
     @Test fun `a label without a findable code is kept`() = assertFalse(may("Your code is on its way"))
 }
