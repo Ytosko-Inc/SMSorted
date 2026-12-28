@@ -158,7 +158,7 @@
     <string name="emergency_alerts">Emergency alerts</string>
     <string name="emergency_alerts_detail">Handled by your phone, not by SMSorted</string>
     <string name="set_about">About</string>
-    <string name="privacy">Privacy</string>
+    <string name="privacy">Privacy policy</string>
     <string name="privacy_detail">SMSorted cannot connect to the internet. This opens your browser.</string>
     <string name="version">Version %1$s</string>
     <string name="no_labels">No labels yet</string>
@@ -205,11 +205,11 @@
     <string name="welcome_private">It stays on your phone</string>
     <string name="welcome_private_more">SMSorted cannot connect to the internet. Your messages only go to the people you send them to.</string>
     <string name="setup_title">Let\'s get you ready</string>
-    <string name="setup_text">Your old messages are already waiting. Nothing gets lost.</string>
+    <string name="setup_text">SMSorted reads and sorts your texts on this phone, and sends the ones you write. Your old messages stay.</string>
     <string name="step_default">Make SMSorted your SMS app</string>
     <string name="step_default_why">Choose SMSorted in the list, then Set as default</string>
     <string name="step_contacts">Show names</string>
-    <string name="step_contacts_why">So you see Mom, not a number</string>
+    <string name="step_contacts_why">It reads your contacts, so you see Mom and not a number</string>
     <string name="step_notifications">Turn on notifications</string>
     <string name="step_notifications_why">So you know when a text arrives</string>
     <string name="make_default">Make SMSorted my SMS app</string>

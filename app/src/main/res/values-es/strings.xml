@@ -157,7 +157,7 @@
     <string name="emergency_alerts">Alertas de emergencia</string>
     <string name="emergency_alerts_detail">Las gestiona tu teléfono, no SMSorted</string>
     <string name="set_about">Acerca de</string>
-    <string name="privacy">Privacidad</string>
+    <string name="privacy">Política de privacidad</string>
     <string name="privacy_detail">SMSorted no puede conectarse a internet. Esto abre tu navegador.</string>
     <string name="version">Versión %1$s</string>
     <string name="no_labels">Aún no hay etiquetas</string>
@@ -204,11 +204,11 @@
     <string name="welcome_private">Todo se queda en tu teléfono</string>
     <string name="welcome_private_more">SMSorted no puede conectarse a internet. Tus mensajes solo llegan a las personas a las que se los envías.</string>
     <string name="setup_title">Vamos a prepararlo todo</string>
-    <string name="setup_text">Tus mensajes de siempre ya están aquí. No se pierde nada.</string>
+    <string name="setup_text">SMSorted lee y ordena tus mensajes en este teléfono, y envía los que escribes. Tus mensajes anteriores se quedan.</string>
     <string name="step_default">Usa SMSorted como tu app de SMS</string>
     <string name="step_default_why">Elige SMSorted en la lista y toca Establecer como predeterminado</string>
     <string name="step_contacts">Mostrar nombres</string>
-    <string name="step_contacts_why">Para que veas Mamá y no un número</string>
+    <string name="step_contacts_why">Lee tus contactos, para que veas Mamá y no un número</string>
     <string name="step_notifications">Activar notificaciones</string>
     <string name="step_notifications_why">Para que sepas cuándo llega un mensaje</string>
     <string name="make_default">Usar SMSorted para mis SMS</string>

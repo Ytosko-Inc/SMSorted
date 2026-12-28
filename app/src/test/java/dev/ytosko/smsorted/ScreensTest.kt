@@ -142,7 +142,7 @@ class ScreensTest {
     }
 
     private fun setup(isDefault: Boolean) = show {
-        WelcomeScreen(SetupState(isDefault, false, false, fromGoogleMessages = !isDefault), SetupActions({ events += "default" }, { events += "contacts" }, {}, { events += "finish" }), startPage = 3)
+        WelcomeScreen(SetupState(isDefault, false, false, fromGoogleMessages = !isDefault), SetupActions({ events += "default" }, { events += "contacts" }, {}, { events += "finish" }, { events += "privacy" }), startPage = 3)
     }
 
     @Test fun `setup asks to be the SMS app first and warns about RCS`() {
@@ -150,6 +150,13 @@ class ScreensTest {
         screen.onNodeWithText("Make SMSorted my SMS app").assertHasClickAction().performClick()
         assertEquals(listOf("default"), events)
         screen.onNodeWithText("RCS chats", substring = true).assertExists()
+    }
+
+    @Test fun `setup says what is read before asking, and links the privacy policy`() {
+        setup(isDefault = false)
+        screen.onNodeWithText("SMSorted reads and sorts your texts on this phone", substring = true).assertIsDisplayed()
+        screen.onNodeWithText("Privacy policy").performClick()
+        assertEquals(listOf("privacy"), events)
     }
 
     @Test fun `once it is the SMS app, reading can start`() {

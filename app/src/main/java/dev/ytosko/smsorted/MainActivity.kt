@@ -35,6 +35,7 @@ import dev.ytosko.smsorted.ui.Page
 import dev.ytosko.smsorted.ui.SetupActions
 import dev.ytosko.smsorted.ui.SetupState
 import dev.ytosko.smsorted.ui.SmsTheme
+import dev.ytosko.smsorted.ui.WEBSITE
 import dev.ytosko.smsorted.ui.WelcomeScreen
 import java.util.Locale
 
@@ -80,6 +81,7 @@ class MainActivity : ComponentActivity() {
                             ::becomeDefault, { askOne.launch(Manifest.permission.READ_CONTACTS) },
                             { if (Build.VERSION.SDK_INT >= 33) askOne.launch(Manifest.permission.POST_NOTIFICATIONS) else outside.notifications() },
                             { app.settings.change { it.copy(welcomed = true) } },
+                            { outside.link("$WEBSITE/privacy/") },
                         ),
                     )
                 }

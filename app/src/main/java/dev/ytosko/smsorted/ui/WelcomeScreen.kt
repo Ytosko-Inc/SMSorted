@@ -1,5 +1,6 @@
 package dev.ytosko.smsorted.ui
 
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -74,7 +75,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 data class SetupState(val isDefault: Boolean, val contacts: Boolean, val notifications: Boolean, val fromGoogleMessages: Boolean)
-class SetupActions(val makeDefault: () -> Unit, val contacts: () -> Unit, val notifications: () -> Unit, val finish: () -> Unit)
+class SetupActions(val makeDefault: () -> Unit, val contacts: () -> Unit, val notifications: () -> Unit, val finish: () -> Unit, val privacy: () -> Unit)
 
 private const val SETUP = 3
 
@@ -270,6 +271,9 @@ private fun Setup(state: SetupState, actions: SetupActions) {
                     Icon(Icons.warning, null, Modifier.size(20.dp), c.onWarn)
                     Text(stringResource(R.string.rcs_note), style = Sms.preview, color = c.onWarn)
                 }
+            }
+            Box(Modifier.align(Alignment.CenterHorizontally).defaultMinSize(minHeight = 48.dp).clip(CircleShape).press(onClick = actions.privacy).padding(horizontal = 16.dp), Alignment.Center) {
+                Text(stringResource(R.string.privacy), style = Sms.preview, color = c.accent)
             }
         }
     }

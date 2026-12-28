@@ -131,6 +131,8 @@ GitHub runs the same checks on every push and pull request.
 
 You sign with your own key. An app signed with a different key cannot update an installed copy, so keep your key safe and backed up.
 
+**On Windows, for Google Play:** `powershell -ExecutionPolicy Bypass -File tools\make-upload-file.ps1` makes your key the first time, checks the permissions, builds the bundle and signs it. You type the password yourself.
+
 **With Android Studio:** choose Build, then Generate Signed App Bundle or APK, and follow the steps.
 
 **From the command line:**

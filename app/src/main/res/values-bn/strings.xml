@@ -157,7 +157,7 @@
     <string name="emergency_alerts">জরুরি সতর্কতা</string>
     <string name="emergency_alerts_detail">এটি আপনার ফোন সামলায়, SMSorted নয়</string>
     <string name="set_about">অ্যাপ সম্পর্কে</string>
-    <string name="privacy">গোপনীয়তা</string>
+    <string name="privacy">গোপনীয়তা নীতি</string>
     <string name="privacy_detail">SMSorted ইন্টারনেটে যুক্ত হতে পারে না। এটি আপনার ব্রাউজার খুলবে।</string>
     <string name="version">ভার্সন %1$s</string>
     <string name="no_labels">এখনো কোনো লেবেল নেই</string>
@@ -204,11 +204,11 @@
     <string name="welcome_private">সব আপনার ফোনেই থাকে</string>
     <string name="welcome_private_more">SMSorted ইন্টারনেটে যুক্ত হতে পারে না। আপনি যাকে পাঠান, মেসেজ শুধু তার কাছেই যায়।</string>
     <string name="setup_title">চলুন শুরু করি</string>
-    <string name="setup_text">আপনার পুরোনো মেসেজ আগে থেকেই আছে। কিছুই হারাবে না।</string>
+    <string name="setup_text">SMSorted এই ফোনেই আপনার মেসেজ পড়ে ও গুছিয়ে রাখে, আর আপনার লেখা মেসেজ পাঠায়। পুরোনো মেসেজ থেকে যায়।</string>
     <string name="step_default_why">তালিকায় SMSorted বেছে নিন, তারপর ডিফল্ট হিসেবে রাখুন চাপুন</string>
     <string name="step_default">SMSorted কে আপনার এসএমএস অ্যাপ বানান</string>
     <string name="step_contacts">নাম দেখান</string>
-    <string name="step_contacts_why">যাতে নম্বর নয়, মা লেখা দেখেন</string>
+    <string name="step_contacts_why">আপনার কন্টাক্ট পড়ে, যাতে নম্বর নয়, মা লেখা দেখেন</string>
     <string name="step_notifications">নোটিফিকেশন চালু করুন</string>
     <string name="step_notifications_why">যাতে মেসেজ এলে জানতে পারেন</string>
     <string name="make_default">SMSorted কে আমার এসএমএস অ্যাপ বানান</string>

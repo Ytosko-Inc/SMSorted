@@ -157,7 +157,7 @@
     <string name="emergency_alerts">इमरजेंसी अलर्ट</string>
     <string name="emergency_alerts_detail">इन्हें आपका फ़ोन संभालता है, SMSorted नहीं</string>
     <string name="set_about">ऐप के बारे में</string>
-    <string name="privacy">प्राइवेसी</string>
+    <string name="privacy">प्राइवेसी पॉलिसी</string>
     <string name="privacy_detail">SMSorted इंटरनेट से नहीं जुड़ सकता। यह आपका ब्राउज़र खोलेगा।</string>
     <string name="version">वर्शन %1$s</string>
     <string name="no_labels">अभी कोई लेबल नहीं है</string>
@@ -204,11 +204,11 @@
     <string name="welcome_private">सब कुछ आपके फ़ोन में ही</string>
     <string name="welcome_private_more">SMSorted इंटरनेट से नहीं जुड़ सकता। आपके मैसेज सिर्फ़ उन्हीं को जाते हैं जिन्हें आप भेजते हैं।</string>
     <string name="setup_title">चलिए, शुरू करते हैं</string>
-    <string name="setup_text">आपके पुराने मैसेज पहले से यहाँ हैं। कुछ भी नहीं खोएगा।</string>
+    <string name="setup_text">SMSorted इसी फ़ोन पर आपके मैसेज पढ़ता और छाँटता है, और आपके लिखे मैसेज भेजता है। पुराने मैसेज बने रहते हैं।</string>
     <string name="step_default">SMSorted को अपना SMS ऐप बनाएँ</string>
     <string name="step_default_why">लिस्ट में SMSorted चुनें, फिर डिफ़ॉल्ट के रूप में सेट करें</string>
     <string name="step_contacts">नाम दिखाएँ</string>
-    <string name="step_contacts_why">ताकि नंबर नहीं, मम्मी लिखा दिखे</string>
+    <string name="step_contacts_why">यह आपके कॉन्टैक्ट पढ़ता है, ताकि नंबर नहीं, मम्मी लिखा दिखे</string>
     <string name="step_notifications">नोटिफ़िकेशन चालू करें</string>
     <string name="step_notifications_why">ताकि मैसेज आते ही पता चले</string>
     <string name="make_default">SMSorted को मेरा SMS ऐप बनाएँ</string>

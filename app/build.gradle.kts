@@ -18,6 +18,8 @@ android {
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    // Libraries bring texts in many more languages. Only these are really translated.
+    androidResources { localeFilters += listOf("en", "bn", "es", "fr", "hi") }
     buildTypes {
         release {
             isMinifyEnabled = true
