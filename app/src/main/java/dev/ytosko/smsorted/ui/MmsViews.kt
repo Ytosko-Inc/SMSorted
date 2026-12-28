@@ -107,7 +107,7 @@ private fun Picture(attachment: Attachment, hold: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val picture = rememberPicture(MmsStore.partUri(attachment.id).toString(), 1000)
-    val ratio = picture?.let { (it.width.toFloat() / it.height).coerceIn(0.5f, 2.5f) } ?: 1f
+    val ratio = picture?.let { (it.width.toFloat() / it.height).coerceIn(0.8f, 2.5f) } ?: 1f
     Box(
         Modifier.widthIn(max = 260.dp).fillMaxWidth().aspectRatio(ratio).clip(RoundedCornerShape(12.dp)).background(Sms.colors.selected)
             .tapOrHold(hold) { scope.launch { open(context, attachment) } },
