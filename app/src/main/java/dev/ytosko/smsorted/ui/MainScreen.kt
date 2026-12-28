@@ -68,6 +68,7 @@ import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.ListRow
 import dev.ytosko.smsorted.data.MessageRow
 import dev.ytosko.smsorted.data.ThreadRow
+import dev.ytosko.smsorted.data.isGroup
 import dev.ytosko.smsorted.notify.copyCode
 import dev.ytosko.smsorted.sorting.Label
 import dev.ytosko.smsorted.sorting.Section
@@ -118,7 +119,7 @@ fun MainScreen(vm: MainViewModel, isDefault: Boolean, outside: Outside) {
     val confirmBlock = { thread: ThreadRow ->
         if (thread.blocked) vm.block(thread.threadId, thread.address, false)
         else prompt = Prompt.Confirm(
-            R.string.block_q, context.getString(if (senderType(thread.address) == SenderType.NAME) R.string.block_name_text else R.string.block_number_text, thread.title), R.string.block,
+            R.string.block_q, context.getString(if (isGroup(thread.address) || senderType(thread.address) == SenderType.NAME) R.string.block_name_text else R.string.block_number_text, thread.title), R.string.block,
         ) { vm.pages.removeAll { it is Page.Conversation }; vm.block(thread.threadId, thread.address, true) }
     }
 
@@ -175,7 +176,7 @@ fun MainScreen(vm: MainViewModel, isDefault: Boolean, outside: Outside) {
         is Prompt.Message -> MessageSheet(
             p.message, p.message.address,
             MessageMenuActions(
-                copy = { copy(p.message.body, false) }, forward = { vm.open(Page.NewMessage(text = p.message.body)) },
+                copy = { copy(p.message.body, false) }, forward = { vm.open(Page.NewMessage(text = p.message.body, photo = p.message.pictureUri())) },
                 setLabel = { label, always -> vm.setLabel(p.message, label, always) },
                 addLabel = { prompt = Prompt.PickLabel { vm.addMessageToLabel(p.message.id, it) } }, report = { outside.report(p.message) },
                 delete = { prompt = Prompt.Confirm(R.string.delete_message_q, context.getString(R.string.delete_message_text), R.string.delete) { vm.deleteMessage(p.message.id) } },
@@ -347,11 +348,12 @@ private fun DetailPane(
                         copy = { copy(it, true) }, hold = { ask(Prompt.Message(it)) },
                         openLink = { url, risky -> if (risky) ask(Prompt.Confirm(R.string.open_link_q, context.getString(R.string.open_link_text, url), R.string.open_anyway) { outside.link(url) }) else outside.link(url) },
                         block = { confirmBlock(t) }, trust = { vm.trust(t.threadId) }, loadMore = { if (messages.size >= limit) limit += 120 }, draft = { vm.saveDraft(t.threadId, it) },
+                        sendPhoto = { text, photo -> vm.send(t.address, text, photo) },
                     ),
                 )
             }
         }
-        is Page.NewMessage -> NewMessagePage(page, vm::back) { to, text -> vm.send(to, text) { vm.back(); vm.open(Page.Conversation(it)) } }
+        is Page.NewMessage -> NewMessagePage(page, vm::back) { to, text, photo -> vm.send(to, text, photo) { vm.back(); vm.open(Page.Conversation(it)) } }
         Page.Search -> {
             val query by vm.query.collectAsStateWithLifecycle()
             val found by vm.found.collectAsStateWithLifecycle()

@@ -111,11 +111,11 @@ fun BackupScreen(app: SmsortedApp, makeDefault: () -> Unit, back: () -> Unit) {
 
 @Composable
 fun BackupPage(state: BackupState, form: BackupForm, fileName: String?, isDefault: Boolean, actions: BackupActions) =
-    // A phone that falls asleep may stop the work halfway.
-    val view = LocalView.current
-    val busy = state is BackupState.Running
-    DisposableEffect(busy) { view.keepScreenOn = busy; onDispose { view.keepScreenOn = false } }
     PageFrame(stringResource(R.string.backup), actions.back) {
+        // A phone that falls asleep may stop the work halfway.
+        val view = LocalView.current
+        val busy = state is BackupState.Running
+        DisposableEffect(busy) { view.keepScreenOn = busy; onDispose { view.keepScreenOn = false } }
         Column(
             Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 24.dp),
             Arrangement.spacedBy(12.dp),

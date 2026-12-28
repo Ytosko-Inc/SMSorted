@@ -12,7 +12,10 @@ import dev.ytosko.smsorted.cleanup.CodeCleanup
 import dev.ytosko.smsorted.data.ListRow
 import dev.ytosko.smsorted.data.MessageRow
 import dev.ytosko.smsorted.data.UserLabel
+import dev.ytosko.smsorted.data.isGroup
 import dev.ytosko.smsorted.notify.AndroidNotifier
+import dev.ytosko.smsorted.sms.mms.Photo
+import dev.ytosko.smsorted.sms.mms.isWaiting
 import dev.ytosko.smsorted.sorting.Label
 import dev.ytosko.smsorted.sorting.Section
 import dev.ytosko.smsorted.sorting.SenderType
@@ -41,7 +44,7 @@ sealed interface Tab {
 sealed interface Page {
     data object Lists : Page
     data class Conversation(val threadId: Long, val messageId: Long? = null) : Page
-    data class NewMessage(val to: String = "", val text: String = "") : Page
+    data class NewMessage(val to: String = "", val text: String = "", val photo: String? = null) : Page
     data object Search : Page
     data object Settings : Page
     data object Labels : Page
@@ -146,7 +149,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Numbers use the phone's own block list, which also covers calls. Businesses are silenced here instead. */
     fun block(threadId: Long, address: String, blocked: Boolean) = act {
-        if (senderType(address) != SenderType.NAME) SystemBlockList(app).set(address, blocked)
+        if (!isGroup(address) && senderType(address) != SenderType.NAME) SystemBlockList(app).set(address, blocked)
         organizer.setBlocked(threadId, blocked)
         tell(Notice(if (blocked) R.string.blocked_notice else R.string.unblocked_notice))
     }
@@ -177,12 +180,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun forgetChoice(address: String) = act { organizer.forgetChoice(address) }
 
-    fun send(address: String, text: String, then: (Long) -> Unit = {}) = act {
-        val id = app.outgoing.send(address, text) ?: return@act
+    fun send(address: String, text: String, photo: Photo? = null, then: (Long) -> Unit = {}) = act {
+        val id = try {
+            app.outgoing.send(address, text, photo)
+        } catch (_: Exception) {
+            // The phone's storage refused it, for example because another app is the SMS app now.
+            return@act tell(Notice(R.string.mms_not_sent))
+        } ?: return@act
         organizer.message(id)?.let { row -> viewModelScope.launch { then(row.threadId) } }
     }
 
-    fun retry(id: Long) = act { app.outgoing.retry(id) }
+    fun retry(id: Long) = act { if (organizer.message(id)?.isWaiting == true) app.incomingMms.retry(id) else app.outgoing.retry(id) }
     fun saveDraft(threadId: Long, text: String) = act { dao.setDraft(threadId, text) }
 
     fun setCleanup(on: Boolean) {

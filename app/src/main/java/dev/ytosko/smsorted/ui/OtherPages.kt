@@ -55,11 +55,15 @@ import androidx.compose.ui.unit.dp
 import dev.ytosko.smsorted.BuildConfig
 import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.Choices
+import dev.ytosko.smsorted.data.GROUP_SEPARATOR
 import dev.ytosko.smsorted.data.ListRow
 import dev.ytosko.smsorted.data.Look
 import dev.ytosko.smsorted.data.SenderChoice
 import dev.ytosko.smsorted.data.ThreadRow
 import dev.ytosko.smsorted.data.UserLabel
+import dev.ytosko.smsorted.data.members
+import dev.ytosko.smsorted.sms.mms.Photo
+import dev.ytosko.smsorted.sms.mms.words
 import dev.ytosko.smsorted.sorting.Section
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -81,7 +85,7 @@ private fun Card(title: String? = null, content: @Composable () -> Unit) = Colum
 }
 
 @Composable
-private fun Field(value: String, change: (String) -> Unit, hint: String, modifier: Modifier = Modifier, keyboard: KeyboardOptions = KeyboardOptions.Default, end: @Composable RowScope.() -> Unit = {}) {
+internal fun Field(value: String, change: (String) -> Unit, hint: String, modifier: Modifier = Modifier, keyboard: KeyboardOptions = KeyboardOptions.Default, end: @Composable RowScope.() -> Unit = {}) {
     val c = Sms.colors
     BasicTextField(
         value, change, modifier.fillMaxWidth().semantics { contentDescription = hint }, singleLine = true, textStyle = Sms.name.copy(color = c.ink),
@@ -115,8 +119,9 @@ fun SearchPage(query: String, found: List<ListRow>, search: (String) -> Unit, op
                             Text(shortTime(context, row.message.date), style = Sms.small, color = Sms.colors.mute)
                         }
                         // Start close to the match, so the reason it was found is visible.
-                        val at = row.message.body.indexOf(query.trim(), ignoreCase = true)
-                        Text(if (at > 40) "..." + row.message.body.substring(at - 25) else row.message.body, style = Sms.preview, color = Sms.colors.mute, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        val words = row.message.words(context)
+                        val at = words.indexOf(query.trim(), ignoreCase = true)
+                        Text(if (at > 40) "..." + words.substring(at - 25) else words, style = Sms.preview, color = Sms.colors.mute, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -124,55 +129,18 @@ fun SearchPage(query: String, found: List<ListRow>, search: (String) -> Unit, op
     }
 }
 
-data class PhoneEntry(val name: String, val number: String, val photo: String?)
-
-private fun contacts(context: Context, text: String): List<PhoneEntry> {
-    if (context.checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return emptyList()
-    val uri = if (text.isBlank()) Phone.CONTENT_URI else Phone.CONTENT_FILTER_URI.buildUpon().appendPath(text).build()
-    val order = if (text.isBlank()) "${Phone.STARRED} DESC, ${Phone.DISPLAY_NAME_PRIMARY} COLLATE NOCASE" else null
-    return context.contentResolver.query(uri, arrayOf(Phone.DISPLAY_NAME_PRIMARY, Phone.NUMBER, Phone.PHOTO_THUMBNAIL_URI), null, null, order)?.use { c ->
-        buildList { while (c.moveToNext() && size < 300) add(PhoneEntry(c.getString(0).orEmpty(), c.getString(1).orEmpty(), c.getString(2))) }
-    }.orEmpty().distinctBy { it.name to it.number.filter(Char::isDigit).takeLast(8) }
-}
-
-fun looksLikeNumber(text: String) = text.count(Char::isDigit) >= 3 && text.all { it.isDigit() || it in "+-() *#." }
-
 @Composable
-fun NewMessagePage(start: Page.NewMessage, back: () -> Unit, send: (String, String) -> Unit) {
-    val context = LocalContext.current
-    val focus = remember { FocusRequester() }
-    var typed by remember { mutableStateOf("") }
-    var to by remember { mutableStateOf(start.to.takeIf(String::isNotBlank)?.let { PhoneEntry(it, it, null) }) }
+fun NewMessagePage(start: Page.NewMessage, back: () -> Unit, send: (String, String, Photo?) -> Unit) {
+    var to by remember { mutableStateOf(members(start.to).map { PhoneEntry(it, it, null) }) }
     var text by remember { mutableStateOf(start.text) }
-    var entries by remember { mutableStateOf(emptyList<PhoneEntry>()) }
-    LaunchedEffect(typed) { entries = withContext(Dispatchers.IO) { contacts(context, typed) } }
-    LaunchedEffect(to) { if (to == null) focus.requestFocus() }
-    fun choose(entry: PhoneEntry) { to = entry; typed = "" }
-
+    val photo = rememberPhotoChoice(Unit, start.photo)
     Column(Modifier.fillMaxSize().background(Sms.colors.ground).navigationBarsPadding().imePadding()) {
         Box(Modifier.weight(1f)) {
-            PageFrame(stringResource(R.string.new_message), back) {
-                val chosen = to
-                if (chosen != null) Row(Modifier.padding(horizontal = 12.dp).clip(CircleShape).background(Sms.colors.soft).padding(start = 16.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
-                    Column { Text(chosen.name, style = Sms.name.strong(), color = Sms.colors.onSoft); if (chosen.name != chosen.number) Text(chosen.number, style = Sms.small, color = Sms.colors.onSoft) }
-                    RoundIcon(Icons.close, stringResource(R.string.remove), tint = Sms.colors.onSoft) { to = null }
-                } else {
-                    Field(typed, { typed = it }, stringResource(R.string.to_hint), Modifier.padding(horizontal = 12.dp).focusRequester(focus), KeyboardOptions(keyboardType = KeyboardType.Text, imeAction = ImeAction.Next))
-                    LazyColumn(contentPadding = PaddingValues(12.dp)) {
-                        if (looksLikeNumber(typed)) item(key = "typed") {
-                            MenuLine(stringResource(R.string.send_to, typed), Icons.phone) { choose(PhoneEntry(typed.trim(), typed.trim(), null)) }
-                        }
-                        items(entries, key = { it.name + it.number }) { e ->
-                            Row(Modifier.animateItem().fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable { choose(e) }.padding(10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-                                Avatar(ThreadRow(0, e.number, e.name, e.photo, Section.PERSONAL, false))
-                                Column { Text(e.name, style = Sms.name); Text(e.number, style = Sms.preview, color = Sms.colors.mute) }
-                            }
-                        }
-                    }
-                }
-            }
+            PageFrame(stringResource(R.string.new_message), back) { Recipients(to) { to = it } }
         }
-        TextBox(text, { text = it }, stringResource(R.string.text_message), enabled = to != null) { to?.let { send(it.number, text) } }
+        TextBox(text, { text = it }, stringResource(R.string.text_message), enabled = to.isNotEmpty(), photo = photo, mms = to.size > 1) {
+            send(to.joinToString(GROUP_SEPARATOR) { it.number }, text, photo.ready)
+        }
     }
 }
 

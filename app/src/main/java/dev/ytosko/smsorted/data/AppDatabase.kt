@@ -10,6 +10,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverter
+import androidx.room.TypeConverters
 import androidx.room.Upsert
 import dev.ytosko.smsorted.sorting.Label
 import dev.ytosko.smsorted.sorting.Section
@@ -33,6 +35,7 @@ data class MessageRow(
     val labelByUser: Boolean = false,
     /** Parts of a long text still waiting for the network's answer. */
     val partsLeft: Int = 0,
+    val attachments: List<Attachment> = emptyList(),
 )
 
 @Entity(tableName = "thread")
@@ -88,7 +91,7 @@ private const val COLUMNS = """
     t.blocked t_blocked, t.trusted t_trusted, t.draft t_draft,
     m.id m_id, m.threadId m_threadId, m.address m_address, m.body m_body, m.date m_date, m.incoming m_incoming,
     m.read m_read, m.status m_status, m.label m_label, m.suspicious m_suspicious, m.code m_code,
-    m.labelByUser m_labelByUser, m.partsLeft m_partsLeft"""
+    m.labelByUser m_labelByUser, m.partsLeft m_partsLeft, m.attachments m_attachments"""
 private const val NEWEST = "SELECT id FROM message WHERE threadId = t.threadId"
 private const val UNREAD = "SELECT COUNT(*) FROM message u WHERE u.threadId = t.threadId AND u.incoming = 1 AND u.read = 0"
 private const val NOT_IN_FOLDER =
@@ -172,10 +175,22 @@ interface MessageDao {
     @Query("DELETE FROM sender_choice WHERE address = :address") suspend fun deleteChoice(address: String)
 }
 
+class AttachmentText {
+    @TypeConverter fun write(all: List<Attachment>): String =
+        all.joinToString("\n") { "${it.id}\t${it.type.replace(breaks, " ")}\t${it.name.replace(breaks, " ")}" }
+
+    @TypeConverter fun read(text: String): List<Attachment> = text.lines().mapNotNull { line ->
+        line.split('\t').takeIf { it.size == 3 }?.let { (id, type, name) -> Attachment(id.toLong(), type, name) }
+    }
+
+    private companion object { val breaks = Regex("[\\t\\r\\n]") }
+}
+
 @Database(
     entities = [MessageRow::class, ThreadRow::class, UserLabel::class, ThreadLabel::class, MessageLabel::class, SenderChoice::class],
     version = 1, exportSchema = false,
 )
+@TypeConverters(AttachmentText::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): MessageDao
     abstract fun backupDao(): BackupDao

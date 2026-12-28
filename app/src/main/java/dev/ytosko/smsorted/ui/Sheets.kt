@@ -49,6 +49,7 @@ import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.MessageRow
 import dev.ytosko.smsorted.data.ThreadRow
 import dev.ytosko.smsorted.data.UserLabel
+import dev.ytosko.smsorted.data.isGroup
 import dev.ytosko.smsorted.sorting.Label
 import dev.ytosko.smsorted.sorting.Section
 import dev.ytosko.smsorted.sorting.SenderType
@@ -91,7 +92,7 @@ class ThreadMenuActions(
 
 @Composable
 fun ThreadSheet(thread: ThreadRow, actions: ThreadMenuActions, close: () -> Unit) = Sheet(close) {
-    val person = senderType(thread.address) != SenderType.NAME
+    val person = !isGroup(thread.address) && senderType(thread.address) != SenderType.NAME
     @Composable
     fun line(text: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, danger: Boolean = false, action: () -> Unit) =
         MenuLine(stringResource(text), icon, danger = danger) { close(); action() }
@@ -139,7 +140,7 @@ fun MessageSheet(message: MessageRow, sender: String, actions: MessageMenuAction
         SwitchLine(stringResource(R.string.always_for, sender), null, always) { always = it }
         HorizontalDivider(Modifier.padding(horizontal = 20.dp, vertical = 4.dp), color = c.line)
     }
-    MenuLine(stringResource(R.string.copy_text), Icons.copy) { close(); actions.copy() }
+    if (message.body.isNotEmpty()) MenuLine(stringResource(R.string.copy_text), Icons.copy) { close(); actions.copy() }
     MenuLine(stringResource(R.string.forward), Icons.forward) { close(); actions.forward() }
     MenuLine(stringResource(R.string.add_label), Icons.label) { close(); actions.addLabel() }
     if (message.incoming) MenuLine(stringResource(R.string.report_wrong), Icons.shield, stringResource(R.string.report_wrong_detail)) { close(); actions.report() }

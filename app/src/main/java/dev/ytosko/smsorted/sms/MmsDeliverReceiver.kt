@@ -3,16 +3,15 @@ package dev.ytosko.smsorted.sms
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import dev.ytosko.smsorted.R
+import android.provider.Telephony
+import android.telephony.SubscriptionManager
 import dev.ytosko.smsorted.app
-import dev.ytosko.smsorted.notify.Alert
-import dev.ytosko.smsorted.notify.Channel
 
-/** Photo and group messages. Says so honestly instead of dropping them in silence. */
+/** News about photo and group messages. Android sends this only to the default SMS app. */
 class MmsDeliverReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        context.app.notifier.show(
-            Alert(-1, -1, "", context.getString(R.string.photo_title), context.getString(R.string.photo_text), Channel.PERSONAL),
-        )
+        if (intent.action != Telephony.Sms.Intents.WAP_PUSH_DELIVER_ACTION) return
+        val sim = intent.getIntExtra(SubscriptionManager.EXTRA_SUBSCRIPTION_INDEX, intent.getIntExtra("subscription", -1))
+        finishLater(context) { context.app.incomingMms.pushed(intent.getByteArrayExtra("data"), sim) }
     }
 }

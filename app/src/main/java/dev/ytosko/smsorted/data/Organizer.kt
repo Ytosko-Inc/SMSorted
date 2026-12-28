@@ -5,6 +5,7 @@ import dev.ytosko.smsorted.sorting.Incoming
 import dev.ytosko.smsorted.sorting.Label
 import dev.ytosko.smsorted.sorting.Section
 import dev.ytosko.smsorted.sorting.SectionInput
+import dev.ytosko.smsorted.sorting.SenderType
 import dev.ytosko.smsorted.sorting.Sorter
 import dev.ytosko.smsorted.sorting.decideSection
 import dev.ytosko.smsorted.sorting.findOtp
@@ -23,11 +24,13 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
     private val sorter = Sorter(packs)
     private val lock = Mutex()
 
-    suspend fun index(sms: Sms): MessageRow = lock.withLock {
+    /** [wake] brings an archived conversation back. [replaces] is a message this one takes the place of. */
+    suspend fun index(sms: Sms, wake: Boolean = sms.incoming, replaces: Long? = null): MessageRow = lock.withLock {
         db.withTransaction {
             val row = rowFor(sms, dao.message(sms.id), contacts.find(sms.address) != null, dao.choice(sms.address), dao.thread(sms.threadId))
             dao.save(listOf(row))
-            refreshThread(sms.threadId, wake = sms.incoming)
+            refreshThread(sms.threadId, wake, sms.group)
+            if (replaces != null) forget(listOf(replaces))
             row
         }
     }
@@ -73,7 +76,8 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
                         val contact = saved.getOrPut(sms.address) { contacts.find(sms.address) != null }
                         rowFor(sms, known[sms.id], contact, choices[sms.address], threads[sms.threadId])
                     })
-                    threads.keys.forEach { refreshThread(it) }
+                    val groups = page.mapNotNull { sms -> sms.group?.let { sms.threadId to it } }.toMap()
+                    threads.keys.forEach { refreshThread(it, group = groups[it]) }
                 }
             }
             done += whole.size
@@ -98,10 +102,11 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
             incoming = sms.incoming, read = sms.read || !sms.incoming, status = sms.status, label = label, suspicious = suspicious,
             code = if (label == Label.OTP && !suspicious) findOtp(sms.body, packs) else null,
             labelByUser = known?.labelByUser == true, partsLeft = known?.partsLeft ?: 0,
+            attachments = sms.attachments,
         )
     }
 
-    private suspend fun refreshThread(threadId: Long, wake: Boolean = false) {
+    private suspend fun refreshThread(threadId: Long, wake: Boolean = false, group: String? = null) {
         val newest = dao.newest(threadId, 1).firstOrNull()
         if (newest == null) {
             dao.deleteThread(threadId)
@@ -109,22 +114,27 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
             return
         }
         val old = dao.thread(threadId)
-        val contact = contacts.find(newest.address)
+        // Once a group, always a group: single messages only know who sent them.
+        val address = group ?: old?.address?.takeIf(::isGroup) ?: newest.address
+        val people = if (isGroup(address)) members(address).map { it to contacts.find(it) } else emptyList()
+        val contact = if (people.isEmpty()) contacts.find(address) else people.mapNotNull { it.second }.firstOrNull()?.let {
+            Person(people.joinToString(GROUP_SEPARATOR) { (number, person) -> person?.name ?: number }, null)
+        }
         val received = dao.recentReceived(threadId)
         val result = decideSection(
             SectionInput(
-                userChoice = old?.userSection ?: dao.choice(newest.address)?.section,
-                type = senderType(newest.address),
+                userChoice = old?.userSection ?: dao.choice(address)?.section,
+                type = if (people.isEmpty()) senderType(address) else SenderType.PHONE,
                 savedContact = contact != null,
                 replies = dao.recentReplies(threadId),
                 allReadAsBusiness = received.isNotEmpty() &&
                     received.all { sorter.readsAsBusiness(Incoming(newest.address, it, contact != null)) },
             ),
         )
-        val base = old ?: ThreadRow(threadId, newest.address, null, null, result.section, result.unknownSender)
+        val base = old ?: ThreadRow(threadId, address, null, null, result.section, result.unknownSender)
         dao.save(
             base.copy(
-                address = newest.address, name = contact?.name, photo = contact?.photo, section = result.section,
+                address = address, name = contact?.name, photo = contact?.photo, section = result.section,
                 unknownSender = result.unknownSender, archived = base.archived && !wake,
             ),
         )
@@ -156,9 +166,10 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
         val row = dao.message(messageId) ?: return@withLock
         val changed = mutableListOf(row.withLabel(label).copy(labelByUser = true))
         if (always) {
+            val group = dao.thread(row.threadId)?.let { isGroup(it.address) } == true
             dao.save((dao.choice(row.address) ?: SenderChoice(row.address)).copy(hasLabel = true, label = label))
             changed += dao.newest(row.threadId, Int.MAX_VALUE)
-                .filter { it.incoming && !it.labelByUser && it.label != Label.OTP && it.id != messageId }
+                .filter { it.incoming && !it.labelByUser && it.label != Label.OTP && it.id != messageId && (it.address == row.address || !group) }
                 .map { it.withLabel(label) }
         }
         changed.chunked(BATCH).forEach { dao.save(it) }
@@ -195,10 +206,12 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
         val thread = dao.thread(threadId)
         val rows = dao.newest(threadId, Int.MAX_VALUE)
         if (rows.isEmpty()) return@withLock
-        val contact = contacts.find(rows.first().address) != null
-        val choice = dao.choice(rows.first().address)
+        val senders = rows.map { it.address }.distinct().associateWith { (contacts.find(it) != null) to dao.choice(it) }
         rows.chunked(BATCH).forEach { part ->
-            dao.save(part.map { rowFor(Sms(it.id, it.threadId, it.address, it.body, it.date, it.incoming, it.read, it.status), it, contact, choice, thread) })
+            dao.save(part.map {
+                val (contact, choice) = senders.getValue(it.address)
+                rowFor(Sms(it.id, it.threadId, it.address, it.body, it.date, it.incoming, it.read, it.status, it.attachments), it, contact, choice, thread)
+            })
         }
         refreshThread(threadId)
     }
@@ -235,6 +248,8 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
 
     /** Codes received in this period that are certain enough to delete for good. */
     suspend fun deletableCodes(from: Long, to: Long): List<Long> = dao.codes(from, to).filter { row ->
+        // Businesses send codes as plain texts. A photo or group message is never thrown away automatically.
+        if (row.id.isMms) return@filter false
         val thread = dao.thread(row.threadId) ?: return@filter false
         val keptByUser = row.labelByUser || dao.labelsOnMessage(row.id) > 0 || dao.labelsOfThread(row.threadId).isNotEmpty()
         maySafelyDelete(

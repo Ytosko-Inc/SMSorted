@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.ytosko.smsorted.data.GROUP_SEPARATOR
 import dev.ytosko.smsorted.data.MessageRow
 import dev.ytosko.smsorted.ui.MainScreen
 import dev.ytosko.smsorted.ui.MainViewModel
@@ -122,7 +123,7 @@ class MainActivity : ComponentActivity() {
                 val data = intent.data ?: return
                 if (data.scheme !in listOf("sms", "smsto", "mms", "mmsto")) return
                 val raw = data.schemeSpecificPart.orEmpty()
-                val to = Uri.decode(raw.substringBefore('?')).trimStart('/').split(',', ';').first().trim()
+                val to = Uri.decode(raw.substringBefore('?')).trimStart('/').split(',', ';').map(String::trim).filter(String::isNotEmpty).joinToString(GROUP_SEPARATOR)
                 val body = intent.getStringExtra("sms_body") ?: intent.getStringExtra(Intent.EXTRA_TEXT)
                     ?: Uri.parse("sms:?" + raw.substringAfter('?', "")).encodedSchemeSpecificPart.substringAfter("body=", "").substringBefore('&').let(Uri::decode)
                 vm.open(Page.NewMessage(to, body))

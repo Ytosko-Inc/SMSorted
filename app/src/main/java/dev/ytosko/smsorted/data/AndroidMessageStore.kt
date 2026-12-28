@@ -9,14 +9,23 @@ import android.net.Uri
 import android.provider.ContactsContract.PhoneLookup
 import android.provider.Telephony
 import android.provider.Telephony.Sms as Table
+import dev.ytosko.smsorted.sms.mms.MmsStore
 import java.util.concurrent.ConcurrentHashMap
 
-class AndroidMessageStore(private val context: Context) : MessageStore {
+class AndroidMessageStore(private val context: Context, private val mms: MmsStore) : MessageStore {
     private val resolver = context.contentResolver
     private val columns = arrayOf(Table._ID, Table.THREAD_ID, Table.ADDRESS, Table.BODY, Table.DATE, Table.TYPE, Table.READ, Table.STATUS)
     private val notDraft = "${Table.TYPE} != ${Table.MESSAGE_TYPE_DRAFT}"
 
+    @Volatile private var groups = emptyMap<Long, String>()
+
     override fun page(beforeDate: Long, beforeId: Long, limit: Int): List<Sms> {
+        if (beforeId == Long.MAX_VALUE) groups = mms.groups()
+        return (texts(beforeDate, beforeId, limit) + mms.page(beforeDate, beforeId, limit, groups))
+            .sortedWith(compareByDescending<Sms> { it.date }.thenByDescending { it.id }).take(limit)
+    }
+
+    private fun texts(beforeDate: Long, beforeId: Long, limit: Int): List<Sms> {
         val where = "$notDraft AND (${Table.DATE} < ? OR (${Table.DATE} = ? AND ${Table._ID} < ?))"
         val args = arrayOf("$beforeDate", "$beforeDate", "$beforeId")
         return resolver.query(Table.CONTENT_URI, columns, where, args, "${Table.DATE} DESC, ${Table._ID} DESC LIMIT $limit")?.use { c ->
@@ -33,6 +42,7 @@ class AndroidMessageStore(private val context: Context) : MessageStore {
                                 Table.MESSAGE_TYPE_OUTBOX, Table.MESSAGE_TYPE_QUEUED -> SendStatus.SENDING
                                 else -> if (c.getInt(7) == Table.STATUS_COMPLETE) SendStatus.DELIVERED else SendStatus.SENT
                             },
+                            group = groups[c.getLong(1)],
                         ),
                     )
                 }
@@ -40,11 +50,11 @@ class AndroidMessageStore(private val context: Context) : MessageStore {
         }.orEmpty()
     }
 
-    override fun count(): Int = resolver.query(Table.CONTENT_URI, arrayOf(Table._ID), notDraft, null, null)?.use { it.count } ?: 0
+    override fun count(): Int = resolver.query(Table.CONTENT_URI, arrayOf(Table._ID), notDraft, null, null)?.use { it.count }.let { (it ?: 0) + mms.count() }
 
     override fun ids(): Set<Long> = resolver.query(Table.CONTENT_URI, arrayOf(Table._ID), notDraft, null, null)?.use { c ->
         buildSet(c.count) { while (c.moveToNext()) add(c.getLong(0)) }
-    }.orEmpty()
+    }.orEmpty() + mms.ids()
 
     override fun insertIncoming(address: String, body: String, date: Long) = insert(address, body, date, incoming = true)
     override fun insertOutgoing(address: String, body: String, date: Long) = insert(address, body, date, incoming = false)
@@ -65,6 +75,7 @@ class AndroidMessageStore(private val context: Context) : MessageStore {
     }
 
     override fun setStatus(id: Long, status: SendStatus) {
+        if (id.isMms) return mms.setStatus(id, status)
         val values = ContentValues()
         when (status) {
             SendStatus.NONE -> return
@@ -82,10 +93,13 @@ class AndroidMessageStore(private val context: Context) : MessageStore {
     override fun markRead(threadId: Long) {
         val values = ContentValues().apply { put(Table.READ, 1); put(Table.SEEN, 1) }
         resolver.update(Table.CONTENT_URI, values, "${Table.THREAD_ID} = ? AND ${Table.READ} = 0", arrayOf("$threadId"))
+        mms.markRead(threadId)
     }
 
-    override fun delete(ids: List<Long>) = ids.chunked(200).forEach { part ->
-        resolver.delete(Table.CONTENT_URI, "${Table._ID} IN (${part.joinToString()})", null)
+    override fun delete(ids: List<Long>) {
+        val (photos, texts) = ids.partition { it.isMms }
+        texts.chunked(200).forEach { part -> resolver.delete(Table.CONTENT_URI, "${Table._ID} IN (${part.joinToString()})", null) }
+        mms.delete(photos)
     }
 }
 
