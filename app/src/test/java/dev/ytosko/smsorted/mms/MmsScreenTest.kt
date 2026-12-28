@@ -42,7 +42,7 @@ class MmsScreenTest {
     private fun show(messages: List<MessageRow>, address: String = group, name: String? = "Ana, Ben") = screen.setContent {
         SmsTheme(Look.LIGHT) {
             ConversationScreen(
-                ThreadRow(1, address, name, null, Section.PERSONAL, false), messages, null, false,
+                ThreadRow(1, address, name, null, Section.PERSONAL, false), messages, null, emptySet(),
                 ConversationActions(
                     null, {}, {}, { retried += it.id }, {}, { held += it.id }, { _, _ -> }, {}, {}, {}, {}, { _: String, _: Photo -> },
                 ),

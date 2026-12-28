@@ -72,10 +72,9 @@ class ReviewFindingsTest {
         val all = (1L..300).map { message(it, 5, "text number $it", address = "+15550100001") }
         var shown by mutableStateOf(emptyList<MessageRow>())
         val none = ConversationActions({}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {})
-        screen.setContent { SmsTheme { ConversationScreen(thread(5, "+15550100001"), shown, 150L, false, none) } }
+        screen.setContent { SmsTheme { ConversationScreen(thread(5, "+15550100001"), shown, 150L, emptySet(), none) } }
         screen.waitForIdle(); shown = all.take(80); screen.waitForIdle(); shown = all.take(160); screen.waitForIdle()
         val there = runCatching { screen.onNodeWithText("text number 150").assertIsDisplayed() }.isSuccess
-        val newest = runCatching { screen.onNodeWithText("text number 1").assertIsDisplayed() }.isSuccess
         assertTrue(there)
     }
 
@@ -94,9 +93,16 @@ class ReviewFindingsTest {
     @Test fun `a screen reader says who wrote each message`() {
         val none = ConversationActions({}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {})
         val texts = listOf(message(1, 5, "mine", address = "+15550100001").copy(incoming = false), message(2, 5, "theirs", address = "+15550100001"))
-        screen.setContent { SmsTheme { ConversationScreen(thread(5, "+15550100001").copy(name = "Maya"), texts, null, false, none) } }
+        screen.setContent { SmsTheme { ConversationScreen(thread(5, "+15550100001").copy(name = "Maya"), texts, null, emptySet(), none) } }
         screen.onNode(hasText("mine")).assert(says("You"))
         screen.onNode(hasText("theirs")).assert(says("Maya"))
+    }
+
+    @Test fun `only a code that will really be deleted says so`() {
+        val none = ConversationActions({}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {})
+        val codes = listOf(message(1, 5, "482913 is your login code", Label.OTP, "482913"), message(2, 5, "Gate code 7788, needed on Friday", Label.OTP, "7788"))
+        screen.setContent { SmsTheme { ConversationScreen(thread(5, "MYBANK"), codes, null, setOf(1L), none) } }
+        screen.onAllNodesWithText("Deleted in 24 hours").assertCountEquals(1)
     }
 
     @Test fun `a screen reader says which codes are new`() {

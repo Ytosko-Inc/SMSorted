@@ -294,7 +294,11 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
     }
 
     /** Codes received in this period that are certain enough to delete for good. */
-    suspend fun deletableCodes(from: Long, to: Long): List<Long> = dao.codes(from, to).filter { row ->
+    suspend fun deletableCodes(from: Long, to: Long): List<Long> = deletable(dao.codes(from, to))
+
+    /** Which of these cleanup would delete, once they are old enough. */
+    suspend fun deletable(rows: List<MessageRow>): List<Long> = rows.filter { row ->
+        if (!row.incoming || row.label != Label.OTP) return@filter false
         // Businesses send codes as plain texts. A photo or group message is never thrown away automatically.
         if (row.id.isMms) return@filter false
         val thread = dao.thread(row.threadId) ?: return@filter false

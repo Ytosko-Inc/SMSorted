@@ -21,7 +21,7 @@ Everything happens on your phone. SMSorted has no internet permission, no accoun
 - Keeps **Personal** and **Business** texts apart, with **All** for everything.
 - Labels business texts as **OTP**, **Bank**, **Bill**, **Delivery** or **Promo**.
 - Understands texts in English, Bangla, Spanish, French and Hindi.
-- Copies a code with one tap, and can delete codes after 24 hours if you turn that on.
+- Copies a code with one tap, and can delete short-lived codes after 24 hours if you turn that on.
 - Lets you correct anything, and can remember your choice for that sender.
 - Lets you make your own labels. A label can also work as a folder.
 - Warns you when an ordinary number acts like a bank or asks for a code.

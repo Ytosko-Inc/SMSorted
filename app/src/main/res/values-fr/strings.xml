@@ -31,11 +31,11 @@
     <string name="not_default">SMSorted n\'est pas votre appli de SMS en ce moment, les nouveaux messages n\'arriveront donc pas ici.</string>
     <string name="fix_this">Corriger</string>
     <string name="sorting_progress">Tri de vos messages\u00A0: %1$d sur %2$d</string>
-    <string name="cleanup_on">Les codes à usage unique sont supprimés après 24 heures.</string>
+    <string name="cleanup_on">Les codes de courte durée sont supprimés après 24 heures.</string>
     <string name="cleanup_off">Les codes restent jusqu\'à ce que vous les supprimiez.</string>
     <string name="cleanup_question">Supprimer les codes après 24 heures\u00A0?</string>
     <string name="cleanup_question_short">Supprimer les codes après 24 heures</string>
-    <string name="cleanup_explained">Seulement les nouveaux codes à usage unique. Vos messages de la banque et vos messages personnels ne sont jamais touchés. Un code supprimé ne peut pas être récupéré.</string>
+    <string name="cleanup_explained">Seulement les nouveaux codes qui expirent clairement. En cas de doute, le code reste. Vos messages de la banque et vos messages personnels ne sont jamais touchés. Un code supprimé ne peut pas être récupéré.</string>
     <string name="turn_on">Activer</string>
     <string name="no_thanks">Non merci</string>
     <string name="change">Changer</string>

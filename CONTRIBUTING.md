@@ -31,6 +31,11 @@ Each language has one file in `sorting/src/main/resources/packs`, such as `en.js
 | `notOtp` | Looks like a code but is not one, such as a promo code or a door code |
 | `bank`, `bill`, `delivery`, `promo` | Wording for each label |
 | `business` | Signs that a business wrote the text, whoever sent it |
+| `clearOtp` | Codes that name themselves clearly, such as a login code. Only these may be cleaned up |
+| `later` | Hints that a code is needed later, such as at a door or a desk. These codes are always kept |
+| `validity`, `minutes`, `hours`, `days`, `months` | How long a code says it works |
+| `secrecy`, `harmless` | Warnings such as "do not show this", which are no reason to keep a code |
+| `purposeWords`, `purposes` | What a code says it is for |
 | `completed` | Money that has already moved. These texts are never cleaned up |
 | `claims` | What scammers pretend to be about |
 | `urgent` | How scammers rush people |

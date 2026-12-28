@@ -31,11 +31,11 @@
     <string name="not_default">SMSorted এখন আপনার এসএমএস অ্যাপ নয়, তাই নতুন মেসেজ এখানে আসবে না।</string>
     <string name="fix_this">ঠিক করুন</string>
     <string name="sorting_progress">মেসেজ সাজানো হচ্ছে: %2$d এর মধ্যে %1$d</string>
-    <string name="cleanup_on">একবারের কোড ২৪ ঘণ্টা পর মুছে যায়।</string>
+    <string name="cleanup_on">অল্প সময়ের কোড ২৪ ঘণ্টা পর মুছে যায়।</string>
     <string name="cleanup_off">আপনি না মোছা পর্যন্ত কোড থেকে যায়।</string>
     <string name="cleanup_question">২৪ ঘণ্টা পর কোড মুছে ফেলবেন?</string>
     <string name="cleanup_question_short">২৪ ঘণ্টা পর কোড মুছুন</string>
-    <string name="cleanup_explained">শুধু নতুন ওটিপি কোড। ব্যাংকের মেসেজ ও ব্যক্তিগত মেসেজ কখনো মোছা হয় না। মোছা কোড আর ফেরত আনা যায় না।</string>
+    <string name="cleanup_explained">শুধু নতুন কোড, যেগুলোর মেয়াদ নিশ্চিতভাবে অল্প সময়ের। সন্দেহ থাকলে কোড থেকে যায়। ব্যাংকের মেসেজ ও ব্যক্তিগত মেসেজ কখনো মোছা হয় না। মোছা কোড আর ফেরত আনা যায় না।</string>
     <string name="turn_on">চালু করুন</string>
     <string name="no_thanks">না, থাক</string>
     <string name="change">বদলান</string>

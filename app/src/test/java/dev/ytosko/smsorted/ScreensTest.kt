@@ -82,7 +82,7 @@ class ScreensTest {
 
     private fun conversation(address: String, messages: List<MessageRow>) = show {
         ConversationScreen(
-            thread(1, address), messages, null, true,
+            thread(1, address), messages, null, messages.map { it.id }.toSet(),
             ConversationActions({}, {}, { events += "send $it" }, {}, {}, {}, { url, risky -> events += "link $url $risky" }, { events += "block" }, { events += "trust" }, {}, {}),
         )
     }

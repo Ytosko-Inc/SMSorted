@@ -29,8 +29,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
@@ -49,6 +49,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -70,14 +71,16 @@ import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.ListRow
 import dev.ytosko.smsorted.data.MessageRow
 import dev.ytosko.smsorted.data.ThreadRow
-import dev.ytosko.smsorted.sms.pickSim
 import dev.ytosko.smsorted.data.isGroup
 import dev.ytosko.smsorted.notify.copyCode
+import dev.ytosko.smsorted.sms.pickSim
 import dev.ytosko.smsorted.sorting.Label
 import dev.ytosko.smsorted.sorting.Section
 import dev.ytosko.smsorted.sorting.SenderType
 import dev.ytosko.smsorted.sorting.senderType
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Things only the activity can do, such as opening other apps. */
 class Outside(
@@ -354,10 +357,14 @@ private fun DetailPane(
             }
             var wasThere by remember(page.threadId) { mutableStateOf(false) }
             LaunchedEffect(thread == null) { if (thread != null) wasThere = true else if (wasThere) vm.close(page) }
+            val expiring by produceState(emptySet<Long>(), messages, thread, choices.cleanupSince) {
+                val since = choices.cleanupSince
+                value = if (since == null) emptySet() else withContext(Dispatchers.IO) { vm.app.organizer.deletable(messages.filter { it.date >= since }) }.toSet()
+            }
             thread?.let { t ->
                 val sim = if (sims.size > 1) pickSim(sims, t.sim, usualSim()) else null
                 ConversationScreen(
-                    t, messages, page.messageId, choices.cleanupSince != null,
+                    t, messages, page.messageId, expiring,
                     ConversationActions(
                         back = if (showBack) vm::back else null, menu = { ask(Prompt.Thread(t)) }, send = { vm.send(t.address, it, sim = sim) { used -> if (used != t.threadId) vm.open(Page.Conversation(used)) } }, retry = { vm.retry(it.id) },
                         copy = { copy(it, true) }, hold = { ask(Prompt.Message(it)) },

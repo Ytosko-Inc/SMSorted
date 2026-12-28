@@ -115,10 +115,13 @@ private fun dayName(context: Context, date: Long): String =
         DateUtils.getRelativeTimeSpanString(date, System.currentTimeMillis(), DateUtils.DAY_IN_MILLIS).toString()
     else DateUtils.formatDateTime(context, date, DateUtils.FORMAT_SHOW_WEEKDAY or DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_ALL)
 
-/** [messages] are newest first, which is also how they are laid out: the newest sits by the text box. */
+/**
+ * [messages] are newest first, which is also how they are laid out: the newest sits by the text box.
+ * [expiring] are the codes that cleanup will delete. Nothing else may promise that.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Long?, cleanupOn: Boolean, actions: ConversationActions, modifier: Modifier = Modifier) {
+fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Long?, expiring: Set<Long>, actions: ConversationActions, modifier: Modifier = Modifier) {
     val c = Sms.colors
     val context = LocalContext.current
     val list = rememberLazyListState()
@@ -154,7 +157,7 @@ fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Lon
                         val showTime = newer == null || newer.incoming != m.incoming || newer.date - m.date >= DateUtils.MINUTE_IN_MILLIS || m.status == SendStatus.FAILED
                         if (m.incoming && isGroup(thread.address)) SenderName(m.address)
                         Box(Modifier.padding(top = if (joined) 3.dp else 8.dp)) {
-                            Bubble(m, if (isGroup(thread.address)) null else thread.title, animate = m.date > opened, highlight = m.id == focus && i > 0, showTime, cleanupOn, actions)
+                            Bubble(m, if (isGroup(thread.address)) null else thread.title, animate = m.date > opened, highlight = m.id == focus && i > 0, showTime, m.id in expiring, actions)
                         }
                     }
                 }
@@ -209,7 +212,7 @@ fun linked(text: String, color: androidx.compose.ui.graphics.Color, open: (Strin
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Bubble(m: MessageRow, sender: String?, animate: Boolean, highlight: Boolean, showTime: Boolean, cleanupOn: Boolean, actions: ConversationActions) {
+private fun Bubble(m: MessageRow, sender: String?, animate: Boolean, highlight: Boolean, showTime: Boolean, expires: Boolean, actions: ConversationActions) {
     val c = Sms.colors
     val still = LocalStill.current
     val haptics = LocalHapticFeedback.current
@@ -255,7 +258,7 @@ private fun Bubble(m: MessageRow, sender: String?, animate: Boolean, highlight: 
                 HorizontalDivider(Modifier.padding(top = 8.dp), color = c.line)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(code, style = Sms.code)
-                    Text(if (cleanupOn) stringResource(R.string.deleted_in_a_day) else "", Modifier.weight(1f, fill = false), style = Sms.small, color = c.mute)
+                    Text(if (expires) stringResource(R.string.deleted_in_a_day) else "", Modifier.weight(1f, fill = false), style = Sms.small, color = c.mute)
                     SmallButton(stringResource(R.string.copy), stringResource(R.string.copy_code, code), Modifier.slim(36.dp)) { actions.copy(code) }
                 }
             }
