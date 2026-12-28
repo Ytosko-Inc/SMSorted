@@ -39,6 +39,28 @@ data class LanguagePack(
     val warnsOfScam: List<String> = emptyList(),
     /** Each scam is a few groups of phrases. It is a match when every group has a phrase in the message. */
     val scams: List<List<List<String>>> = emptyList(),
+
+    // The rest decide only whether a code may be deleted. See Cleanup.kt. There, a hyphen between letters counts as a space.
+    /** Words that clearly name a login, verification or payment code. */
+    val clearOtp: List<String> = emptyList(),
+    /** "Do not share this", "if you did not request it": warnings that come with login codes. */
+    val secrecy: List<String> = emptyList(),
+    /** "For", "at". A code that says what or where it is for has to name one of [purposes], unless it states a short validity. */
+    val purposeWords: List<String> = emptyList(),
+    /** Paying, signing in and the like. */
+    val purposes: List<String> = emptyList(),
+    /** Words that say how long a code works, such as "expires". They count only close to a number of minutes or seconds. */
+    val validity: List<String> = emptyList(),
+    val minutes: List<String> = emptyList(),
+    val hours: List<String> = emptyList(),
+    /** Short words for days and longer that count only right after a number, such as "7 din". The rest are in [later]. */
+    val days: List<String> = emptyList(),
+    /** Month names, which count only next to a day number. */
+    val months: List<String> = emptyList(),
+    /** Any sign that a code is needed later, or shown or told to someone. One is enough to keep the message. */
+    val later: List<String> = emptyList(),
+    /** Phrases that contain a word from [later] but do not mean it. */
+    val harmless: List<String> = emptyList(),
 )
 
 private val languages = listOf("en", "bn", "es", "fr", "hi")
