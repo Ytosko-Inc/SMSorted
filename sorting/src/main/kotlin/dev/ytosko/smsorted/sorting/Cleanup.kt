@@ -13,5 +13,5 @@ fun maySafelyDelete(
     // A person may be passing on a code they were sent.
     if (senderType(m.address) == SenderType.PHONE) return false
     val text = normalize(m.body)
-    return findOtp(m.body, packs) != null && !Phrases(packs.flatMap { it.completed }).matches(text)
+    return isCertainlyOneTime(text, packs) && !Phrases(packs.flatMap { it.completed }).matches(text)
 }

@@ -27,13 +27,18 @@ private val amountOrTime = Regex("(?:$money)\\d+|\\d+(?:mins?|minutes|hrs?|hours
 internal class OtpFinder(packs: List<LanguagePack>) {
     private val words = Phrases(packs.flatMap { it.otp })
     private val weakWords = Phrases(packs.flatMap { it.weakOtp })
+    private val vagueWords = Phrases(packs.flatMap { it.vagueOtp })
     private val notCodes = Phrases(packs.flatMap { it.notOtp })
 
-    /** The code nearest to a word like "OTP", or null. Ordinary phone numbers need words that only a machine would use. */
-    fun find(normalized: String, fromPhone: Boolean = false): String? {
+    /**
+     * The code nearest to a word like "OTP", or null. Ordinary phone numbers need words that only a machine would use,
+     * and [certain] leaves out codes that someone may need again.
+     */
+    fun find(normalized: String, fromPhone: Boolean = false, certain: Boolean = false): String? {
         if (notCodes.matches(normalized)) return null
         val strong = words.find(normalized).toList()
-        val mentions = if (fromPhone) strong else strong + weakWords.find(normalized)
+        val mentions = strong + (if (fromPhone) emptySequence() else weakWords.find(normalized)) +
+            (if (fromPhone || certain) emptySequence() else vagueWords.find(normalized))
         if (mentions.isEmpty()) return null
         mixedCode(normalized, strong)?.let { return it }
         return candidate.findAll(normalized).filter { isFree(normalized, it, mentions) }
@@ -72,6 +77,9 @@ internal class OtpFinder(packs: List<LanguagePack>) {
 }
 
 private val finders = java.util.concurrent.ConcurrentHashMap<List<LanguagePack>, OtpFinder>()
+
+internal fun isCertainlyOneTime(normalized: String, packs: List<LanguagePack>): Boolean =
+    finders.getOrPut(packs) { OtpFinder(packs) }.find(normalized, certain = true) != null
 
 /** The one-time code in a message, with Western digits and no spaces, or null. */
 fun findOtp(body: String, packs: List<LanguagePack>): String? {

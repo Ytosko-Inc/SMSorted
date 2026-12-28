@@ -29,6 +29,8 @@ data class LanguagePack(
     val asksForCode: List<String>,
     /** Words for a code that people use too, so they count only when a business name or short code sent them. */
     val weakOtp: List<String> = emptyList(),
+    /** Words that also fit member numbers, card PINs and the like: enough to show a code, never enough to delete it. */
+    val vagueOtp: List<String> = emptyList(),
     /** Signs that a person wrote it, which keep an ordinary number out of Business. */
     val person: List<String> = emptyList(),
     /** "Don't share your ...": the opposite of asking for a code. */

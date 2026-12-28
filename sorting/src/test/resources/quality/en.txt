@@ -529,7 +529,6 @@ NONE|PARKCO|Parking started for bay 44120. Your session ends at 6 PM.
 NONE|WIFIZONE|Your guest network name is LOBBY and your password is 90817263.
 NONE|WARRANTY|Your warranty is active. Your product code is 77120934, keep it for repairs.
 NONE|GYMCLUB|Your member code is 48120. Use it every time you enter the club.
-OTP:660193|+15550100903|Your Hearthly code is 660193. Don't share it with anyone.
 OTP:482201|+15550100904|482201 is your Lumio verification code
 OTP:77310|+15550100905|Socialo: your login code is 77310. It expires in 5 minutes.
 OTP:905127|RENTAPP|Code 905127 will log you in to RentApp. Ends in 10 min.

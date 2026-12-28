@@ -23,5 +23,13 @@ class CleanupTest {
         assertFalse(may("Your account was debited \$40.00. Security code 482913 was used."))
     @Test fun `codes from ordinary phone numbers are kept, since a person may be passing one on`() =
         assertFalse(may("482913 is your login code", from = "+15550100142"))
+    @Test fun `codes that may be needed again are kept`() {
+        for (text in listOf("Your club code is 48120", "Your PIN is 4471", "Your activation code is 77120934", "Your access code is 6620"))
+            assertFalse(text, may(text))
+    }
+    @Test fun `clear one-time codes may go`() {
+        for (text in listOf("Your verification code is 482913", "Your OTP is 5527", "Enter 318604 to sign in", "Your login code: K7P-4QX"))
+            assertTrue(text, may(text))
+    }
     @Test fun `a label without a findable code is kept`() = assertFalse(may("Your code is on its way"))
 }

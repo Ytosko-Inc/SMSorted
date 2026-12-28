@@ -82,6 +82,9 @@ class SorterTest {
     @Test fun `a one-time code from an ordinary number is still a code`() =
         assertEquals(OTP, label("+15550100900", "482913 is your verification code. It expires in 10 minutes."))
 
+    @Test fun `a code that a person could have sent just as well gets no label`() =
+        assertNull(label("+15550100903", "Your Hearthly code is 660193. Don't share it with anyone."))
+
     @Test fun `telling someone not to share a code is not asking for it`() =
         assertFalse(sorter.suspicious(Incoming("+15550100142", "Please don't share your OTP with him", false)))
 }
