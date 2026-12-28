@@ -20,6 +20,12 @@ import dev.ytosko.smsorted.notify.AndroidNotifier
 import dev.ytosko.smsorted.sms.AndroidSmsGateway
 import dev.ytosko.smsorted.sms.IncomingHandler
 import dev.ytosko.smsorted.sms.OutgoingTexts
+import dev.ytosko.smsorted.sms.mms.AndroidMmsGateway
+import dev.ytosko.smsorted.sms.mms.IncomingMms
+import dev.ytosko.smsorted.sms.mms.MmsGateway
+import dev.ytosko.smsorted.sms.mms.MmsStore
+import dev.ytosko.smsorted.sms.mms.OutgoingMms
+import dev.ytosko.smsorted.sms.mms.ownNumbers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,13 +40,17 @@ class SmsortedApp : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     val settings by lazy { Settings(this) }
     val database by lazy { Room.databaseBuilder(this, AppDatabase::class.java, "smsorted.db").build() }
-    private val contacts by lazy { AndroidContacts(this) }
-    private val store by lazy { AndroidMessageStore(this) }
+    val contacts by lazy { AndroidContacts(this) }
+    private val mmsStore by lazy { MmsStore(this, { ownNumbers(this, it) }) }
+    private val store by lazy { AndroidMessageStore(this, mmsStore) }
     val organizer by lazy { Organizer(store, database, contacts) }
     val notifier by lazy { AndroidNotifier(this) }
     val incoming by lazy { IncomingHandler(store, organizer, notifier) }
+    val mmsGateway: MmsGateway by lazy { AndroidMmsGateway(this) }
+    val incomingMms by lazy { IncomingMms(this, mmsStore, organizer, contacts, notifier, mmsGateway) { outgoing.delivered(it) } }
     val outgoing by lazy {
-        OutgoingTexts(store, organizer, AndroidSmsGateway(this) { settings.choices.value.deliveryReports }, System::currentTimeMillis)
+        val reports = { settings.choices.value.deliveryReports }
+        OutgoingTexts(store, organizer, AndroidSmsGateway(this, reports), OutgoingMms(mmsStore, organizer, mmsGateway, reports), System::currentTimeMillis)
     }
     val progress = MutableStateFlow<SortingProgress?>(null)
 

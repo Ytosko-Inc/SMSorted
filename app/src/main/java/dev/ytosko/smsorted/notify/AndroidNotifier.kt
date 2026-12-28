@@ -21,6 +21,7 @@ import androidx.core.app.RemoteInput as CompatRemoteInput
 import dev.ytosko.smsorted.MainActivity
 import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.app
+import dev.ytosko.smsorted.data.isGroup
 import dev.ytosko.smsorted.sms.finishLater
 import dev.ytosko.smsorted.sorting.SenderType
 import dev.ytosko.smsorted.sorting.senderType
@@ -72,7 +73,7 @@ class AndroidNotifier(private val context: Context) : Notifier {
         }
         if (alert.code != null) builder.addAction(0, context.getString(R.string.copy_code, alert.code), action(COPY, alert) { putExtra(CODE, alert.code) })
         if (alert.threadId >= 0) {
-            if (alert.channel == Channel.PERSONAL && !alert.possibleScam && senderType(alert.address) != SenderType.NAME) {
+            if (alert.channel == Channel.PERSONAL && !alert.possibleScam && (isGroup(alert.address) || senderType(alert.address) != SenderType.NAME)) {
                 builder.addAction(
                     NotificationCompat.Action.Builder(0, context.getString(R.string.reply), action(REPLY, alert, mutable = true) { putExtra(ADDRESS, alert.address) })
                         .addRemoteInput(CompatRemoteInput.Builder(TEXT).setLabel(context.getString(R.string.text_message)).build())

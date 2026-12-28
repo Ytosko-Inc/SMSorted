@@ -1,7 +1,29 @@
 package dev.ytosko.smsorted.data
 
+import android.telephony.PhoneNumberUtils
+
 enum class SendStatus { NONE, SENDING, SENT, DELIVERED, FAILED }
 
+/** Android numbers SMS and MMS separately, so both have a message 1. Ours start here to keep them apart. */
+const val MMS_IDS = 1L shl 40
+val Long.isMms get() = this >= MMS_IDS
+
+/** A group conversation's address is all its members' addresses in one line. */
+const val GROUP_SEPARATOR = ", "
+fun isGroup(address: String) = ',' in address
+fun members(address: String): List<String> = address.split(',').map(String::trim).filter(String::isNotEmpty)
+
+/** Phone numbers are the same with or without a country code or spaces. */
+@Suppress("DEPRECATION")
+fun samePerson(a: String, b: String): Boolean =
+    if ((a + b).any(Char::isLetter)) a.equals(b, ignoreCase = true) else PhoneNumberUtils.compare(a, b)
+
+/** A picture or file inside an MMS. The file itself stays in the phone's storage. */
+data class Attachment(val id: Long, val type: String, val name: String) {
+    val isImage get() = type.startsWith("image/")
+}
+
+/** A text message, or an MMS when its id says so. */
 data class Sms(
     val id: Long,
     val threadId: Long,
@@ -11,6 +33,9 @@ data class Sms(
     val incoming: Boolean,
     val read: Boolean,
     val status: SendStatus = SendStatus.NONE,
+    val attachments: List<Attachment> = emptyList(),
+    /** Everyone in the conversation when it is a group, otherwise null. */
+    val group: String? = null,
 )
 
 /** The phone's own message storage, shared by every default SMS app. It is the source of truth. */

@@ -3,6 +3,10 @@ package dev.ytosko.smsorted.sms
 import dev.ytosko.smsorted.data.MessageStore
 import dev.ytosko.smsorted.data.Organizer
 import dev.ytosko.smsorted.data.SendStatus
+import dev.ytosko.smsorted.data.isGroup
+import dev.ytosko.smsorted.data.isMms
+import dev.ytosko.smsorted.sms.mms.OutgoingMms
+import dev.ytosko.smsorted.sms.mms.Photo
 
 interface SmsGateway {
     fun split(body: String): List<String>
@@ -13,12 +17,14 @@ class OutgoingTexts(
     private val store: MessageStore,
     private val organizer: Organizer,
     private val gateway: SmsGateway,
+    private val mms: OutgoingMms? = null,
     private val now: () -> Long,
 ) {
-    /** Returns the new message's id, or null when there was nothing to send. */
-    suspend fun send(address: String, body: String): Long? {
+    /** Returns the new message's id, or null when there was nothing to send. Photos and groups need an MMS. */
+    suspend fun send(address: String, body: String, photo: Photo? = null): Long? {
         val text = body.trim()
-        if (text.isEmpty()) return null
+        if (text.isEmpty() && photo == null) return null
+        if (mms != null && (photo != null || isGroup(address))) return mms.send(address, text, photo)
         val sms = store.insertOutgoing(address, text, now())
         organizer.index(sms)
         dispatch(sms.id, address, text)
@@ -26,6 +32,7 @@ class OutgoingTexts(
     }
 
     suspend fun retry(id: Long) {
+        if (id.isMms) { mms?.dispatch(id); return }
         val row = organizer.message(id) ?: return
         dispatch(id, row.address, row.body)
     }
@@ -51,6 +58,9 @@ class OutgoingTexts(
             else -> organizer.setStatus(id, SendStatus.SENT)
         }
     }
+
+    /** The answer to an MMS, with the network's own reply when there was one. */
+    suspend fun answered(id: Long, ok: Boolean, reply: ByteArray?) = partSent(id, ok && mms?.accepted(id, reply) != false)
 
     suspend fun delivered(id: Long) {
         if (organizer.message(id)?.status == SendStatus.SENT) organizer.setStatus(id, SendStatus.DELIVERED)
