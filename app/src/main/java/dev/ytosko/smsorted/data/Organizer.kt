@@ -1,0 +1,222 @@
+package dev.ytosko.smsorted.data
+
+import androidx.room.withTransaction
+import dev.ytosko.smsorted.sorting.Incoming
+import dev.ytosko.smsorted.sorting.Label
+import dev.ytosko.smsorted.sorting.Section
+import dev.ytosko.smsorted.sorting.SectionInput
+import dev.ytosko.smsorted.sorting.Sorter
+import dev.ytosko.smsorted.sorting.decideSection
+import dev.ytosko.smsorted.sorting.findOtp
+import dev.ytosko.smsorted.sorting.loadPacks
+import dev.ytosko.smsorted.sorting.maySafelyDelete
+import dev.ytosko.smsorted.sorting.senderType
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+private const val BATCH = 500
+
+/** Sorts messages, remembers what the user decided, and keeps our copy in step with the phone's. */
+class Organizer(private val store: MessageStore, private val db: AppDatabase, private val contacts: Contacts) {
+    private val dao = db.dao()
+    private val packs = loadPacks()
+    private val sorter = Sorter(packs)
+    private val lock = Mutex()
+
+    suspend fun index(sms: Sms): MessageRow = lock.withLock {
+        db.withTransaction {
+            val row = rowFor(sms, dao.message(sms.id), contacts.find(sms.address) != null, dao.choice(sms.address), dao.thread(sms.threadId))
+            dao.save(listOf(row))
+            refreshThread(sms.threadId, wake = sms.incoming)
+            row
+        }
+    }
+
+    /** Newest first, in batches, so the app is useful before this finishes. */
+    suspend fun indexAll(progress: (done: Int, total: Int) -> Unit = { _, _ -> }) {
+        val total = store.count()
+        val saved = mutableMapOf<String, Boolean>()
+        var date = Long.MAX_VALUE
+        var id = Long.MAX_VALUE
+        var done = 0
+        while (true) {
+            val page = store.page(date, id, BATCH)
+            if (page.isEmpty()) break
+            lock.withLock {
+                db.withTransaction {
+                    val known = dao.messages(page.map { it.id }).associateBy { it.id }
+                    val threads = page.map { it.threadId }.distinct().associateWith { dao.thread(it) }
+                    val choices = page.map { it.address }.distinct().associateWith { dao.choice(it) }
+                    dao.save(page.map { sms ->
+                        val contact = saved.getOrPut(sms.address) { contacts.find(sms.address) != null }
+                        rowFor(sms, known[sms.id], contact, choices[sms.address], threads[sms.threadId])
+                    })
+                    threads.keys.forEach { refreshThread(it) }
+                }
+            }
+            done += page.size
+            page.last().let { date = it.date; id = it.id }
+            progress(done, maxOf(total, done))
+        }
+        lock.withLock { forget(dao.messageIds() - store.ids()) }
+    }
+
+    private fun rowFor(sms: Sms, known: MessageRow?, contact: Boolean, choice: SenderChoice?, thread: ThreadRow?): MessageRow {
+        val message = Incoming(sms.address, sms.body, contact)
+        val suspicious = sms.incoming && thread?.trusted != true && sorter.suspicious(message)
+        val automatic = if (sms.incoming) sorter.label(message) else null
+        val label = when {
+            known?.labelByUser == true -> known.label
+            // A sender-wide choice never hides that sender's codes.
+            sms.incoming && choice?.hasLabel == true && automatic != Label.OTP -> choice.label
+            else -> automatic
+        }
+        return MessageRow(
+            id = sms.id, threadId = sms.threadId, address = sms.address, body = sms.body, date = sms.date,
+            incoming = sms.incoming, read = sms.read || !sms.incoming, status = sms.status, label = label, suspicious = suspicious,
+            code = if (label == Label.OTP && !suspicious) findOtp(sms.body, packs) else null,
+            labelByUser = known?.labelByUser == true, partsLeft = known?.partsLeft ?: 0,
+        )
+    }
+
+    private suspend fun refreshThread(threadId: Long, wake: Boolean = false) {
+        val newest = dao.newest(threadId, 1).firstOrNull()
+        if (newest == null) {
+            dao.deleteThread(threadId)
+            dao.deleteLabelsOfThread(threadId)
+            return
+        }
+        val old = dao.thread(threadId)
+        val contact = contacts.find(newest.address)
+        val received = dao.recentReceived(threadId)
+        val result = decideSection(
+            SectionInput(
+                userChoice = old?.userSection ?: dao.choice(newest.address)?.section,
+                type = senderType(newest.address),
+                savedContact = contact != null,
+                replies = dao.recentReplies(threadId),
+                allReadAsBusiness = received.isNotEmpty() &&
+                    received.all { sorter.readsAsBusiness(Incoming(newest.address, it, contact != null)) },
+            ),
+        )
+        val base = old ?: ThreadRow(threadId, newest.address, null, null, result.section, result.unknownSender)
+        dao.save(
+            base.copy(
+                address = newest.address, name = contact?.name, photo = contact?.photo, section = result.section,
+                unknownSender = result.unknownSender, archived = base.archived && !wake,
+            ),
+        )
+    }
+
+    private suspend fun forget(ids: List<Long>) {
+        val threads = ids.chunked(BATCH).flatMap { part ->
+            val touched = dao.messages(part).map { it.threadId }
+            dao.deleteMessages(part)
+            dao.deleteLabelsOf(part)
+            touched
+        }
+        threads.distinct().forEach { refreshThread(it) }
+    }
+
+    private operator fun List<Long>.minus(other: Set<Long>) = filterNot { it in other }
+
+    suspend fun message(id: Long): MessageRow? = dao.message(id)
+    suspend fun thread(threadId: Long): ThreadRow? = dao.thread(threadId)
+
+    suspend fun moveThread(threadId: Long, section: Section) = lock.withLock {
+        val thread = dao.thread(threadId) ?: return@withLock
+        dao.save(thread.copy(userSection = section))
+        dao.save((dao.choice(thread.address) ?: SenderChoice(thread.address)).copy(section = section))
+        refreshThread(threadId)
+    }
+
+    suspend fun setLabel(messageId: Long, label: Label?, always: Boolean) = lock.withLock {
+        val row = dao.message(messageId) ?: return@withLock
+        val changed = mutableListOf(row.withLabel(label).copy(labelByUser = true))
+        if (always) {
+            dao.save((dao.choice(row.address) ?: SenderChoice(row.address)).copy(hasLabel = true, label = label))
+            changed += dao.newest(row.threadId, Int.MAX_VALUE)
+                .filter { it.incoming && !it.labelByUser && it.label != Label.OTP && it.id != messageId }
+                .map { it.withLabel(label) }
+        }
+        changed.chunked(BATCH).forEach { dao.save(it) }
+    }
+
+    private fun MessageRow.withLabel(label: Label?) =
+        copy(label = label, code = if (label == Label.OTP) findOtp(body, packs) else null)
+
+    /** Undo "always do this for this sender". */
+    suspend fun forgetChoice(address: String) {
+        lock.withLock {
+            dao.deleteChoice(address)
+            dao.threadFor(address)?.let { dao.save(it.copy(userSection = null)) }
+        }
+        dao.threadFor(address)?.let { resort(it.threadId) }
+    }
+
+    suspend fun labelThreads(threadIds: List<Long>, labelId: Long) = threadIds.forEach { dao.add(ThreadLabel(it, labelId)) }
+    suspend fun unlabelThread(threadId: Long, labelId: Long) = dao.removeFromThread(threadId, labelId)
+    suspend fun labelMessage(messageId: Long, labelId: Long) = dao.add(MessageLabel(messageId, labelId))
+
+    suspend fun deleteUserLabel(id: Long) = db.withTransaction {
+        dao.deleteUserLabel(id)
+        dao.clearThreadsOf(id)
+        dao.clearMessagesOf(id)
+    }
+
+    suspend fun trust(threadId: Long) {
+        lock.withLock { dao.thread(threadId)?.let { dao.save(it.copy(trusted = true)) } }
+        resort(threadId)
+    }
+
+    private suspend fun resort(threadId: Long) = lock.withLock {
+        val thread = dao.thread(threadId)
+        val rows = dao.newest(threadId, Int.MAX_VALUE)
+        if (rows.isEmpty()) return@withLock
+        val contact = contacts.find(rows.first().address) != null
+        val choice = dao.choice(rows.first().address)
+        rows.chunked(BATCH).forEach { part ->
+            dao.save(part.map { rowFor(Sms(it.id, it.threadId, it.address, it.body, it.date, it.incoming, it.read, it.status), it, contact, choice, thread) })
+        }
+        refreshThread(threadId)
+    }
+
+    suspend fun deleteThreads(threadIds: List<Long>) = threadIds.forEach { deleteMessages(dao.idsIn(it)) }
+
+    suspend fun deleteMessages(ids: List<Long>) = lock.withLock {
+        store.delete(ids)
+        forget(ids)
+    }
+
+    suspend fun pin(threadIds: List<Long>, pinned: Boolean) = change(threadIds) { it.copy(pinned = pinned) }
+    suspend fun archive(threadIds: List<Long>, archived: Boolean) = change(threadIds) { it.copy(archived = archived) }
+    suspend fun setBlocked(threadId: Long, blocked: Boolean) = change(listOf(threadId)) { it.copy(blocked = blocked) }
+
+    private suspend fun change(threadIds: List<Long>, edit: (ThreadRow) -> ThreadRow) =
+        lock.withLock { threadIds.forEach { id -> dao.thread(id)?.let { dao.save(edit(it)) } } }
+
+    suspend fun markRead(threadId: Long) {
+        dao.markRead(threadId)
+        store.markRead(threadId)
+    }
+
+    suspend fun setStatus(id: Long, status: SendStatus, partsLeft: Int = 0) {
+        dao.setStatus(id, status, partsLeft)
+        store.setStatus(id, status)
+    }
+
+    suspend fun search(text: String): List<ListRow> {
+        val wanted = text.trim()
+        if (wanted.isEmpty()) return emptyList()
+        return dao.search(wanted.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_"))
+    }
+
+    /** Codes received in this period that are certain enough to delete for good. */
+    suspend fun deletableCodes(from: Long, to: Long): List<Long> = dao.codes(from, to).filter { row ->
+        val thread = dao.thread(row.threadId) ?: return@filter false
+        val keptByUser = row.labelByUser || dao.labelsOnMessage(row.id) > 0 || dao.labelsOfThread(row.threadId).isNotEmpty()
+        maySafelyDelete(
+            Incoming(row.address, row.body, contacts.find(row.address) != null), row.label, thread.section, keptByUser, row.suspicious, packs,
+        )
+    }.map { it.id }
+}
