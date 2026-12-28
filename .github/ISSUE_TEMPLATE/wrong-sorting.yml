@@ -1,0 +1,57 @@
+name: Wrong sorting
+description: A text got the wrong label, landed in the wrong place, or got a wrong scam warning.
+labels: [sorting]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public. Never paste the real message.** Leave out real codes, balances, names, phone numbers and links.
+        Write a made-up text with the same kind of wording instead. That is just as useful to us.
+  - type: textarea
+    id: example
+    attributes:
+      label: A made-up example
+      description: Keep the wording that matters, and change every name, number, amount, code and link.
+      placeholder: 123456 is your code to pay $10.00 at Example Shop
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of the text
+      options: [English, Bangla, Spanish, French, Hindi, Another language]
+    validations:
+      required: true
+  - type: dropdown
+    id: sender
+    attributes:
+      label: What kind of sender was it?
+      options: [A name, A short number, An ordinary phone number, A saved contact]
+    validations:
+      required: true
+  - type: dropdown
+    id: got
+    attributes:
+      label: What did SMSorted do?
+      multiple: true
+      options: [Label OTP, Label Bank, Label Bill, Label Delivery, Label Promo, No label, Put in Personal, Put in Business, Scam warning, No scam warning]
+    validations:
+      required: true
+  - type: input
+    id: wanted
+    attributes:
+      label: What should it have done?
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      description: Optional. Businesses write differently in different countries.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you post
+      options:
+        - label: My example is made up. It has no real codes, balances, names, numbers or links.
+          required: true
