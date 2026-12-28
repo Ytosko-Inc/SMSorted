@@ -335,6 +335,7 @@ private fun DetailPane(
             val thread by remember(page.threadId) { vm.dao.watchThread(page.threadId) }.collectAsStateWithLifecycle(null)
             val messages by remember(page.threadId, limit) { vm.dao.conversation(page.threadId, limit) }.collectAsStateWithLifecycle(emptyList())
             val choices by vm.app.settings.choices.collectAsStateWithLifecycle()
+            val sims = rememberSims()
             // Anything that arrives while the conversation is open has been seen.
             LaunchedEffect(messages.firstOrNull()?.id) { if (messages.any { it.incoming && !it.read }) vm.read(page.threadId) }
             LaunchedEffect(page.messageId, messages.size) {
@@ -348,12 +349,13 @@ private fun DetailPane(
                         copy = { copy(it, true) }, hold = { ask(Prompt.Message(it)) },
                         openLink = { url, risky -> if (risky) ask(Prompt.Confirm(R.string.open_link_q, context.getString(R.string.open_link_text, url), R.string.open_anyway) { outside.link(url) }) else outside.link(url) },
                         block = { confirmBlock(t) }, trust = { vm.trust(t.threadId) }, loadMore = { if (messages.size >= limit) limit += 120 }, draft = { vm.saveDraft(t.threadId, it) },
+                        sim = if (sims.size > 1) ({ SimButton(sims, t.sim ?: usualSim()) { vm.useSim(t.threadId, it) } }) else null,
                         sendPhoto = { text, photo -> vm.send(t.address, text, photo) },
                     ),
                 )
             }
         }
-        is Page.NewMessage -> NewMessagePage(page, vm::back) { to, text, photo -> vm.send(to, text, photo) { vm.back(); vm.open(Page.Conversation(it)) } }
+        is Page.NewMessage -> NewMessagePage(page, vm::back) { to, text, photo, sim -> vm.send(to, text, photo, sim) { vm.back(); vm.open(Page.Conversation(it)) } }
         Page.Search -> {
             val query by vm.query.collectAsStateWithLifecycle()
             val found by vm.found.collectAsStateWithLifecycle()

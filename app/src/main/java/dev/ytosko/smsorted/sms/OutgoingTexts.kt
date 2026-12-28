@@ -10,7 +10,8 @@ import dev.ytosko.smsorted.sms.mms.Photo
 
 interface SmsGateway {
     fun split(body: String): List<String>
-    fun send(id: Long, address: String, parts: List<String>)
+    /** [sim] is null when the phone should use its usual one. */
+    fun send(id: Long, address: String, parts: List<String>, sim: Int?)
 }
 
 class OutgoingTexts(
@@ -21,12 +22,13 @@ class OutgoingTexts(
     private val now: () -> Long,
 ) {
     /** Returns the new message's id, or null when there was nothing to send. Photos and groups need an MMS. */
-    suspend fun send(address: String, body: String, photo: Photo? = null): Long? {
+    suspend fun send(address: String, body: String, photo: Photo? = null, sim: Int? = null): Long? {
         val text = body.trim()
         if (text.isEmpty() && photo == null) return null
-        if (mms != null && (photo != null || isGroup(address))) return mms.send(address, text, photo)
+        if (mms != null && (photo != null || isGroup(address))) return mms.send(address, text, photo, sim)
         val sms = store.insertOutgoing(address, text, now())
         organizer.index(sms)
+        if (sim != null) organizer.useSim(sms.threadId, sim, byUser = true)
         dispatch(sms.id, address, text)
         return sms.id
     }
@@ -41,7 +43,7 @@ class OutgoingTexts(
         val parts = gateway.split(body)
         organizer.setStatus(id, SendStatus.SENDING, parts.size)
         try {
-            gateway.send(id, address, parts)
+            gateway.send(id, address, parts, organizer.message(id)?.let { organizer.thread(it.threadId) }?.sim)
         } catch (_: Exception) {
             organizer.setStatus(id, SendStatus.FAILED)
         }

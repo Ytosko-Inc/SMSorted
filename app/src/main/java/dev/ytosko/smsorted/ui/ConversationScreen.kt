@@ -99,6 +99,8 @@ class ConversationActions(
     val loadMore: () -> Unit,
     val draft: (String) -> Unit,
     val sendPhoto: (String, Photo) -> Unit = { _, _ -> },
+    /** The SIM button, on phones with two. */
+    val sim: (@Composable () -> Unit)? = null,
 )
 
 fun canReply(address: String) = isGroup(address) || senderType(address) != SenderType.NAME
@@ -285,7 +287,7 @@ private fun Composer(thread: ThreadRow, actions: ConversationActions) {
         actions.draft(text)
     }
     val photo = rememberPhotoChoice(thread.threadId)
-    TextBox(text, { text = it }, stringResource(R.string.text_message), photo = photo, mms = isGroup(thread.address)) {
+    TextBox(text, { text = it }, stringResource(R.string.text_message), photo = photo, mms = isGroup(thread.address), sim = actions.sim) {
         photo.ready?.let { actions.sendPhoto(text, it) } ?: actions.send(text)
         photo.remove(); text = ""
     }
@@ -293,7 +295,7 @@ private fun Composer(thread: ThreadRow, actions: ConversationActions) {
 
 /** Shared by conversations and new messages. Warns before one long text becomes several charged ones. */
 @Composable
-fun TextBox(text: String, change: (String) -> Unit, hint: String, enabled: Boolean = true, photo: PhotoChoice? = null, mms: Boolean = false, send: () -> Unit) {
+fun TextBox(text: String, change: (String) -> Unit, hint: String, enabled: Boolean = true, photo: PhotoChoice? = null, mms: Boolean = false, sim: (@Composable () -> Unit)? = null, send: () -> Unit) {
     val c = Sms.colors
     val haptics = LocalHapticFeedback.current
     val ready = enabled && if (photo?.uri != null) photo.ready != null else text.isNotBlank()
@@ -306,6 +308,7 @@ fun TextBox(text: String, change: (String) -> Unit, hint: String, enabled: Boole
             Text(stringResource(R.string.sent_as_parts, parts), Modifier.padding(start = 18.dp, bottom = 5.dp), style = Sms.small, color = c.mute)
         }
         Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.Bottom) {
+            sim?.invoke()
             BasicTextField(
                 text, change,
                 Modifier.weight(1f).semantics { contentDescription = hint },

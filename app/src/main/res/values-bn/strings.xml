@@ -303,4 +303,5 @@
         <item quantity="one">%1$dটি মেসেজ যোগ করা যায়নি। আবার চেষ্টা করতে পারেন।</item>
         <item quantity="other">%1$dটি মেসেজ যোগ করা যায়নি। আবার চেষ্টা করতে পারেন।</item>
     </plurals>
+    <string name="sim_button">SIM %1$d, %2$s থেকে যাবে। বদলাতে চাপুন</string>
 </resources>

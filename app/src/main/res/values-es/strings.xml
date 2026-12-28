@@ -312,4 +312,5 @@
         <item quantity="many">No se pudieron añadir %1$d de mensajes. Puedes intentarlo de nuevo.</item>
         <item quantity="other">No se pudieron añadir %1$d mensajes. Puedes intentarlo de nuevo.</item>
     </plurals>
+    <string name="sim_button">Se envía con la SIM %1$d, %2$s. Toca para cambiar</string>
 </resources>

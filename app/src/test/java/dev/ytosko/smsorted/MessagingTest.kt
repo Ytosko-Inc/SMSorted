@@ -69,13 +69,29 @@ class MessagingTest {
 
     private val sent = mutableListOf<Triple<Long, String, Int>>()
     private var gatewayBreaks = false
+    private val sims = mutableListOf<Int?>()
     private val texts = OutgoingTexts(store, organizer, object : SmsGateway {
         override fun split(body: String) = body.chunked(10)
-        override fun send(id: Long, address: String, parts: List<String>) {
-            if (gatewayBreaks) error("no signal"); sent += Triple(id, address, parts.size)
+        override fun send(id: Long, address: String, parts: List<String>, sim: Int?) {
+            if (gatewayBreaks) error("no signal"); sent += Triple(id, address, parts.size); sims += sim
         }
     }) { 100L }
     private suspend fun status(id: Long) = dao.message(id)!!.status
+
+    @Test fun `replies leave from the SIM the text arrived on, until the user picks another`() = runTest {
+        incoming.handle("+15550100001", listOf("hi"), 1, sim = 2)
+        val id = texts.send("+15550100001", "hello")!!
+        texts.send("+15550100001", "from my other number", sim = 1)
+        incoming.handle("+15550100001", listOf("ok"), 2, sim = 2)
+        texts.send("+15550100001", "still my choice")
+        texts.retry(id)
+        assertEquals(listOf<Int?>(2, 1, 1, 1), sims)
+    }
+
+    @Test fun `with one SIM nothing is remembered`() = runTest {
+        texts.send("+15550100001", "hello")
+        assertEquals(listOf<Int?>(null), sims)
+    }
 
     @Test fun `sending goes from sending to sent to delivered`() = runTest {
         val id = texts.send("+15550100001", "hello")!!

@@ -312,4 +312,5 @@
         <item quantity="many">%1$d de messages n\'ont pas pu être ajoutés. Vous pouvez réessayer.</item>
         <item quantity="other">%1$d messages n\'ont pas pu être ajoutés. Vous pouvez réessayer.</item>
     </plurals>
+    <string name="sim_button">Envoi avec la SIM %1$d, %2$s. Touchez pour changer</string>
 </resources>

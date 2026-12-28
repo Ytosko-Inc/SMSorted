@@ -303,4 +303,5 @@
         <item quantity="one">%1$d मैसेज नहीं जुड़ पाया। आप फिर कोशिश कर सकते हैं।</item>
         <item quantity="other">%1$d मैसेज नहीं जुड़ पाए। आप फिर कोशिश कर सकते हैं।</item>
     </plurals>
+    <string name="sim_button">SIM %1$d, %2$s से जाएगा। बदलने के लिए दबाएँ</string>
 </resources>

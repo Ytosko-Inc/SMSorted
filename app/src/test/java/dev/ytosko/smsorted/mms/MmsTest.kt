@@ -51,7 +51,7 @@ class MmsTest {
         organizer = Organizer(store, db) { people[it] }
         val plain = object : SmsGateway {
             override fun split(body: String) = listOf(body)
-            override fun send(id: Long, address: String, parts: List<String>) { texts += address }
+            override fun send(id: Long, address: String, parts: List<String>, sim: Int?) { texts += address }
         }
         outgoing = OutgoingTexts(store, organizer, plain, OutgoingMms(mms, organizer, gateway) { reports }) { time }
         incoming = IncomingMms(context, mms, organizer, { people[it] }, { alerts += it }, gateway) { outgoing.delivered(it) }

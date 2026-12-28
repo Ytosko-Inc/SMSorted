@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.ytosko.smsorted.data.*
+import dev.ytosko.smsorted.sms.Sim
 import dev.ytosko.smsorted.sorting.Label
 import dev.ytosko.smsorted.sorting.Section
 import dev.ytosko.smsorted.ui.*
@@ -102,6 +103,13 @@ class ScreensTest {
         screen.onNodeWithText("Block number").performClick()
         screen.onNodeWithText("It is safe").performClick()
         assertEquals(listOf("block", "trust"), events)
+    }
+
+    @Test fun `the SIM button shows which SIM is used, and only exists with two SIMs`() {
+        val two = listOf(Sim(4, 1, "Red"), Sim(7, 2, "Blue"))
+        show { SimButton(two, 7) { events += "sim $it" } }
+        screen.onNodeWithContentDescription("Sending with SIM 2, Blue. Tap to change").performClick()
+        assertEquals(listOf("sim 4"), events)
     }
 
     @Test fun `an empty text cannot be sent`() {

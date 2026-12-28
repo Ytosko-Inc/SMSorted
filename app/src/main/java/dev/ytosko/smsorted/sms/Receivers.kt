@@ -26,7 +26,7 @@ class SmsDeliverReceiver : BroadcastReceiver() {
         val parts = Telephony.Sms.Intents.getMessagesFromIntent(intent)?.filterNotNull().orEmpty()
         val address = parts.firstOrNull()?.displayOriginatingAddress ?: return
         finishLater(context) {
-            context.app.incoming.handle(address, parts.map { it.displayMessageBody.orEmpty() }, System.currentTimeMillis())
+            context.app.incoming.handle(address, parts.map { it.displayMessageBody.orEmpty() }, System.currentTimeMillis(), simOf(intent))
         }
     }
 }
@@ -51,18 +51,16 @@ class SendStatusReceiver : BroadcastReceiver() {
 }
 
 class AndroidSmsGateway(private val context: Context, private val wantsReports: () -> Boolean) : SmsGateway {
-    private val manager get() = context.getSystemService(SmsManager::class.java) ?: @Suppress("DEPRECATION") SmsManager.getDefault()
+    override fun split(body: String): List<String> = managerFor(context, null).divideMessage(body)
 
-    override fun split(body: String): List<String> = manager.divideMessage(body)
-
-    override fun send(id: Long, address: String, parts: List<String>) {
+    override fun send(id: Long, address: String, parts: List<String>, sim: Int?) {
         fun answer(action: String, part: Int) = PendingIntent.getBroadcast(
             context, 0, Intent(action, Uri.parse("smsorted://$part/$id"), context, SendStatusReceiver::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val sent = ArrayList(parts.indices.map { answer(SendStatusReceiver.SENT, it) })
         val delivered = if (wantsReports()) ArrayList(parts.indices.map { answer(SendStatusReceiver.DELIVERED, it) }) else null
-        manager.sendMultipartTextMessage(address, null, ArrayList(parts), sent, delivered)
+        managerFor(context, sim).sendMultipartTextMessage(address, null, ArrayList(parts), sent, delivered)
     }
 }
 

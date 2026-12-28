@@ -130,7 +130,9 @@ fun SearchPage(query: String, found: List<ListRow>, search: (String) -> Unit, op
 }
 
 @Composable
-fun NewMessagePage(start: Page.NewMessage, back: () -> Unit, send: (String, String, Photo?) -> Unit) {
+fun NewMessagePage(start: Page.NewMessage, back: () -> Unit, send: (String, String, Photo?, Int?) -> Unit) {
+    val sims = rememberSims()
+    var sim by remember { mutableStateOf<Int?>(null) }
     var to by remember { mutableStateOf(members(start.to).map { PhoneEntry(it, it, null) }) }
     var text by remember { mutableStateOf(start.text) }
     val photo = rememberPhotoChoice(Unit, start.photo)
@@ -138,8 +140,11 @@ fun NewMessagePage(start: Page.NewMessage, back: () -> Unit, send: (String, Stri
         Box(Modifier.weight(1f)) {
             PageFrame(stringResource(R.string.new_message), back) { Recipients(to) { to = it } }
         }
-        TextBox(text, { text = it }, stringResource(R.string.text_message), enabled = to.isNotEmpty(), photo = photo, mms = to.size > 1) {
-            send(to.joinToString(GROUP_SEPARATOR) { it.number }, text, photo.ready)
+        TextBox(
+            text, { text = it }, stringResource(R.string.text_message), enabled = to.isNotEmpty(), photo = photo, mms = to.size > 1,
+            sim = if (sims.size > 1) ({ SimButton(sims, sim ?: usualSim()) { sim = it } }) else null,
+        ) {
+            send(to.joinToString(GROUP_SEPARATOR) { it.number }, text, photo.ready, sim)
         }
     }
 }

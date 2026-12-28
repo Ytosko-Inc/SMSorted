@@ -53,6 +53,9 @@ data class ThreadRow(
     /** The user said a scam warning here was wrong. */
     val trusted: Boolean = false,
     val draft: String = "",
+    /** The SIM this conversation uses, on phones with two. */
+    val sim: Int? = null,
+    val simByUser: Boolean = false,
 )
 
 @Entity(tableName = "user_label")
@@ -88,7 +91,7 @@ data class ListRow(
 private const val COLUMNS = """
     t.threadId t_threadId, t.address t_address, t.name t_name, t.photo t_photo, t.section t_section,
     t.unknownSender t_unknownSender, t.userSection t_userSection, t.pinned t_pinned, t.archived t_archived,
-    t.blocked t_blocked, t.trusted t_trusted, t.draft t_draft,
+    t.blocked t_blocked, t.trusted t_trusted, t.draft t_draft, t.sim t_sim, t.simByUser t_simByUser,
     m.id m_id, m.threadId m_threadId, m.address m_address, m.body m_body, m.date m_date, m.incoming m_incoming,
     m.read m_read, m.status m_status, m.label m_label, m.suspicious m_suspicious, m.code m_code,
     m.labelByUser m_labelByUser, m.partsLeft m_partsLeft, m.attachments m_attachments"""

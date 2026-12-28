@@ -111,7 +111,7 @@ class FakeGateway : MmsGateway {
     val downloads = mutableListOf<Pending>()
     val acknowledged = mutableListOf<String>()
     var breaks = false
-    override fun send(id: Long, pdu: ByteArray) { if (breaks) error("no signal"); sent += id to pdu }
+    override fun send(id: Long, pdu: ByteArray, sim: Int?) { if (breaks) error("no signal"); sent += id to pdu }
     override fun download(message: Pending) { if (breaks) error("no signal"); downloads += message }
     override fun acknowledge(message: Pending) { acknowledged += message.transactionId }
 }

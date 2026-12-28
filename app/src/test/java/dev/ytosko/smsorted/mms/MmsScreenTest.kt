@@ -89,7 +89,7 @@ class MmsScreenTest {
 
     @Test fun `a new message can go to several people, each once`() {
         val sent = mutableStateOf("")
-        screen.setContent { SmsTheme(Look.LIGHT) { NewMessagePage(Page.NewMessage("+15550100001"), {}) { to, text, photo -> sent.value = "$to|$text|$photo" } } }
+        screen.setContent { SmsTheme(Look.LIGHT) { NewMessagePage(Page.NewMessage("+15550100001"), {}) { to, text, photo, _ -> sent.value = "$to|$text|$photo" } } }
         listOf("+15550100002", "555-010-0001").forEach { number ->
             screen.onNodeWithContentDescription("Add another person").performTextInput(number)
             screen.onNodeWithText("Send to $number").performClick()
@@ -102,7 +102,7 @@ class MmsScreenTest {
     @Test fun `a chosen photo is shown, can be removed, and can be sent without words`() {
         var sent: Photo? = null
         val start = Page.NewMessage("+15550100001", photo = "content://mms/part/${picture().id}")
-        screen.setContent { SmsTheme(Look.LIGHT) { NewMessagePage(start, {}) { _, _, photo -> sent = photo } } }
+        screen.setContent { SmsTheme(Look.LIGHT) { NewMessagePage(start, {}) { _, _, photo, _ -> sent = photo } } }
         screen.waitUntil(5_000) {
             ShadowLooper.idleMainLooper()
             screen.onNodeWithContentDescription("Send").performClick()

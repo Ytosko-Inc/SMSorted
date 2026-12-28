@@ -6,10 +6,11 @@ import dev.ytosko.smsorted.data.members
 
 /** Photos, and everything sent to a group. Which one, and what happens after, is up to OutgoingTexts. */
 class OutgoingMms(private val store: MmsStore, private val organizer: Organizer, private val gateway: MmsGateway, private val wantsReports: () -> Boolean) {
-    suspend fun send(address: String, text: String, photo: Photo?): Long {
+    suspend fun send(address: String, text: String, photo: Photo?, sim: Int? = null): Long {
         val to = members(address)
         val sms = store.saveOutgoing(to, messageParts(text, photo), deliveryReport = wantsReports() && to.size == 1)
         organizer.index(sms)
+        if (sim != null) organizer.useSim(sms.threadId, sim, byUser = true)
         dispatch(sms.id)
         return sms.id
     }
@@ -17,7 +18,7 @@ class OutgoingMms(private val store: MmsStore, private val organizer: Organizer,
     suspend fun dispatch(id: Long) {
         organizer.setStatus(id, SendStatus.SENDING, 1)
         try {
-            gateway.send(id, checkNotNull(store.request(id)) { "The message is no longer complete" }.toPdu())
+            gateway.send(id, checkNotNull(store.request(id)) { "The message is no longer complete" }.toPdu(), organizer.message(id)?.let { organizer.thread(it.threadId) }?.sim)
         } catch (_: Exception) {
             organizer.setStatus(id, SendStatus.FAILED)
         }

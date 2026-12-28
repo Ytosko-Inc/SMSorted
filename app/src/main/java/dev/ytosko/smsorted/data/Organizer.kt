@@ -223,6 +223,11 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
         forget(ids)
     }
 
+    /** Remembers the SIM. What the user picked is only changed by the user. */
+    suspend fun useSim(threadId: Long, sim: Int, byUser: Boolean) = change(listOf(threadId)) {
+        if (it.simByUser && !byUser) it else it.copy(sim = sim, simByUser = byUser)
+    }
+
     suspend fun pin(threadIds: List<Long>, pinned: Boolean) = change(threadIds) { it.copy(pinned = pinned) }
     suspend fun archive(threadIds: List<Long>, archived: Boolean) = change(threadIds) { it.copy(archived = archived) }
     suspend fun setBlocked(threadId: Long, blocked: Boolean) = change(listOf(threadId)) { it.copy(blocked = blocked) }

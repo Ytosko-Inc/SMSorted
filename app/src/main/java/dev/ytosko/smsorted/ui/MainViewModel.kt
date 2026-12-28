@@ -180,15 +180,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun forgetChoice(address: String) = act { organizer.forgetChoice(address) }
 
-    fun send(address: String, text: String, photo: Photo? = null, then: (Long) -> Unit = {}) = act {
+    fun send(address: String, text: String, photo: Photo? = null, sim: Int? = null, then: (Long) -> Unit = {}) = act {
         val id = try {
-            app.outgoing.send(address, text, photo)
+            app.outgoing.send(address, text, photo, sim)
         } catch (_: Exception) {
             // The phone's storage refused it, for example because another app is the SMS app now.
             return@act tell(Notice(R.string.mms_not_sent))
         } ?: return@act
         organizer.message(id)?.let { row -> viewModelScope.launch { then(row.threadId) } }
     }
+
+    fun useSim(threadId: Long, sim: Int) = act { organizer.useSim(threadId, sim, byUser = true) }
 
     fun retry(id: Long) = act { if (organizer.message(id)?.isWaiting == true) app.incomingMms.retry(id) else app.outgoing.retry(id) }
     fun saveDraft(threadId: Long, text: String) = act { dao.setDraft(threadId, text) }

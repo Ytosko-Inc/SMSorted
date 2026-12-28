@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.telephony.SmsManager
+import dev.ytosko.smsorted.sms.managerFor
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import androidx.core.content.FileProvider
@@ -17,7 +18,7 @@ import java.util.UUID
 interface MmsGateway {
     /** The largest message the carrier takes, in bytes. */
     val maxSize: Int
-    fun send(id: Long, pdu: ByteArray)
+    fun send(id: Long, pdu: ByteArray, sim: Int?)
     fun download(message: Pending)
     /** Without this, the network keeps offering a message we already have. */
     fun acknowledge(message: Pending)
@@ -41,23 +42,15 @@ class MmsFiles(private val context: Context) {
 class AndroidMmsGateway(private val context: Context) : MmsGateway {
     private val files = MmsFiles(context)
 
-    @Suppress("DEPRECATION")
-    private fun manager(subId: Int = -1): SmsManager {
-        val usual = context.getSystemService(SmsManager::class.java) ?: SmsManager.getDefault()
-        return when {
-            subId < 0 -> usual
-            Build.VERSION.SDK_INT >= 31 -> usual.createForSubscriptionId(subId)
-            else -> SmsManager.getSmsManagerForSubscriptionId(subId)
-        }
-    }
+    private fun manager(subId: Int = -1): SmsManager = managerFor(context, subId.takeIf { it >= 0 })
 
     private fun config(manager: SmsManager): Bundle = runCatching { manager.carrierConfigValues }.getOrNull() ?: Bundle.EMPTY
 
     override val maxSize: Int get() = config(manager()).getInt(SmsManager.MMS_CONFIG_MAX_MESSAGE_SIZE, 0).takeIf { it > 0 } ?: DEFAULT_MAX_SIZE
 
-    override fun send(id: Long, pdu: ByteArray) {
+    override fun send(id: Long, pdu: ByteArray, sim: Int?) {
         val file = files.create(pdu)
-        manager().sendMultimediaMessage(context, files.uri(file), null, null, answer(MmsStatusReceiver.SENT, id, file))
+        managerFor(context, sim).sendMultimediaMessage(context, files.uri(file), null, null, answer(MmsStatusReceiver.SENT, id, file))
     }
 
     override fun download(message: Pending) {

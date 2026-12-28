@@ -15,11 +15,12 @@ import kotlinx.coroutines.ensureActive
 
 /** Save, then sort, then announce. A problem while sorting must never lose or hide a text. */
 class IncomingHandler(private val store: MessageStore, private val organizer: Organizer, private val notifier: Notifier) {
-    suspend fun handle(address: String, parts: List<String>, date: Long) {
+    suspend fun handle(address: String, parts: List<String>, date: Long, sim: Int? = null) {
         val body = parts.joinToString("")
         val sms = attempt { store.insertIncoming(address, body, date) }
         val row = sms?.let { attempt { organizer.index(it) } }
         val thread = sms?.let { attempt { organizer.thread(it.threadId) } }
+        if (sms != null && sim != null) attempt { organizer.useSim(sms.threadId, sim, byUser = false) }
         if (thread?.blocked == true) return
         notifier.show(alertFor(address, body, sms, row, thread))
     }

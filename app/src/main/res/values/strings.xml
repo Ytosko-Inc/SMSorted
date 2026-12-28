@@ -304,4 +304,5 @@
         <item quantity="one">%1$d message could not be added. You can try again.</item>
         <item quantity="other">%1$d messages could not be added. You can try again.</item>
     </plurals>
+    <string name="sim_button">Sending with SIM %1$d, %2$s. Tap to change</string>
 </resources>
