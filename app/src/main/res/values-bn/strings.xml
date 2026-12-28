@@ -226,4 +226,70 @@
         <item quantity="one">%1$dটি পুরোনো কোড একেবারে মুছে যাবে।</item>
         <item quantity="other">%1$dটি পুরোনো কোড একেবারে মুছে যাবে।</item>
     </plurals>
+    <string name="backup">ব্যাকআপ</string>
+    <string name="backup_line">ব্যাকআপ রাখুন বা ফেরত আনুন</string>
+    <string name="backup_line_detail">নিরাপদ কপি রাখুন, বা নতুন ফোনে নিয়ে যান</string>
+    <string name="backup_save">ব্যাকআপ রাখুন</string>
+    <string name="backup_save_text">আপনার মেসেজ, লেবেল ও পছন্দ একটি ফাইলে রাখে। ফাইলটি কোথায় থাকবে তা আপনি ঠিক করবেন। ছবি ও গ্রুপ মেসেজ এতে থাকে না।</string>
+    <string name="backup_restore">ব্যাকআপ ফেরত আনুন</string>
+    <string name="backup_restore_text">ব্যাকআপ ফাইল থেকে মেসেজ ফিরিয়ে আনে। এই ফোনের কিছুই মুছবে না, আর যেসব মেসেজ আগে থেকেই আছে সেগুলো বাদ যাবে।</string>
+    <string name="backup_make_password">একটি পাসওয়ার্ড ঠিক করুন</string>
+    <string name="backup_make_password_text">এটি ফাইলটি তালা দিয়ে রাখে, যাতে অন্য কেউ আপনার মেসেজ পড়তে না পারে। ব্যাকআপ ফেরত আনতে এটি লাগবে।</string>
+    <string name="backup_password">পাসওয়ার্ড</string>
+    <string name="backup_password_again">একই পাসওয়ার্ড আবার লিখুন</string>
+    <string name="backup_password_short">অন্তত %1$dটি অক্ষর দিন।</string>
+    <string name="backup_password_differs">পাসওয়ার্ড দুটি এখনো এক নয়।</string>
+    <string name="backup_warning">পাসওয়ার্ডটি কোথাও লিখে রাখুন। ভুলে গেলে এই ব্যাকআপ আর কেউ খুলতে পারবে না, আমরাও না।</string>
+    <string name="backup_show">দেখান</string>
+    <string name="backup_hide">লুকান</string>
+    <string name="backup_choose_place">কোথায় রাখবেন বেছে নিন</string>
+    <string name="backup_choose_file">ব্যাকআপ ফাইল বেছে নিন</string>
+    <string name="backup_other_file">অন্য ফাইল বেছে নিন</string>
+    <string name="backup_enter_password">ব্যাকআপের পাসওয়ার্ড দিন</string>
+    <string name="backup_enter_password_text">এই ব্যাকআপ রাখার সময় যে পাসওয়ার্ড ঠিক করেছিলেন, সেটি দিন।</string>
+    <string name="backup_file">ফাইল: %1$s</string>
+    <string name="backup_saving">ব্যাকআপ রাখা হচ্ছে</string>
+    <string name="backup_restoring">ব্যাকআপ ফেরত আনা হচ্ছে</string>
+    <string name="backup_step_preparing">প্রস্তুত হচ্ছে</string>
+    <string name="backup_step_saving">%2$dটির মধ্যে %1$dটি মেসেজ রাখা হয়েছে</string>
+    <string name="backup_step_checking">ফাইলটি পুরো আছে কি না দেখা হচ্ছে</string>
+    <string name="backup_step_adding">%2$dটির মধ্যে %1$dটি মেসেজ দেখা হয়েছে</string>
+    <string name="backup_keep_open">এই পাতা থেকে বেরোতে পারেন। শুধু শেষ না হওয়া পর্যন্ত SMSorted বন্ধ করবেন না।</string>
+    <string name="backup_saved">আপনার ব্যাকআপ রাখা হয়েছে</string>
+    <string name="backup_saved_more">ফাইল ও পাসওয়ার্ড দুটোই নিরাপদ জায়গায় রাখুন।</string>
+    <string name="backup_restored">আপনার ব্যাকআপ ফেরত এসেছে</string>
+    <string name="backup_save_failed">ব্যাকআপ রাখা যায়নি</string>
+    <string name="backup_save_failed_more">ফোনে যথেষ্ট খালি জায়গা আছে কি না দেখুন, বা অন্য জায়গা বেছে নিন। তারপর আবার চেষ্টা করুন।</string>
+    <string name="backup_restore_failed">ফেরত আনার কাজ শেষ হয়নি</string>
+    <string name="backup_restore_failed_more">নিশ্চিন্তে আবার চেষ্টা করতে পারেন। যেসব মেসেজ যোগ হয়ে গেছে সেগুলো বাদ যাবে।</string>
+    <string name="backup_wrong_password">পাসওয়ার্ডটি ঠিক নয়</string>
+    <string name="backup_wrong_password_more">কিছুই বদলায়নি। বড় হাতের অক্ষর ও ফাঁকা জায়গা মিলিয়ে দেখে আবার চেষ্টা করুন।</string>
+    <string name="backup_damaged">ফাইলটি নষ্ট হয়ে গেছে</string>
+    <string name="backup_damaged_more">এর কিছু অংশ নেই বা বদলে গেছে, তাই কিছুই ফেরত আনা হয়নি। ফাইলটি আবার কপি করুন, বা অন্য ব্যাকআপ ব্যবহার করুন।</string>
+    <string name="backup_not_ours">এটি SMSorted এর ব্যাকআপ নয়</string>
+    <string name="backup_not_ours_more">SMSorted থেকে রাখা ফাইলটি বেছে নিন। নামের শেষে সাধারণত .smsorted থাকে।</string>
+    <string name="backup_too_new">ব্যাকআপটি SMSorted এর নতুন সংস্করণের</string>
+    <string name="backup_too_new_more">এই ফোনে SMSorted আপডেট করে আবার চেষ্টা করুন।</string>
+    <string name="backup_not_default">মেসেজ ব্যাকআপ রাখতে বা ফেরত আনতে SMSorted কে আপনার এসএমএস অ্যাপ হতে হবে।</string>
+    <string name="backup_try_again">আবার চেষ্টা করুন</string>
+    <plurals name="backup_saved_count">
+        <item quantity="one">ফাইলে %1$dটি মেসেজ আছে।</item>
+        <item quantity="other">ফাইলে %1$dটি মেসেজ আছে।</item>
+    </plurals>
+    <plurals name="backup_added">
+        <item quantity="one">%1$dটি মেসেজ যোগ হয়েছে।</item>
+        <item quantity="other">%1$dটি মেসেজ যোগ হয়েছে।</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%1$dটি আগে থেকেই এই ফোনে ছিল।</item>
+        <item quantity="other">%1$dটি আগে থেকেই এই ফোনে ছিল।</item>
+    </plurals>
+    <plurals name="backup_labels">
+        <item quantity="one">%1$dটি লেবেল যোগ হয়েছে।</item>
+        <item quantity="other">%1$dটি লেবেল যোগ হয়েছে।</item>
+    </plurals>
+    <plurals name="backup_not_added">
+        <item quantity="one">%1$dটি মেসেজ যোগ করা যায়নি। আবার চেষ্টা করতে পারেন।</item>
+        <item quantity="other">%1$dটি মেসেজ যোগ করা যায়নি। আবার চেষ্টা করতে পারেন।</item>
+    </plurals>
 </resources>

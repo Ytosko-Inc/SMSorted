@@ -216,6 +216,9 @@ fun SettingsPage(choices: Choices, actions: SettingsActions) = PageFrame(stringR
                 }
             }
         }
+        Card(stringResource(R.string.backup)) {
+            MenuLine(stringResource(R.string.backup_line), Icons.folder, stringResource(R.string.backup_line_detail)) { actions.open(Page.Backup) }
+        }
         Card(stringResource(R.string.set_advanced)) {
             SwitchLine(stringResource(R.string.delivery_reports), stringResource(R.string.delivery_reports_detail), choices.deliveryReports) { on -> actions.change { it.copy(deliveryReports = on) } }
             MenuLine(stringResource(R.string.emergency_alerts), Icons.warning, stringResource(R.string.emergency_alerts_detail), onClick = actions.emergency)

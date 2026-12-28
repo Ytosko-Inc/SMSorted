@@ -178,4 +178,5 @@ interface MessageDao {
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): MessageDao
+    abstract fun backupDao(): BackupDao
 }
