@@ -195,7 +195,7 @@
     <string name="setup_title">চলুন প্রস্তুত করি</string>
     <string name="setup_text">আপনার পুরোনো মেসেজ আগে থেকেই আছে। কিছুই হারাবে না।</string>
     <string name="step_default">SMSorted কে আপনার এসএমএস অ্যাপ করুন</string>
-    <string name="step_default_why">মেসেজ পাওয়া ও পাঠানোর জন্য দরকার</string>
+    <string name="step_default_why">তালিকা থেকে SMSorted বেছে নিয়ে ডিফল্ট করুন</string>
     <string name="step_contacts">নাম দেখান</string>
     <string name="step_contacts_why">যাতে নম্বর নয়, মায়ের নাম দেখেন</string>
     <string name="step_notifications">নোটিফিকেশন চালু করুন</string>

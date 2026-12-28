@@ -196,7 +196,7 @@
     <string name="setup_title">Let\'s get you ready</string>
     <string name="setup_text">Your old messages are already waiting. Nothing gets lost.</string>
     <string name="step_default">Make SMSorted your SMS app</string>
-    <string name="step_default_why">Needed to receive and send texts</string>
+    <string name="step_default_why">Choose SMSorted in the list, then Set as default</string>
     <string name="step_contacts">Show names</string>
     <string name="step_contacts_why">So you see Mom, not a number</string>
     <string name="step_notifications">Turn on notifications</string>
