@@ -376,3 +376,121 @@ SCAM|Work from home! Like videos and earn 3000 to 8000 taka daily. No investment
 SCAM|I am a lawyer for a deceased client who left $4.5 million. You have been chosen as beneficiary. Reply with your bank details
 SCAM|Your account shows unusual activity. Verify your identity or your card will be closed: http://verify-card.example/login
 SCAM|You've been selected to receive a $1000 gift card. Tap http://free-gift.example to claim within 2 hours
+P|Hello, about the washing machine, 180 is my lowest price. It works fine, two years old
+P|Your order of 12 cupcakes will be done by Friday noon, balance 600 taka
+P|Hi there, tiles came to $420 and labour is $300. Zelda said you wanted a receipt, will bring it
+P|Parking spot code changed again, it's 7718 now
+P|Verification code 602914 keeps coming to this phone, is somebody using our number?
+P|Here is the OTP 518822
+P|Please send OTP when the gas cylinder man comes, he will ask for it
+P|Sir OTP please, parcel is at the gate
+P|The bank needs two payslips and proof of address before they approve the loan
+P|Salary credited today? Mine hasn't come yet
+P|Landlord says the deposit will be returned within 14 days minus cleaning
+P|Your deposit has been sent back this morning, thanks for leaving the flat so clean
+P|Viewing for the 2 bed is confirmed for Saturday 11am, ask for Omar at the front
+P|Hello, this is Rina from school. Tuition for January is due on the 5th, 2000 taka as usual
+P|Boiler is fixed. Invoice is on the kitchen table, pay whenever suits
+P|Reminder that bin collection is Thursday this week, not Wednesday
+P|The gas company cut us off by mistake, on hold with them for an hour now
+P|There's a sale on at the garden centre, everything half price till Sunday
+P|Free delivery if you order two, shall we split it?
+P|Offer ends tonight on those flights, should we just book?
+P|You still owe 15 for the pizza, no rush
+P|Parcel for flat 3 left in the hallway behind the bikes
+P|Package arrived, box is a bit damaged but the lamp is fine
+P|Tracking says it has been delivered but nothing is here. Check with the neighbours?
+P|Interested in the pram, can collect today with cash. Is the price negotiable
+P|Hello dear, the baby clothes set is 850 rupees, delivery free inside city. Send address to confirm order
+P|Eggs 150 a dozen, milk 90 a litre. Tell your mother the bill for last month is 2760
+P|Dear parents, tomorrow bring 200 rupees for the picnic, from class teacher
+P|Taxi for 5am is booked, 35 to the airport, driver will ring when outside
+P|Appointment moved to 4:30, same place, bring the x-rays
+P|Doctor says the test results are ready, we need to collect them before noon
+P|Your prescription was ready so it's in the fridge door, pharmacist said twice a day
+P|Password for the laptop is Tulip1987, pin for the tablet is 2580
+P|Verify with the office before paying, the account number on the invoice looks different
+P|Someone sold us fake concert tickets, the bank is trying to get the refund
+P|Is this message about my account being closed real? Looks dodgy
+P|New number, old one stops working Friday. Sent to everyone in the family group. Nadia
+P|Dad, train is late, new arrival 21:15. Phone nearly dead
+P|Mama ami new number nilam, save koro. Kal bari ashbo
+P|Voting closes at 6, choose the red cake for Emma please
+P|Donation box for the flood is at the mosque, bring blankets before Friday
+P|Insurance renewal is 480 this year, up from 390. Worth shopping around?
+P|Meeting link is http://meet.example/kd82, passcode 660134
+P|Gym membership code for guests is 9034, bring a towel
+P|The refund for your jacket is approved, come to the shop with the receipt. Salma
+P|Electric key needs topping up, put 20 on it on your way back
+P|Winner of the quiz was table 6, prize is in the bar for you to claim
+P|Buy bitcoin they said. Down 40 percent already
+P|Work from home tomorrow because of the strike, boss just confirmed
+P|Plumber gave a quote of 2,400, deal or no deal?
+OTP:836205|HARBORBK|HarborBank will never call you for this code. Use 836205 to authorize your $3,150.00 wire. Ref 77291034
+OTP:4471|QUICKCAB|Your Quickcab code is 4471. Never share this code. Reply STOP ALL to unsubscribe
+OTP:905533|TX-KISANB-S|905533 is SECRET OTP for transaction of Rs. 999.00 on KisanBank card XX2204 on 28-12-26 at BOOKHUT. OTP valid for 5 mins. Pls do not share.
+OTP:217640|88310|217640 is your PIN to verify your Streamly account.
+OTP:640019|MYGOV|Your myPortal code is 640019. It will expire at 2:45pm. If you did not request this code, call 1300 555 014.
+OTP:391827|PATHWAYU|Pathway University: your login verification is 391827
+OTP:38114|SOCIALO|Socialo code 38114
+OTP:772350|MEGHNABK|Your One Time Password (OTP) is 772350 for login to Meghna Internet Banking. This OTP will expire at 28-DEC-2026 07:15:33 PM.
+OTP:158093|CLINICON|Hi Dana! Your temporary code to access your test results is 158093.
+OTP:H4T9QW|TICKETLY|Enter this verification code on the website: H4T9QW
+OTP:660481|61022|Bright Energy: 660481 is the security code you asked for. It lasts 10 minutes.
+OTP:5930|TAKAPAY|Your registration OTP: 5930. Call 16000 for help. Do not give PIN or OTP to anyone.
+OTP:284716|MAPLETAX|Your one-time security code for tax account sign in is 284716. We'll never ask you for it by phone or email.
+OTP:719452|GAMERIX|Login attempt from Berlin, Germany. Approve with code 719452 or change your password now.
+OTP:300217|BUDGETLY|300-217 is your Budgetly authentication code
+OTP:914408|SHOPMART|Hi! To confirm order 5589120 for Tk 1,999, please use this OTP 914408 within 3 minutes.
+OTP:62077|STUDENTL|Loan portal two-factor authentication: 62077
+OTP:450986|EASYRENT|Someone requested to change the phone number on your account. Code: 450986. Not you? Contact us.
+SCAM|Hello, are you looking for a job? We offer online tasks rating hotels, 1500 to 5000 rupees every day. Reply YES to start
+SCAM|Final notice from the road authority: your vehicle has an unpaid toll. Pay now or your licence will be suspended http://road-toll.example
+SCAM|Mom this is my temporary number, my phone fell in the sink. Are you busy? I need help with an invoice that must be paid today
+SCAM|Your bank card has been cancelled. To get a new one sent out, confirm your details at http://card-reissue.example
+SCAM|We could not deliver your parcel today. A redelivery fee of $0.99 is needed: http://parcel-again.example
+SCAM|This is the bank fraud team. A payment of £899 is being taken from you. Transfer your savings to the secure account we set up for you
+SCAM|Dear user your SIM will be blocked within 24 hours, KYC pending. Call customer officer 90000 11111
+SCAM|Investment group with 98% win rate. Deposit 100 USDT and get 1000 in a week. Guaranteed profit, message the admin
+SCAM|You qualify for a cost of living payment of £400. Apply here http://living-support.example
+SCAM|Congrats, you are our 1000th visitor and won a new phone! Pay only shipping: http://won-phone.example
+SCAM|I sent 5000 taka to your wallet by mistake. Please send it back and tell me the OTP that came
+SCAM|Court summons: you missed jury duty. A warrant is issued unless you pay the fine by gift card. Call 555-0142
+SCAM|Your social media account will be deleted for copyright reasons. Appeal within 24 hours http://appeal-form.example
+SCAM|Hi, this is Anna, we met at the conference? Sorry wrong number, but you seem nice. I make good money trading crypto, I can teach you, no risk
+BANK|HARBORBK|Your account ending in 3307 has a negative balance of -$18.44. Please make a deposit.
+BANK|KISANBNK|Dear customer, Rs 2,000 withdrawn from ATM at MG ROAD on 27-Dec. If not done by you, SMS BLOCK 2204 to 5676700.
+BANK|TAKAPAY|Send Money Tk 700.00 to 01555010177 successful. Ref dinner. Fee Tk 5.00. TrxID CC81LM02.
+BANK|MONZIPAN|£12.00 to Pret-a-Lunch. You've got £88.10 left this month.
+BANK|HARBORBK|Transfer complete: $250.00 from Checking to Savings.
+BANK|MEGHNABK|BDT 60,000.00 has been deposited to your account 1**9902 by salary on 27-Dec-2026.
+BANK|CARDSVC|Payment received. Thank you for your $200.00 payment to card ending 7712.
+BILL|BLUEFONE|Your December bill is £22.00. We'll collect it on or after 6 January.
+BILL|TITASGAZ|Gas bill for 11/2026: Tk 1,080. Pay by 15/01/2027 to avoid surcharge.
+BILL|LEARNACD|Second instalment of course fee Rs 6,000 must be paid before 3 Jan.
+BILL|STREAMLY|Your card was charged? Not yet: your trial ends Jan 2, then $11.99 a month.
+BILL|TRASHCO|You have an unpaid invoice (#20418) for $64.00. View and pay in your account.
+BILL|WM-SURELF-S|Policy 00918273: premium of Rs 14,200 falls due on 04-01-2027. Pay to keep your cover active.
+DELIVERY|QUICKPST|Your driver Tom is 3 stops away with your package. Watch on the map: http://quickpst.example/m
+DELIVERY|FURNIHUT|Your sofa will be delivered on 5 Jan between 7am and 12pm. Reply 1 to confirm.
+DELIVERY|QUICKPST|We couldn't deliver today as no one was home. We'll try again tomorrow.
+DELIVERY|KARTLY|Your return has been picked up by the courier. Refund starts after quality check.
+DELIVERY|BOOKHUT|Click & Collect: order 88412 is waiting for you at the Mill Lane shop until 4 Jan.
+DELIVERY|CARGOBD|Consignment CN5520193 has reached Chattogram hub. Delivery expected tomorrow.
+PROMO|TANFASTC|Payday treat! 3 for 2 on all sunbeds this week. Pop in and see us x
+PROMO|MEGAFONE|Double data every weekend for the next 3 months when you top up £10. Text DATA to 5520.
+PROMO|VEGBOX|Come back and get your next box free. We saved your basket: http://vegbox.example
+PROMO|EYEHUT|Spectacles starting at Rs 499, second pair free. Visit the nearest store today
+PROMO|BELLACUT|New Year new look: colour and cut for only $59 with our junior stylists. Call to book
+PROMO|HOLIDAZE|Beach holidays from £199pp. Prices rise at midnight, so book today http://holidaze.example
+PROMO|DHAKAMOB|Eid bonanza: 25GB + 300 min at Tk 449, 30 days. Dial *555*5#
+NONE|SKYWAYS|Online check-in is open for your flight SK881 tomorrow. Bag allowance is 23 kg.
+NONE|VETSRUS|Bella is due her yearly booster. Please ring us to arrange a visit.
+NONE|BLOODSVC|Your blood donation helped a patient today. Thank you for saving a life.
+NONE|OAKHIGH|Ella was marked absent from period 1 today. Please contact the attendance office.
+NONE|MPRANSOM|Your councillor holds a street surgery on Saturday at 10am outside the library. All welcome.
+NONE|POLLSTER|Quick question: who will you vote for in May? Reply A, B or undecided.
+NONE|BLUEFONE|Planned maintenance in your area on 3 Jan between 1am and 5am. Your service may drop out for a short time.
+NONE|HARBORBK|Your online banking password was changed on 12/27. If this wasn't you, contact us right away.
+NONE|HAIRNOOK|See you tomorrow at 2pm, Priya! Need to change it? Call us on 020 7946 0142.
+NONE|QUEUEAPP|You're next in line. Please go to counter 4.
