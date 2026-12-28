@@ -17,14 +17,19 @@ class Sorter(packs: List<LanguagePack>) {
     private val urgent = Phrases(packs.flatMap { it.urgent })
     private val notCodes = Phrases(packs.flatMap { it.notOtp })
     private val asksForCode = Phrases(packs.flatMap { it.asksForCode })
+    private val refuses = Phrases(packs.flatMap { it.refuses })
+    private val person = Phrases(packs.flatMap { it.person })
+    private val warnsOfScam = Phrases(packs.flatMap { it.warnsOfScam })
+    private val scams = packs.flatMap { it.scams }.map { groups -> groups.map(::Phrases) }
     private val link = Regex("https?://|www\\.|(?<![\\w@])[a-z0-9-]+\\.[a-z]{2,6}/")
 
     fun label(m: Incoming): Label? {
         if (m.savedContact || suspicious(m)) return null
-        if (senderType(m.address) == SenderType.PHONE && !readsAsBusiness(m)) return null
+        val fromPhone = senderType(m.address) == SenderType.PHONE
+        if (fromPhone && !readsAsBusiness(m)) return null
         val text = normalize(m.body)
         return when {
-            otp.find(text) != null && !completed.matches(text) -> Label.OTP
+            otp.find(text, fromPhone) != null && !completed.matches(text) -> Label.OTP
             indiaSuffix(m.address) == 'P' -> Label.PROMO
             bank.matches(text) -> Label.BANK
             bill.matches(text) -> Label.BILL
@@ -37,13 +42,17 @@ class Sorter(packs: List<LanguagePack>) {
     fun readsAsBusiness(m: Incoming): Boolean {
         if (suspicious(m)) return false
         val text = normalize(m.body)
-        return otp.find(text) != null || business.matches(text)
+        if (senderType(m.address) != SenderType.PHONE) return otp.find(text) != null || business.matches(text)
+        return !person.matches(text) && (otp.find(text, fromPhone = true) != null || business.matches(text))
     }
 
     /** An ordinary, unsaved number that acts like a bank or asks for a code. */
     fun suspicious(m: Incoming): Boolean {
         if (m.savedContact || senderType(m.address) != SenderType.PHONE) return false
         val text = normalize(m.body)
-        return (asksForCode.matches(text) && !notCodes.matches(text)) || (claims.matches(text) && (urgent.matches(text) || link.containsMatchIn(text)))
+        if (warnsOfScam.matches(text)) return false
+        return (asksForCode.matches(refuses.removeFrom(text)) && !notCodes.matches(text)) ||
+            (claims.matches(text) && (urgent.matches(text) || link.containsMatchIn(text))) ||
+            scams.any { groups -> groups.all { it.matches(text) } }
     }
 }

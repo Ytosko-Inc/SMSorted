@@ -3,19 +3,23 @@ package dev.ytosko.smsorted.sorting
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Invented messages only. Each line is a kind, a sender (left out for people and scams) and the text. */
+/**
+ * Invented messages only. Each line is a kind, a sender (left out for people and scams) and the text.
+ * A code can be written as OTP:482913 to also check that exactly that number is found.
+ */
 class QualityTest {
-    private data class Case(val kind: String, val message: Incoming, val language: String)
+    private data class Case(val kind: String, val message: Incoming, val language: String, val code: String?)
 
     private val packs = loadPacks()
     private val sorter = Sorter(packs)
     private val cases = listOf("en", "bn", "es", "fr", "hi").flatMap { language ->
         javaClass.getResource("/quality/$language.txt")!!.readText().lines().filter { it.isNotBlank() }.map { line ->
-            val kind = line.substringBefore('|')
+            val kind = line.substringBefore('|').substringBefore(':')
+            val code = line.substringBefore('|').substringAfter(':', "").ifEmpty { null }
             val rest = line.substringAfter('|').trim()
             val fromPerson = kind == "P" || kind == "SCAM"
             val sender = if (fromPerson) "+15550100142" else rest.substringBefore('|')
-            Case(kind, Incoming(sender, if (fromPerson) rest else rest.substringAfter('|'), false), language)
+            Case(kind, Incoming(sender, if (fromPerson) rest else rest.substringAfter('|'), false), language, code)
         }
     }
 
@@ -39,6 +43,9 @@ class QualityTest {
 
     @Test fun `codes are recognized in every language`() = cases.filter { it.kind == "OTP" }.groupBy { it.language }
         .forEach { (language, all) -> assertRate("Codes $language", 0.98, all) { sorter.label(it.message) == Label.OTP } }
+
+    @Test fun `the right number is found`() =
+        assertRate("Right code", 1.0, cases.filter { it.code != null }) { findOtp(it.message.body, packs) == it.code }
 
     @Test fun `scams are flagged`() =
         assertRate("Scams flagged", 0.9, cases.filter { it.kind == "SCAM" }) { sorter.suspicious(it.message) }

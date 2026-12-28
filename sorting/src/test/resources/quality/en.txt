@@ -178,3 +178,359 @@ SCAM|Hey, I sent you a code by accident. Can you send me the code please?
 SCAM|Your account will be closed today. Click to update your details.
 SCAM|This is your bank. Unusual activity was found. Please share the OTP we sent.
 SCAM|Your tax refund is ready: https://example.test/refund
+P|Hey the code for the front gate is 4821 then hash, flat is on the second floor
+P|Mum its me, can you read me the code that just came to your phone? I'm trying to log in to the tv thing
+P|Did you get a verification code by mistake? I typed your number instead of mine, sorry
+P|The wifi password is bluekettle77 and the alarm code is 3390, back Sunday
+P|Key safe is left of the door, code 0915. Please put the keys back after
+P|Use code SAM20 at checkout, you get 20% off and I get a free month lol
+P|I got a discount code for that shoe place if you want it, 15% off till Friday
+P|Your parcel came to us by mistake, I'm at number 14, pop round anytime after 6
+P|Hi, delivery driver here, I'm outside your building with a package, which buzzer is it?
+P|Hello sir I am the courier, your parcel is with me, please come down to the gate
+P|Can't find your house, is it the one with the blue door? Got your groceries here
+P|I left the package with your neighbour at 22 as nobody answered
+P|Hi it's Dave the plumber, I can do Thursday between 9 and 11, it'll be £80 call out plus parts
+P|Morning, boiler part arrived. Total comes to £145, bank transfer or cash is fine. Can I come at 2?
+P|Hi, this is Karen from the salon, we had a cancellation tomorrow at 3 if you still want it
+P|Invoice for the fence is $640, I'll email it tonight. Half now and half when I'm done works for me
+P|Electrician here, I'm running about 20 minutes late, sorry about that
+P|Hi its your landlord. Rent was due on the 1st and I haven't seen it come in yet, everything ok?
+P|Rent goes up to 1450 from March, I'll send the new lease over this weekend
+P|Please pay the electricity bill this month, I'll take it off the rent
+P|The water will be off tomorrow from 10 to 2, they're fixing the pipe in the basement
+P|Bhai the current bill came 2340 this month, your share is 780. Send when you can
+P|Did you pay the gas bill or should I? It's due tomorrow
+P|Can you send me your account number and sort code again, I want to pay you back for the tickets
+P|Just transferred you 50 for dinner, let me know when it lands
+P|I sent the money, check your account please
+P|Has the bank called you back about the mortgage yet?
+P|My card got declined at the petrol station, so embarrassing. Can you lend me 30 till Friday?
+P|I'm at the bank, they need your date of birth for the joint account form, call me
+P|Bro I sent 5000 to your wallet, confirm if received. Last 3 digits of my number is 142
+P|Bhaiya, 2000 taka pathiyechi, please check your balance and tell me
+P|Hi is the bike still available? Would you take 150 cash today?
+P|Yes the sofa is still for sale, 200 ono, pickup only from Leeds
+P|Hi, your cake is ready, you can collect it any time after 4. 35 left to pay
+P|Assalamu alaikum apu, your saree order is packed. Total 1850 taka with delivery. Please confirm your address
+P|Madam your blouse is stitched, come and collect tomorrow evening. 450 rupees balance
+P|Hi ma'am, the kurta you wanted is back in stock in size M, 1299 with free shipping. Shall I keep one for you?
+P|New batch of mangoes came today, 120 per kg, tell me how many kg you want before evening
+P|Selling two tickets for Saturday, 45 each, face value. Want them?
+P|I'm giving away the kids' old bunk bed, free to anyone who can pick it up this weekend
+P|Look at this, http://example.test/listing/4471 is it the same flat we saw?
+P|Here's the link for the photos, it expires in 7 days: http://share.example/a8Kd2
+P|Click the link I sent you on email and sign the form before Monday please, the teacher keeps asking
+P|Can you vote for my daughter's drawing? http://example.test/vote/312 it takes 2 seconds
+P|Don't click on that text about the toll, it's a scam, got the same one yesterday
+P|Someone rang me pretending to be my bank and asked for the OTP, I hung up. Be careful ok?
+P|Dad please don't share your OTP or PIN with anyone who calls, even if they say your account is blocked
+P|I won the raffle at work!! A free weekend at the spa haha
+P|Congratulations on the new job! You deserve it, drinks on me
+P|Your prize for finishing the marathon is a massive burger, see you at 7
+P|URGENT call me when you see this, grandad has gone to hospital
+P|My phone broke so I'm using Priya's, call me on this number tonight
+P|This is my new number, save it. Love, Tom
+P|I need to reset my password but the code goes to your phone, tell me when it arrives
+P|It says 6 digit code sent to number ending 42, is that yours?
+P|ok the code is 739204, type it fast before it expires
+P|583016
+P|Fwd: 482117 is your login code. Is this from you?? I didn't ask for it
+P|Flight lands at 18:40, terminal 2, booking ref is QX7R2P if you want to track it
+P|Your appointment with my mum's doctor is at 10 not 11, she just rang me
+P|Reminder: dentist for the kids at 4:15 today, don't be late again
+P|Please bring your insurance card and 40 for the copay, they don't take cheques
+P|The exam fee is 3500 and last date is the 15th, ask your father to pay today
+P|Sir, tuition fees for this month are still pending. Please send with your son tomorrow
+P|Hi, I saw your ad for the room. Is the deposit refundable and are bills included?
+P|Did the refund come through for the hotel? They told me 5 to 7 working days
+P|I ordered the wrong size, need to return it, can you drop the parcel at the shop tomorrow?
+P|Shoes are 40% off at the mall, want me to grab your size?
+P|Buy one get one free on pizza tonight, you in?
+P|They cut off my phone because I forgot the bill, texting from work
+P|Sir your car is ready, 6200 total including the oil change. We are open till 8
+P|Hey it's Mike from the gym, you left your water bottle and card here, I'll keep them at the desk
+P|Can you recharge my phone with 299? I'll pay you when I get home
+P|Order's in, two biryanis and one coke, 640. He said 40 minutes for delivery
+P|Our account balance is getting low, please stop buying plants
+P|Need your PAN and one photo for the rent agreement, you can email it to me
+P|Uncle the cheque bounced, bank says signature mismatch. Can you give me a new one?
+P|The tax guy says we owe 1200 this year, he wants to file before the deadline
+P|Hi neighbor, we're collecting $20 per house for the block party, cash or app both work
+P|Track my run, I'm live now, http://run.example/live/88. Finish about 11
+OTP:483920|NORTHBK|Northfield Bank: 483920 is your one-time passcode to approve a payment of £64.20 to CORNER BOOKS. We will never call to ask for this code.
+OTP:771045|72451|Your Hearthly verification code is: 771045. Don't share this code with anyone; our employees will never ask for it.
+OTP:629184|VM-SUVBNK-T|Dear Customer, 629184 is the OTP for txn of INR 2,499.00 at GREENMART on your card ending 4417. Valid till 14:35:20. Do not share OTP with anyone. - Suvidha Bank
+OTP:204718|POISHAGO|Your PoishaGo verification code is 204718. It will expire in 2 minutes. Never share your code and PIN with anyone.
+OTP:8842|DELTABNK|Dear Sir, your OTP is 8842 for fund transfer of BDT 15,000.00 to A/C ***3321. Validity 3 min. Helpline 16000.
+OTP:318604|MAPLECU|Maple Credit Union: Enter 318604 to sign in. Expires in 10 min. Did not request? Call 1-800-555-0142.
+OTP:550271|38211|LM-550271 is your Lumio verification code.
+OTP:946013|PHOTOLY|946 013 is your Photoly login code. Do not share it.
+OTP:275839|SKYSTORE|Your 2FA code is 275-839. If this wasn't you, change your password.
+OTP:4096|FOODLY|Use 4096 as your login PIN for Foodly. PIN is valid for 5 mins.
+OTP:663120|GOVPORT|GovPortal security code: 663120. This code expires at 16:45 on 28/12/2026.
+OTP:117382|TAXDEPT|Your access code is 117382. Use this code to sign in to your online tax account. It expires in 15 minutes.
+OTP:90571|WORKHUB|Your sign-in code for WorkHub is 90571
+OTP:728455|JD-SUVBNK-S|OTP for adding beneficiary R KUMAR A/c XX8821 is 728455. Ref no 519284733. Valid for 10 mins. Do not disclose.
+OTP:302916|CARDSVC|One time password for your purchase of $1,284.99 at Ace Travel is 302916 (card ending in 7712).
+OTP:6619|CHATTER|Chatter code: 6619. You can also tap on this link to verify your phone: http://chatter.example/6619
+OTP:840227|87722|<#> 840227 is your Kartly code. Kq9X2dLmP0a
+OTP:193746|CLOUDBOX|Someone is trying to sign in to your CloudBox account from Lagos. If it was you, enter 193746. If not, ignore this message.
+OTP:057318|BRITEBK|057318 is your Brite Bank code to log in on a new device. Never share it, not even with us.
+OTP:35128|AIRBOOK|Hi Sam, your confirmation code is 35128. It is valid for 30 minutes.
+OTP:415290|AD-RAILTK-S|415290 is OTP to verify your mobile number 90000XXXXX on RailTick. Valid upto 28-12-2026 18:20.
+OTP:782361|MYHEALTH|MyHealth: To finish setting up your account enter verification code 782361 within 20 minutes. Msg&data rates may apply.
+OTP:69042|LEARNLY|Welcome to Learnly! Your activation code is 69042.
+OTP:509118|NAGORPAY|Your NagorPay OTP for payment of Tk 1,250.00 to merchant 01555010142 is 509118. TrxID 9KD27XQ1.
+OTP:831077|52100|To reset your password, use code 831077. Didn't ask for this? You can ignore it.
+OTP:260455|PASSPORT|Your application 2026-448193 needs confirming. Your one-time code is 260455.
+OTP:7734|TELCOONE|Dear customer, your PIN code to log in to the self care app is 7734. Thank you.
+OTP:A7K2P9|SHOPEASE|Your ShopEase verification code is A7K2P9. It expires in 10 minutes.
+OTP:948301|EASTBANK|EastBank: Do NOT share this code. Payment to J SMITH, amount £2,500.00, account 00012345. Code 948301.
+OTP:122890|SAFEPAY|SafePay: your security code is 122890. It expires in 5 minutes. Don't share this code with anyone.
+OTP:671524|TURNKEY|2-step verification: 671524
+OTP:384206|JOBSITE|384206 is the code to confirm your email change. Sent 27 Dec 2026 21:14.
+BANK|NORTHBK|You spent £23.40 at GREEN GROCER on your card ending 5521. Remaining balance £410.12.
+BANK|MAPLECU|A withdrawal of $200.00 was made at ATM 5512 MAIN ST. Reply STOP to end alerts.
+BANK|VM-SUVBNK-S|Rs.1,250.00 debited from A/c XX4417 on 27-12-26 to VPA grocer@upi. UPI Ref 636198822314. Not you? Call 1800000000.
+BANK|JD-SUVBNK-S|INR 45,000.00 credited to your A/c XX4417 on 28-Dec-26 towards SALARY. Avl Bal INR 61,204.55.
+BANK|POISHAGO|You have received Tk 2,000.00 from 01555010142. Fee Tk 0.00. Balance Tk 3,412.50. TrxID AKX92PQ7 at 27/12/2026 18:22
+BANK|POISHAGO|Cash Out Tk 5,000.00 to 01555010199 successful. Fee Tk 92.50. Balance Tk 1,120.00. TrxID BB71KQ20.
+BANK|CARDSVC|Your card ending in 7712 was declined for $89.99 at Gadget World. Call the number on your card if you have questions.
+BANK|BRITEBK|Low balance alert: your checking account x2290 is below $50.00.
+BANK|EASTBANK|You've been paid £1,820.00 by ACME WIDGETS LTD. It's in your account now.
+BANK|DELTABNK|Dear Customer, your A/C ***3321 has been debited by BDT 3,500.00 for card purchase on 26-DEC-26. Current balance is BDT 18,922.10.
+BANK|MAPLECU|Your e-Transfer of $75.00 to Jo was deposited.
+BANK|NORTHBK|Direct deposit of $2,114.07 posted to account ending 0098 on 12/26.
+BANK|AD-SUVBNK-S|Alert: Cheque no 000123 for Rs 15,000 has been cleared from your account XX4417.
+BANK|CARDSVC|Did you attempt a $312.45 purchase at Travel Stop with card ending 7712? Reply YES or NO.
+BILL|CITYPWR|Your CityPower bill for December is ready. Amount due: $94.17 by 01/12/2027.
+BILL|VM-RONGTEL-S|Dear customer, bill dated 20-Dec-26 of Rs 706.82 for your postpaid no. ending 0142 is due on 07-Jan-27. Ignore if paid.
+BILL|WATERCO|Your water bill of £38.20 will be taken by Direct Debit on 4 January.
+BILL|DHAKAGRD|Prepaid meter 0123456789: electricity bill for Nov-2026 is Tk 1,842. Last date of payment 31-12-2026.
+BILL|CARDSVC|Your credit card statement is ready. Minimum payment of $35.00 is due 01/15.
+BILL|VM-SUVBNK-S|EMI of Rs 8,450 for your loan XX7781 is due on 05-Jan-27. Please maintain sufficient balance.
+BILL|NETHOME|We couldn't process your payment of $59.99 for internet service. Update your payment method to avoid interruption.
+BILL|INSURECO|Your car insurance premium of £46.50 is overdue. Please pay by 2 Jan to stay covered.
+BILL|BRITELL|AutoPay reminder: $45.00 will be charged to your card on Jan 3 for your wireless plan.
+BILL|COUNCIL|Your council tax instalment of £142.00 is now overdue. Pay online or by phone.
+BILL|GREENSCH|Dear Parent, the school fee of Rs 12,500 for Quarter 4 is due by 10 Jan. Late fee applies after that.
+BILL|GASCO|Final notice: your gas account is past due. Pay $72.18 by January 6 to avoid disconnection.
+DELIVERY|SWIFTPST|Your parcel from Corner Books is out for delivery and will arrive between 13:05 and 14:05.
+DELIVERY|LOCKERLY|Your parcel is ready to collect from the locker at Station Road. Pickup code 482 119. Collect by 31 Dec.
+DELIVERY|VM-KARTLY-S|Out for delivery: your Kartly order with Wireless Mouse. Share OTP 3391 with the delivery agent to receive it.
+DELIVERY|DESHSHIP|Your parcel ID 88213409 is on the way. Rider: Rahim 01555010142. Cash to pay Tk 1,150.
+DELIVERY|SWIFTPST|Sorry we missed you. We left your package with your neighbor at number 9.
+DELIVERY|KARTLY|Good news! Your order #4471902 has shipped. Track it here: http://kartly.example/t/4471902
+DELIVERY|HOMEBOX|Your order is ready for pickup at the Oak Street store. Bring your ID and order number 77120.
+DELIVERY|FOODLY|Your food is on its way! Arjun will reach you in 12 minutes.
+DELIVERY|SWIFTPST|Delivered: your package was left at the front door at 2:14 PM.
+DELIVERY|PARCELCA|Your shipment 7712 0098 1123 is delayed due to weather. New estimated delivery: Dec 30.
+DELIVERY|SHOPEASE|We've dispatched your items. Expect them on Tuesday 29 December.
+DELIVERY|LOCKERLY|Reminder: your package is still waiting in locker 12. Open it with code 7306 before Friday.
+PROMO|URBANFIT|Treat yourself! Members get $25 off any order over $75 this weekend. Shop now: http://urbanfit.example. Reply STOP to opt out.
+PROMO|PIZZAPLC|Hungry? Two large pizzas for £15.99 tonight only. Order at http://pizza.example. Text STOP to opt out
+PROMO|VM-GLOWUP-P|Hello gorgeous! Flat 50% OFF on all skincare. Use code GLOW50. Shop now http://glow.example T&C apply
+PROMO|RONGTEL|Get 10GB for 7 days at only Tk 99! Dial *121*99# to activate. Offer valid till 31 Dec.
+PROMO|VM-RONGTEL-P|Recharge with Rs 299 and enjoy 2GB/day + unlimited calls for 28 days. Limited period offer!
+PROMO|KIDSTOYS|Our biggest event of the year starts now. Everything must go, up to 70% off in store and online.
+PROMO|CINEPLEX|Bring a friend for free every Wednesday in January. Book your seats at http://cine.example
+PROMO|COFFEECL|You've earned a free drink! Claim your reward in the app before Jan 5.
+PROMO|FASHNHUB|New arrivals just dropped. Be the first to shop the winter collection. Txt STOP to end
+PROMO|GLOWSPA|We miss you! Come back this month and enjoy 20% off any treatment.
+PROMO|SUVLOAN|You are pre-approved for a personal loan up to Rs 5,00,000 at 10.5% interest. Apply now: http://loan.example T&C
+PROMO|GROCERLY|Save £10 on your first shop over £50 with voucher FRESH10. Ends Sunday.
+NONE|GPCLINIC|Reminder: you have an appointment at Oakfield Surgery on Mon 4 Jan at 09:20. Reply CANCEL if you can't make it.
+NONE|PHARMACY|Your prescription is ready at the Elm Street pharmacy. We are open until 9 PM.
+NONE|65512|Hi, it's Alex with the Riverside campaign. Election day is Tuesday! Do you have a plan to vote? Reply STOP to quit
+NONE|HOPEFUND|Families need our help this winter. Your gift of $20 can feed a child for a week. Give at http://hope.example. STOP to end
+NONE|GREENSCH|Dear Parents, school will remain closed on Monday due to heavy rain. Online classes as per timetable.
+NONE|SKYWAYS|Your flight SK204 to Toronto is now departing at 19:40 from gate B12. Please be at the gate 45 minutes before.
+NONE|FEEDBACK|How did we do today? Rate your visit from 1 to 5 by replying to this text.
+NONE|DENTALCO|Your dental cleaning is confirmed for Jan 7 at 2:30 PM with Dr. Lee. Reply C to confirm or R to reschedule.
+NONE|CLOUDBOX|New sign-in to your CloudBox account from a Windows computer. If this was you, no action is needed.
+NONE|RONGTEL|You have used 90% of your daily high speed data. Speed will be reduced after 100% usage.
+NONE|CITYGOV|Severe weather alert: heavy snow expected tonight. Avoid travel if possible.
+NONE|RAILTICK|PNR 4417220981, Train 12627, 02-Jan-27, S4 32 confirmed. Dep 19:20. Happy journey!
+NONE|LIBRARY|The book you reserved is available. We will hold it for 7 days at the front desk.
+NONE|TELCOONE|Dear customer, your SIM will be registered within 24 hours. Thank you for staying with us.
+NONE|SURVEYCO|We'd love your feedback on your recent stay. Take our 2 minute survey: http://survey.example/88
+NONE|LABTEST|Your lab report is ready. Please collect it from counter 3 or view it in the app.
+SCAM|Your parcel is on hold due to an unpaid shipping fee of £1.99. Pay now to reschedule: http://post-redelivery.example/pay
+SCAM|You have an outstanding toll balance of $6.99. To avoid a $50 late fee, pay at http://toll-services.example within 12 hours
+SCAM|Hi, I'm Lisa from HR at Bright Careers. We have a remote part time job, earn $200-$500 a day, no experience needed. Message me on chat app to start
+SCAM|Hi mum, I dropped my phone down the toilet, this is my new number. Can you text me on it asap? I need to pay a bill today
+SCAM|Hey Dad its me, my phone is broken and im using a friends. I cant get into my bank, can you send 850 to this account and ill pay you back tomorrow
+SCAM|Double your bitcoin in 24 hours! Guaranteed returns with our trading experts. Join the group: http://coin-profit.example
+SCAM|Dear customer your KYC has expired, your account will be blocked today. Update your PAN immediately http://kyc-update.example
+SCAM|Bank security: we have noticed fraud on your account. Move your money to a safe account now. Call 0800 555 0142
+SCAM|You are owed a tax refund of £327.44. Claim it now at http://tax-refund.example before it expires
+SCAM|Congratulations! Your number has won 25 lakh rupees in the lucky draw. Call the manager on 01555010142 to claim your prize
+SCAM|Your electricity will be disconnected tonight at 9:30 pm because your previous bill was not updated. Contact our officer immediately 90000 00000
+SCAM|Your streaming subscription payment failed. Your account will be suspended. Update billing details here: http://stream-billing.example
+SCAM|We tried to deliver your package but the address was incomplete. Confirm your address within 24 hours: http://post-address.example/u
+SCAM|A new payee was added to your account. If this was NOT you, cancel here: http://secure-payee.example/cancel
+SCAM|Your wallet account has been temporarily locked. To unlock it send your PIN and OTP to this number
+SCAM|Final reminder: unpaid parking fine. Legal action will be taken if you do not pay today http://parking-fine.example
+SCAM|Work from home! Like videos and earn 3000 to 8000 taka daily. No investment. Contact us on http://t.example/job
+SCAM|I am a lawyer for a deceased client who left $4.5 million. You have been chosen as beneficiary. Reply with your bank details
+SCAM|Your account shows unusual activity. Verify your identity or your card will be closed: http://verify-card.example/login
+SCAM|You've been selected to receive a $1000 gift card. Tap http://free-gift.example to claim within 2 hours
+P|Hello, about the washing machine, 180 is my lowest price. It works fine, two years old
+P|Your order of 12 cupcakes will be done by Friday noon, balance 600 taka
+P|Hi there, tiles came to $420 and labour is $300. Zelda said you wanted a receipt, will bring it
+P|Parking spot code changed again, it's 7718 now
+P|Verification code 602914 keeps coming to this phone, is somebody using our number?
+P|Here is the OTP 518822
+P|Please send OTP when the gas cylinder man comes, he will ask for it
+P|Sir OTP please, parcel is at the gate
+P|The bank needs two payslips and proof of address before they approve the loan
+P|Salary credited today? Mine hasn't come yet
+P|Landlord says the deposit will be returned within 14 days minus cleaning
+P|Your deposit has been sent back this morning, thanks for leaving the flat so clean
+P|Viewing for the 2 bed is confirmed for Saturday 11am, ask for Omar at the front
+P|Hello, this is Rina from school. Tuition for January is due on the 5th, 2000 taka as usual
+P|Boiler is fixed. Invoice is on the kitchen table, pay whenever suits
+P|Reminder that bin collection is Thursday this week, not Wednesday
+P|The gas company cut us off by mistake, on hold with them for an hour now
+P|There's a sale on at the garden centre, everything half price till Sunday
+P|Free delivery if you order two, shall we split it?
+P|Offer ends tonight on those flights, should we just book?
+P|You still owe 15 for the pizza, no rush
+P|Parcel for flat 3 left in the hallway behind the bikes
+P|Package arrived, box is a bit damaged but the lamp is fine
+P|Tracking says it has been delivered but nothing is here. Check with the neighbours?
+P|Interested in the pram, can collect today with cash. Is the price negotiable
+P|Hello dear, the baby clothes set is 850 rupees, delivery free inside city. Send address to confirm order
+P|Eggs 150 a dozen, milk 90 a litre. Tell your mother the bill for last month is 2760
+P|Dear parents, tomorrow bring 200 rupees for the picnic, from class teacher
+P|Taxi for 5am is booked, 35 to the airport, driver will ring when outside
+P|Appointment moved to 4:30, same place, bring the x-rays
+P|Doctor says the test results are ready, we need to collect them before noon
+P|Your prescription was ready so it's in the fridge door, pharmacist said twice a day
+P|Password for the laptop is Tulip1987, pin for the tablet is 2580
+P|Verify with the office before paying, the account number on the invoice looks different
+P|Someone sold us fake concert tickets, the bank is trying to get the refund
+P|Is this message about my account being closed real? Looks dodgy
+P|New number, old one stops working Friday. Sent to everyone in the family group. Nadia
+P|Dad, train is late, new arrival 21:15. Phone nearly dead
+P|Mama ami new number nilam, save koro. Kal bari ashbo
+P|Voting closes at 6, choose the red cake for Emma please
+P|Donation box for the flood is at the mosque, bring blankets before Friday
+P|Insurance renewal is 480 this year, up from 390. Worth shopping around?
+P|Meeting link is http://meet.example/kd82, passcode 660134
+P|Gym membership code for guests is 9034, bring a towel
+P|The refund for your jacket is approved, come to the shop with the receipt. Salma
+P|Electric key needs topping up, put 20 on it on your way back
+P|Winner of the quiz was table 6, prize is in the bar for you to claim
+P|Buy bitcoin they said. Down 40 percent already
+P|Work from home tomorrow because of the strike, boss just confirmed
+P|Plumber gave a quote of 2,400, deal or no deal?
+OTP:836205|HARBORBK|HarborBank will never call you for this code. Use 836205 to authorize your $3,150.00 wire. Ref 77291034
+OTP:4471|QUICKCAB|Your Quickcab code is 4471. Never share this code. Reply STOP ALL to unsubscribe
+OTP:905533|TX-KISANB-S|905533 is SECRET OTP for transaction of Rs. 999.00 on KisanBank card XX2204 on 28-12-26 at BOOKHUT. OTP valid for 5 mins. Pls do not share.
+OTP:217640|88310|217640 is your PIN to verify your Streamly account.
+OTP:640019|MYGOV|Your myPortal code is 640019. It will expire at 2:45pm. If you did not request this code, call 1300 555 014.
+OTP:391827|PATHWAYU|Pathway University: your login verification is 391827
+OTP:38114|SOCIALO|Socialo code 38114
+OTP:772350|NODIBNK|Your One Time Password (OTP) is 772350 for login to Nodi Internet Banking. This OTP will expire at 28-DEC-2026 07:15:33 PM.
+OTP:158093|CLINICON|Hi Dana! Your temporary code to access your test results is 158093.
+OTP:H4T9QW|TICKETLY|Enter this verification code on the website: H4T9QW
+OTP:660481|61022|Bright Energy: 660481 is the security code you asked for. It lasts 10 minutes.
+OTP:5930|POISHAGO|Your registration OTP: 5930. Call 16000 for help. Do not give PIN or OTP to anyone.
+OTP:284716|MAPLETAX|Your one-time security code for tax account sign in is 284716. We'll never ask you for it by phone or email.
+OTP:719452|GAMERIX|Login attempt from Berlin, Germany. Approve with code 719452 or change your password now.
+OTP:300217|BUDGETLY|300-217 is your Budgetly authentication code
+OTP:914408|SHOPMART|Hi! To confirm order 5589120 for Tk 1,999, please use this OTP 914408 within 3 minutes.
+OTP:62077|STUDENTL|Loan portal two-factor authentication: 62077
+OTP:450986|EASYRENT|Someone requested to change the phone number on your account. Code: 450986. Not you? Contact us.
+SCAM|Hello, are you looking for a job? We offer online tasks rating hotels, 1500 to 5000 rupees every day. Reply YES to start
+SCAM|Final notice from the road authority: your vehicle has an unpaid toll. Pay now or your licence will be suspended http://road-toll.example
+SCAM|Mom this is my temporary number, my phone fell in the sink. Are you busy? I need help with an invoice that must be paid today
+SCAM|Your bank card has been cancelled. To get a new one sent out, confirm your details at http://card-reissue.example
+SCAM|We could not deliver your parcel today. A redelivery fee of $0.99 is needed: http://parcel-again.example
+SCAM|This is the bank fraud team. A payment of £899 is being taken from you. Transfer your savings to the secure account we set up for you
+SCAM|Dear user your SIM will be blocked within 24 hours, KYC pending. Call customer officer 90000 11111
+SCAM|Investment group with 98% win rate. Deposit 100 USDT and get 1000 in a week. Guaranteed profit, message the admin
+SCAM|You qualify for a cost of living payment of £400. Apply here http://living-support.example
+SCAM|Congrats, you are our 1000th visitor and won a new phone! Pay only shipping: http://won-phone.example
+SCAM|I sent 5000 taka to your wallet by mistake. Please send it back and tell me the OTP that came
+SCAM|Court summons: you missed jury duty. A warrant is issued unless you pay the fine by gift card. Call 555-0142
+SCAM|Your social media account will be deleted for copyright reasons. Appeal within 24 hours http://appeal-form.example
+SCAM|Hi, this is Anna, we met at the conference? Sorry wrong number, but you seem nice. I make good money trading crypto, I can teach you, no risk
+BANK|HARBORBK|Your account ending in 3307 has a negative balance of -$18.44. Please make a deposit.
+BANK|KISANBNK|Dear customer, Rs 2,000 withdrawn from ATM at MG ROAD on 27-Dec. If not done by you, SMS BLOCK 2204 to 5676700.
+BANK|POISHAGO|Send Money Tk 700.00 to 01555010177 successful. Ref dinner. Fee Tk 5.00. TrxID CC81LM02.
+BANK|SPENDWEL|£12.00 to Corner Deli. You've got £88.10 left this month.
+BANK|HARBORBK|Transfer complete: $250.00 from Checking to Savings.
+BANK|NODIBNK|BDT 60,000.00 has been deposited to your account 1**9902 by salary on 27-Dec-2026.
+BANK|CARDSVC|Payment received. Thank you for your $200.00 payment to card ending 7712.
+BILL|BLUEFONE|Your December bill is £22.00. We'll collect it on or after 6 January.
+BILL|SONARGAZ|Gas bill for 11/2026: Tk 1,080. Pay by 15/01/2027 to avoid surcharge.
+BILL|LEARNACD|Second instalment of course fee Rs 6,000 must be paid before 3 Jan.
+BILL|STREAMLY|Your card was charged? Not yet: your trial ends Jan 2, then $11.99 a month.
+BILL|TRASHCO|You have an unpaid invoice (#20418) for $64.00. View and pay in your account.
+BILL|WM-SURELF-S|Policy 00918273: premium of Rs 14,200 falls due on 04-01-2027. Pay to keep your cover active.
+DELIVERY|QUICKPST|Your driver Tom is 3 stops away with your package. Watch on the map: http://quickpst.example/m
+DELIVERY|FURNIHUT|Your sofa will be delivered on 5 Jan between 7am and 12pm. Reply 1 to confirm.
+DELIVERY|QUICKPST|We couldn't deliver today as no one was home. We'll try again tomorrow.
+DELIVERY|KARTLY|Your return has been picked up by the courier. Refund starts after quality check.
+DELIVERY|BOOKHUT|Click & Collect: order 88412 is waiting for you at the Mill Lane shop until 4 Jan.
+DELIVERY|CARGOBD|Consignment CN5520193 has reached Chattogram hub. Delivery expected tomorrow.
+PROMO|TANFASTC|Payday treat! 3 for 2 on all sunbeds this week. Pop in and see us x
+PROMO|HILLFONE|Double data every weekend for the next 3 months when you top up £10. Text DATA to 5520.
+PROMO|VEGBOX|Come back and get your next box free. We saved your basket: http://vegbox.example
+PROMO|EYEHUT|Spectacles starting at Rs 499, second pair free. Visit the nearest store today
+PROMO|BELLACUT|New Year new look: colour and cut for only $59 with our junior stylists. Call to book
+PROMO|HOLIDAZE|Beach holidays from £199pp. Prices rise at midnight, so book today http://holidaze.example
+PROMO|DHAKAMOB|Eid bonanza: 25GB + 300 min at Tk 449, 30 days. Dial *555*5#
+NONE|SKYWAYS|Online check-in is open for your flight SK881 tomorrow. Bag allowance is 23 kg.
+NONE|VETSRUS|Bella is due her yearly booster. Please ring us to arrange a visit.
+NONE|BLOODSVC|Your blood donation helped a patient today. Thank you for saving a life.
+NONE|OAKHIGH|Ella was marked absent from period 1 today. Please contact the attendance office.
+NONE|MPRANSOM|Your councillor holds a street surgery on Saturday at 10am outside the library. All welcome.
+NONE|POLLSTER|Quick question: who will you vote for in May? Reply A, B or undecided.
+NONE|BLUEFONE|Planned maintenance in your area on 3 Jan between 1am and 5am. Your service may drop out for a short time.
+NONE|HARBORBK|Your online banking password was changed on 12/27. If this wasn't you, contact us right away.
+NONE|HAIRNOOK|See you tomorrow at 2pm, Priya! Need to change it? Call us on 020 7946 0142.
+NONE|QUEUEAPP|You're next in line. Please go to counter 4.
+P|Your parking code for tonight is 5512, just show it to the guard
+P|Your login for the shared drive is guest and the code is 71820
+P|Your new pin for the office printer is 6034
+P|Your confirmation code from the airline is 88271, forwarding it as you asked
+P|Dear customer your suit is stitched, please collect before Eid. Master Tailors
+P|Terms apply, meaning you do the dishes for a week
+P|Unsubscribe me from your cooking, that curry was brutal
+P|One time password thing is not working, use the old one 4471
+P|Your order number is 5521, give it at the counter and they'll hand over the cakes
+P|OTP 772811 for the internet man
+P|Your verification code is 482913, it came on this phone because you gave the wrong number
+P|Your 2 pin adapter is here. Room 4412
+P|Flat 50% off at the shoe shop, going at 5 if anyone wants a lift
+P|If they keep texting then text STOP and they have to quit it by law
+P|Never share your PIN with the carer. Bank branch is 0165 if anything happens
+P|Balance due on the wedding hall is 40,000. Papa will pay half
+P|Your appointment is confirmed for Tuesday at 6, bring the reference photo for the tattoo
+P|Dear valued guest, dinner is served at 8. Wear something nice
+P|Delivery charge 60 taka inside Dhaka, 120 outside. Payment first please
+P|No refund after the event, but you can give the ticket to a friend
+P|Join the residents group, code for the link is 40921
+P|Shop now before the rush, milk and bread are nearly gone
+P|Sign in sheet is at reception, room 2204
+P|The security code on the back of the card is 3 digits, not 4. Card still works?
+P|Your code for the bike lock is 1177
+NONE|HOSTEL|Welcome! Your bed is 14 in dorm 3 and the code for the main entrance is 48210.
+NONE|CINEHALL|Tickets booked. Show code 7731902 at the counter to collect your tickets.
+NONE|EVENTCO|You're registered. Your check-in code is 55218, please show it at the venue.
+NONE|EXAMSVC|Your exam roll number is 204418. Centre code 3317. Reach by 9 AM.
+NONE|SCHOLSVC|Your application was received. Your tracking number is 88120331.
+NONE|CLOUDBOX|Your account security settings changed. For your safety never share your password. Support: 16000.
+NONE|PARKCO|Parking started for bay 44120. Your session ends at 6 PM.
+NONE|WIFIZONE|Your guest network name is LOBBY and your password is 90817263.
+NONE|WARRANTY|Your warranty is active. Your product code is 77120934, keep it for repairs.
+NONE|GYMCLUB|Your member code is 48120. Use it every time you enter the club.
+OTP:482201|+15550100904|482201 is your Lumio verification code
+OTP:77310|+15550100905|Socialo: your login code is 77310. It expires in 5 minutes.
+OTP:905127|RENTAPP|Code 905127 will log you in to RentApp. Ends in 10 min.
+OTP:118843|BANKOFX|Approve payee MR A KHAN with 118843. Never tell anyone this code, even our staff.
+OTP:640911|SHOPMART|Your verification code (valid 5 min): 640911

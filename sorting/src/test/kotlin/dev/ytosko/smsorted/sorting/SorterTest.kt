@@ -67,4 +67,24 @@ class SorterTest {
         assertFalse(sorter.readsAsBusiness(Incoming("+15550100142", "Hi, is this still your number?", false)))
         assertFalse(sorter.readsAsBusiness(Incoming("+15550100142", "Hello, I'm outside with your parcel", false)))
     }
+
+    @Test fun `small sellers, hosts and family with codes are not businesses`() {
+        for (text in listOf(
+            "Hi, your order is ready, 25 left to pay",
+            "Their customer service is awful",
+            "The otp is 739204, type it fast",
+            "Your access code for the flat is 4821, see you Friday",
+            "Zoom at 6, passcode 482913",
+            "Your appointment is at 3 tomorrow, don't forget",
+        )) assertFalse(text, sorter.readsAsBusiness(Incoming("+15550100142", text, false)))
+    }
+
+    @Test fun `a one-time code from an ordinary number is still a code`() =
+        assertEquals(OTP, label("+15550100900", "482913 is your verification code. It expires in 10 minutes."))
+
+    @Test fun `a code that a person could have sent just as well gets no label`() =
+        assertNull(label("+15550100903", "Your Hearthly code is 660193. Don't share it with anyone."))
+
+    @Test fun `telling someone not to share a code is not asking for it`() =
+        assertFalse(sorter.suspicious(Incoming("+15550100142", "Please don't share your OTP with him", false)))
 }

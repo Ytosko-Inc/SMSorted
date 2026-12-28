@@ -7,7 +7,8 @@ import kotlinx.serialization.json.Json
 
 /**
  * Words that give a message away, for one language. In a phrase, `~` stands for up to three words
- * and a trailing `*` for any word ending. Accents and case are ignored.
+ * and a trailing `*` for any word ending. A leading `^` means within the first three words.
+ * A final `#` means a number comes right after. Accents and case are ignored.
  */
 @Serializable
 data class LanguagePack(
@@ -26,6 +27,18 @@ data class LanguagePack(
     val claims: List<String>,
     val urgent: List<String>,
     val asksForCode: List<String>,
+    /** Words for a code that people use too, so they count only when a business name or short code sent them. */
+    val weakOtp: List<String> = emptyList(),
+    /** Words that also fit member numbers, card PINs and the like: enough to show a code, never enough to delete it. */
+    val vagueOtp: List<String> = emptyList(),
+    /** Signs that a person wrote it, which keep an ordinary number out of Business. */
+    val person: List<String> = emptyList(),
+    /** "Don't share your ...": the opposite of asking for a code. */
+    val refuses: List<String> = emptyList(),
+    /** Someone warning about a scam rather than running one. */
+    val warnsOfScam: List<String> = emptyList(),
+    /** Each scam is a few groups of phrases. It is a match when every group has a phrase in the message. */
+    val scams: List<List<List<String>>> = emptyList(),
 )
 
 private val languages = listOf("en", "bn", "es", "fr", "hi")
@@ -48,19 +61,21 @@ internal fun normalize(text: String): String {
 
 /** All the phrases of one kind, across languages, as a single pattern. */
 internal class Phrases(phrases: List<String>) {
-    private val regex = Regex(phrases.joinToString("|") { pattern(normalize(it)) })
+    private val regex = Regex(if (phrases.isEmpty()) "(?!)" else phrases.joinToString("|") { pattern(normalize(it)) })
     fun find(normalized: String): Sequence<IntRange> = regex.findAll(normalized).map { it.range }
     fun matches(normalized: String): Boolean = regex.containsMatchIn(normalized)
+    fun removeFrom(normalized: String): String = regex.replace(normalized, " ")
 
     private fun pattern(phrase: String): String {
         val open = phrase.endsWith("*")
-        val body = phrase.removeSuffix("*")
+        val early = phrase.startsWith("^")
+        val body = phrase.removeSuffix("*").removePrefix("^")
         val middle = body.split(" ~ ").joinToString("(?:\\s+\\S+){0,3}?\\s+") { part ->
-            part.split(" ").joinToString("\\s+") { Regex.escape(it) }
+            part.split(" ").joinToString("\\s+") { if (it == "#") "(?=\\d)" else Regex.escape(it) }
         }
         val before = if (body.first().isLetterOrDigit()) "(?<![\\p{L}\\p{M}\\p{N}])" else ""
         // Bangla and Hindi join endings to the word, so only Latin words need a clean end.
         val after = if (!open && body.last() in 'a'..'z') "(?![\\p{L}\\p{M}\\p{N}])" else ""
-        return before + middle + after
+        return (if (early) "^\\W*(?:\\S+\\s+){0,2}" else "") + before + middle + after
     }
 }
