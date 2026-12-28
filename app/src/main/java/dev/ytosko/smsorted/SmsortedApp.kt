@@ -1,0 +1,81 @@
+package dev.ytosko.smsorted
+
+import android.Manifest
+import android.app.Application
+import android.app.role.RoleManager
+import android.content.Context
+import android.content.pm.PackageManager
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
+import android.provider.ContactsContract
+import androidx.room.Room
+import dev.ytosko.smsorted.cleanup.CleanupJob
+import dev.ytosko.smsorted.data.AndroidContacts
+import dev.ytosko.smsorted.data.AndroidMessageStore
+import dev.ytosko.smsorted.data.AppDatabase
+import dev.ytosko.smsorted.data.Organizer
+import dev.ytosko.smsorted.data.Settings
+import dev.ytosko.smsorted.notify.AndroidNotifier
+import dev.ytosko.smsorted.sms.AndroidSmsGateway
+import dev.ytosko.smsorted.sms.IncomingHandler
+import dev.ytosko.smsorted.sms.OutgoingTexts
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+/** How far the first sorting has come, or null when nothing is running. */
+data class SortingProgress(val done: Int, val total: Int)
+
+class SmsortedApp : Application() {
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    val settings by lazy { Settings(this) }
+    val database by lazy { Room.databaseBuilder(this, AppDatabase::class.java, "smsorted.db").build() }
+    private val contacts by lazy { AndroidContacts(this) }
+    private val store by lazy { AndroidMessageStore(this) }
+    val organizer by lazy { Organizer(store, database, contacts) }
+    val notifier by lazy { AndroidNotifier(this) }
+    val incoming by lazy { IncomingHandler(store, organizer, notifier) }
+    val outgoing by lazy {
+        OutgoingTexts(store, organizer, AndroidSmsGateway(this) { settings.choices.value.deliveryReports }, System::currentTimeMillis)
+    }
+    val progress = MutableStateFlow<SortingProgress?>(null)
+
+    val isDefault: Boolean get() = getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_SMS)
+    private val canRead get() = checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
+
+    private var sync: Job? = null
+    private var watching = false
+
+    /** Brings our copy in step with the phone's messages. Safe to call often. */
+    @Synchronized
+    fun sync(contactsChanged: Boolean = false) {
+        if (!isDefault || !canRead) return
+        watchContacts()
+        if (contactsChanged) contacts.clear()
+        if (sync?.isActive == true) return
+        CleanupJob.update(this, settings.choices.value.cleanupSince != null)
+        sync = scope.launch {
+            try {
+                organizer.indexAll { done, total -> progress.value = SortingProgress(done, total) }
+            } finally {
+                progress.value = null
+            }
+        }
+    }
+
+    private fun watchContacts() {
+        if (watching || checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return
+        watching = true
+        contacts.clear()
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = sync(contactsChanged = true)
+        }
+        contentResolver.registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, observer)
+    }
+}
+
+val Context.app: SmsortedApp get() = applicationContext as SmsortedApp
