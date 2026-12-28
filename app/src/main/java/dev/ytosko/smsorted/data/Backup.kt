@@ -77,7 +77,8 @@ class Backup(
         own.choices().forEach { out.put(Entry.Choice(it)) }
 
         var done = 0
-        store.pages { page ->
+        var seen = 0
+        store.pages({ seen += it }) { page ->
             val ids = page.map { it.id }
             val rows = dao.messages(ids).associateBy { it.id }
             val attached = own.messageLabels(ids).groupBy({ it.messageId }, { it.labelId })
@@ -96,6 +97,8 @@ class Backup(
                 out.put(Entry.Conversation(t.address, t.pinned, t.archived, t.blocked, t.trusted, t.userSection, on))
             }
         }
+        // Better no backup than one that quietly misses messages. Some may have been deleted meanwhile, which is fine.
+        if (seen < minOf(expected, store.count())) throw StorageUnavailable()
         out.put(Entry.End(done))
         sealing.finish()
         return Saved(done, labels.size)
@@ -233,12 +236,13 @@ class Backup(
 }
 
 /** Every plain text, newest first, a page at a time. Photos and groups are not part of a backup. */
-private inline fun MessageStore.pages(use: (List<Sms>) -> Unit) {
+private inline fun MessageStore.pages(seen: (Int) -> Unit = {}, use: (List<Sms>) -> Unit) {
     var date = Long.MAX_VALUE
     var id = Long.MAX_VALUE
     while (true) {
         val page = page(date, id, PAGE)
         if (page.isEmpty()) return
+        seen(page.size)
         use(page.filterNot { it.id.isMms })
         page.last().let { date = it.date; id = it.id }
     }

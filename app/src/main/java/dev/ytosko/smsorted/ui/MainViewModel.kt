@@ -11,6 +11,7 @@ import dev.ytosko.smsorted.cleanup.CleanupJob
 import dev.ytosko.smsorted.cleanup.CodeCleanup
 import dev.ytosko.smsorted.data.ListRow
 import dev.ytosko.smsorted.data.MessageRow
+import dev.ytosko.smsorted.data.StorageUnavailable
 import dev.ytosko.smsorted.data.UserLabel
 import dev.ytosko.smsorted.data.isGroup
 import dev.ytosko.smsorted.notify.AndroidNotifier
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -44,7 +46,7 @@ sealed interface Tab {
 sealed interface Page {
     data object Lists : Page
     data class Conversation(val threadId: Long, val messageId: Long? = null) : Page
-    data class NewMessage(val to: String = "", val text: String = "", val photo: String? = null) : Page
+    data class NewMessage(val to: String = "", val text: String = "", val photo: String? = null, val id: Long = System.nanoTime()) : Page
     data object Search : Page
     data object Settings : Page
     data object Labels : Page
@@ -56,6 +58,8 @@ sealed interface Page {
 
 /** A short message at the bottom, with a way back when the action can be undone. */
 class Notice(@param:StringRes val text: Int, val undo: (suspend () -> Unit)? = null)
+
+class Shown(val area: Area, val tab: Tab, val rows: List<ListRow>)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -70,8 +74,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val selection = MutableStateFlow(emptySet<Long>())
     val userLabels: StateFlow<List<UserLabel>> = dao.userLabels().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    /** Null until the first answer arrives, so an empty list is never shown by mistake. */
-    val rows: StateFlow<List<ListRow>?> = combine(area, tab) { a, t -> a to t }.flatMapLatest { (a, t) -> rowsFor(a, t) }
+    /** Null until the first answer arrives, so an empty list is never shown by mistake. Rows always travel with the tab they belong to. */
+    val shown: StateFlow<Shown?> = combine(area, tabs) { a, t -> a to t.getValue(a) }.flatMapLatest { (a, t) -> rowsFor(a, t).map { Shown(a, t, it) } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val unreadPersonal = dao.unread(Section.PERSONAL).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
@@ -87,7 +91,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Area.ALL -> dao.everything()
         }
         is Tab.Kind -> if (tab.label == Label.OTP) dao.codeList() else dao.byLabel(tab.label)
-        is Tab.Mine -> combine(dao.threadsWith(tab.id), dao.messagesWith(tab.id)) { whole, single -> whole + single }
+        is Tab.Mine -> combine(dao.threadsWith(tab.id), dao.messagesWith(tab.id)) { whole, single -> (whole + single).distinctBy { it.message.id } }
     }
 
     fun tabsFor(area: Area, labels: List<UserLabel>): List<Tab> = buildList {
@@ -109,9 +113,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun open(page: Page) {
         // On a tablet, choosing another conversation replaces the open one instead of piling up.
         if (page is Page.Conversation) pages.removeAll { it is Page.Conversation || it is Page.NewMessage }
+        if (page is Page.NewMessage) pages.removeAll { it is Page.NewMessage }
         if (pages.lastOrNull() != page) pages += page
         if (page is Page.Conversation) read(page.threadId)
     }
+
+    /** A conversation that no longer exists has nothing left to show. */
+    fun close(page: Page) { if (pages.size > 1) pages.remove(page) }
 
     fun back() { if (pages.size > 1) pages.removeAt(pages.lastIndex) }
 
@@ -180,11 +188,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun forgetChoice(address: String) = act { organizer.forgetChoice(address) }
 
-    fun send(address: String, text: String, photo: Photo? = null, sim: Int? = null, then: (Long) -> Unit = {}) = act {
+    fun send(address: String, text: String, photo: Photo? = null, sim: Int? = null, simByUser: Boolean = false, failed: () -> Unit = {}, then: (Long) -> Unit = {}) = act {
         val id = try {
-            app.outgoing.send(address, text, photo, sim)
+            app.outgoing.send(address, text, photo, sim, simByUser)
         } catch (_: Exception) {
             // The phone's storage refused it, for example because another app is the SMS app now.
+            viewModelScope.launch { failed() }
             return@act tell(Notice(R.string.mms_not_sent))
         } ?: return@act
         organizer.message(id)?.let { row -> viewModelScope.launch { then(row.threadId) } }
@@ -201,7 +210,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     suspend fun oldCodes(): List<Long> = CodeCleanup(organizer).oldCodes(System.currentTimeMillis())
-    fun deleteCodes(ids: List<Long>) = act { organizer.deleteMessages(ids) }
+    fun deleteCodes(ids: List<Long>) = act { organizer.deleteCodes(ids) }
 
     val query = MutableStateFlow("")
     val found = MutableStateFlow<List<ListRow>>(emptyList())
@@ -215,5 +224,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun act(block: suspend () -> Unit) { app.scope.launch { block() } }
+    private fun act(block: suspend () -> Unit) {
+        app.scope.launch { try { block() } catch (_: StorageUnavailable) { tell(Notice(R.string.not_default)) } }
+    }
 }

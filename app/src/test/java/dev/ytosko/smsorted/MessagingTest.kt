@@ -8,6 +8,13 @@ import dev.ytosko.smsorted.notify.Channel
 import dev.ytosko.smsorted.sms.IncomingHandler
 import dev.ytosko.smsorted.sms.OutgoingTexts
 import dev.ytosko.smsorted.sms.SmsGateway
+import dev.ytosko.smsorted.sms.wasDelivered
+import dev.ytosko.smsorted.sms.pickSim
+import dev.ytosko.smsorted.sms.Sim
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.*
@@ -22,8 +29,12 @@ class MessagingTest {
     private val people = mutableMapOf<String, Person>()
     private val organizer = Organizer(store, db) { people[it] }
     private val alerts = mutableListOf<Alert>()
-    private val incoming = IncomingHandler(store, organizer, { alerts += it })
+    private val pocket = FakePocket()
+    /** Numbers the phone's own block list says are free again. */
+    private val unblocked = mutableSetOf<String>()
+    private val incoming = IncomingHandler(store, organizer, { alerts += it }, pocket) { it in unblocked }
     private val hour = 3_600_000L
+    private val friend = "+15550100001"
     @After fun close() = db.close()
 
     @Test fun `a long text in three parts becomes one message`() = runTest {
@@ -81,11 +92,97 @@ class MessagingTest {
     @Test fun `replies leave from the SIM the text arrived on, until the user picks another`() = runTest {
         incoming.handle("+15550100001", listOf("hi"), 1, sim = 2)
         val id = texts.send("+15550100001", "hello")!!
-        texts.send("+15550100001", "from my other number", sim = 1)
+        texts.send("+15550100001", "from my other number", sim = 1, simByUser = true)
         incoming.handle("+15550100001", listOf("ok"), 2, sim = 2)
         texts.send("+15550100001", "still my choice")
+        store.setStatus(id, SendStatus.FAILED); organizer.setStatus(id, SendStatus.FAILED)
         texts.retry(id)
         assertEquals(listOf<Int?>(2, 1, 1, 1), sims)
+    }
+
+    @Test fun `two taps on retry send once`() = runTest {
+        gatewayBreaks = true
+        val id = texts.send(friend, "hello")!!
+        gatewayBreaks = false
+        texts.retry(id); texts.retry(id)
+        assertEquals(1, sent.size)
+    }
+
+    @Test fun `an interrupted text can be sent again, and a late answer still counts`() = runTest {
+        val id = texts.send(friend, "hello")!!
+        organizer.failStuck(now = 100 + 5 * 60_000L); assertEquals("still patient", SendStatus.SENDING, status(id))
+        organizer.failStuck(now = 100 + 11 * 60_000L); assertEquals(SendStatus.FAILED, status(id))
+        texts.partSent(id, ok = true); assertEquals(SendStatus.SENT, status(id))
+    }
+
+    @Test fun `a long text is delivered only when every part is`() = runTest {
+        val id = texts.send(friend, "a message longer than ten")!!
+        repeat(3) { texts.partSent(id, true) }
+        texts.delivered(id); texts.delivered(id); assertEquals(SendStatus.SENT, status(id))
+        texts.delivered(id); assertEquals(SendStatus.DELIVERED, status(id))
+    }
+
+    @Test fun `only a real delivery counts as one`() {
+        assertTrue(wasDelivered(0, "3gpp")); assertTrue(wasDelivered(2 shl 16, "3gpp2"))
+        for (status in listOf(0x20, 0x40, 0x46, 0x60)) assertFalse("$status", wasDelivered(status, "3gpp"))
+        assertFalse(wasDelivered(0x0D shl 16, "3gpp2"))
+    }
+
+    @Test fun `the SIM that is shown is the SIM that is used`() {
+        val two = listOf(Sim(4, 1, "Red"), Sim(7, 2, "Blue"))
+        assertEquals(7, pickSim(two, 7, usual = 4))
+        assertEquals("the old SIM was taken out", 4, pickSim(two, 9, usual = 4))
+        assertEquals("no usual SIM chosen", 4, pickSim(two, null, usual = -1))
+        assertEquals("the phone does not say", 9, pickSim(emptyList(), 9, usual = 4))
+    }
+
+    @Test fun `a short storage problem is waited out`() = runTest {
+        store.refusals = 2
+        incoming.handle(friend, listOf("important"), 5)
+        assertEquals("important", store.messages.single().body); assertTrue(pocket.texts.isEmpty())
+    }
+
+    @Test fun `a text the phone will not store is announced, kept, and stored later`() = runTest {
+        store.refusals = 6
+        incoming.handle(friend, listOf("first"), 5, sim = 2); incoming.handle(friend, listOf("second"), 6)
+        assertEquals(listOf("first", "second"), alerts.map { it.text })
+        assertEquals("one must not replace the other", 2, alerts.map { it.messageId }.toSet().size)
+        incoming.rescue(); incoming.rescue()
+        assertEquals(listOf("first", "second"), store.messages.map { it.body })
+        assertEquals(2, dao.threadFor(friend)!!.sim)
+    }
+
+    @Test fun `a number unblocked in the phone's settings is heard again`() = runTest {
+        incoming.handle(friend, listOf("hi"), 1)
+        organizer.setBlocked(store.messages[0].threadId, true); unblocked += friend
+        incoming.handle(friend, listOf("are you there?"), 2)
+        assertEquals(2, alerts.size); assertFalse(dao.threadFor(friend)!!.blocked)
+    }
+
+    @Test fun `a blocked number that slips through stays blocked and silent`() = runTest {
+        incoming.handle(friend, listOf("hi"), 1)
+        organizer.setBlocked(store.messages[0].threadId, true)
+        incoming.handle(friend, listOf("are you there?"), 2)
+        assertEquals(1, alerts.size); assertTrue(dao.threadFor(friend)!!.blocked)
+    }
+
+    @Test fun `answers for many parts at the same moment are all counted`() = runBlocking {
+        repeat(5) {
+            val id = texts.send(friend, "x".repeat(300))!!
+            List(30) { launch(Dispatchers.IO) { texts.partSent(id, true) } }.joinAll()
+            assertEquals(SendStatus.SENT, status(id))
+            List(30) { launch(Dispatchers.IO) { texts.delivered(id) } }.joinAll()
+            assertEquals(SendStatus.DELIVERED, status(id))
+        }
+    }
+
+    @Test fun `cleanup never deletes a new message that got an old number`() = runTest {
+        val code = store.add("MYBANK", "482913 is your login code", 1 * hour); organizer.indexAll()
+        store.messages[0] = code.copy(threadId = 9, address = friend, body = "Mom is in hospital", date = 2 * hour)
+        assertEquals(0, CodeCleanup(organizer).run(enabledSince = 0, now = 100 * hour))
+        organizer.indexChanges()
+        assertEquals("Mom is in hospital", dao.message(code.id)!!.body); assertNull(dao.message(code.id)!!.code)
+        assertNull("the emptied conversation is gone", dao.threadFor("MYBANK"))
     }
 
     @Test fun `with one SIM nothing is remembered`() = runTest {

@@ -313,4 +313,5 @@
         <item quantity="other">%1$d messages n\'ont pas pu être ajoutés. Vous pouvez réessayer.</item>
     </plurals>
     <string name="sim_button">Envoi avec la SIM %1$d, %2$s. Touchez pour changer</string>
+    <string name="copy_hidden_code">Copier le code</string>
 </resources>

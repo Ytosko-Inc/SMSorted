@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.provider.ContactsContract
 import androidx.room.Room
 import dev.ytosko.smsorted.cleanup.CleanupJob
@@ -21,12 +22,15 @@ import dev.ytosko.smsorted.notify.AndroidNotifier
 import dev.ytosko.smsorted.sms.AndroidSmsGateway
 import dev.ytosko.smsorted.sms.IncomingHandler
 import dev.ytosko.smsorted.sms.OutgoingTexts
+import dev.ytosko.smsorted.sms.PhonePocket
+import dev.ytosko.smsorted.ui.SystemBlockList
 import dev.ytosko.smsorted.sms.mms.AndroidMmsGateway
 import dev.ytosko.smsorted.sms.mms.IncomingMms
 import dev.ytosko.smsorted.sms.mms.MmsGateway
 import dev.ytosko.smsorted.sms.mms.MmsStore
 import dev.ytosko.smsorted.sms.mms.OutgoingMms
 import dev.ytosko.smsorted.sms.mms.ownNumbers
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -41,7 +45,8 @@ private const val RULES = 1
 data class SortingProgress(val done: Int, val total: Int)
 
 class SmsortedApp : Application() {
-    val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    /** A full or failing phone must not close the app. What went wrong is noted for the developer log only, without any message text. */
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e -> Log.e("SMSorted", "Work failed: ${e.javaClass.simpleName}") })
     val settings by lazy { Settings(this) }
     val database by lazy { Room.databaseBuilder(this, AppDatabase::class.java, "smsorted.db").build() }
     val contacts by lazy { AndroidContacts(this) }
@@ -49,7 +54,7 @@ class SmsortedApp : Application() {
     private val store by lazy { AndroidMessageStore(this, mmsStore) }
     val organizer by lazy { Organizer(store, database, contacts) }
     val notifier by lazy { AndroidNotifier(this) }
-    val incoming by lazy { IncomingHandler(store, organizer, notifier) }
+    val incoming by lazy { IncomingHandler(store, organizer, notifier, PhonePocket(this), SystemBlockList(this)::unblocked) }
     val mmsGateway: MmsGateway by lazy { AndroidMmsGateway(this) }
     val incomingMms by lazy { IncomingMms(this, mmsStore, organizer, contacts, notifier, mmsGateway) { outgoing.delivered(it) } }
     val outgoing by lazy {
@@ -64,6 +69,8 @@ class SmsortedApp : Application() {
 
     private var sync: Job? = null
     private var watching = false
+    private var again: (() -> Unit)? = null
+    private var checkedContacts = false
 
     /** Brings our copy in step with the phone's messages. Safe to call often. */
     @Synchronized
@@ -71,22 +78,32 @@ class SmsortedApp : Application() {
         if (!isDefault || !canRead) return
         watchContacts()
         if (contactsChanged) contacts.clear()
-        if (sync?.isActive == true) return
+        if (sync?.isActive == true) {
+            // Asked for something this round will not do, so it follows right after.
+            if (contactsChanged || everything) again = { sync(contactsChanged, everything) }
+            return
+        }
         CleanupJob.update(this, settings.choices.value.cleanupSince != null)
         sync = scope.launch {
             try {
+                incoming.rescue()
                 if (everything || settings.choices.value.sortedWith != RULES) {
                     organizer.indexAll { done, total -> progress.value = SortingProgress(done, total) }
                     settings.change { it.copy(sortedWith = RULES) }
                 } else {
                     organizer.indexChanges()
                 }
-                if (contactsChanged) organizer.refreshContacts()
+                organizer.failStuck(System.currentTimeMillis())
+                // Contacts may have changed while the app was not running.
+                if (contactsChanged || !checkedContacts) { organizer.refreshContacts(); checkedContacts = true }
             } finally {
                 progress.value = null
             }
-        }
+        }.also { it.invokeOnCompletion { next() } }
     }
+
+    @Synchronized
+    private fun next() { again?.let { again = null; Handler(Looper.getMainLooper()).post(it) } }
 
     private fun watchContacts() {
         if (watching || checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) return

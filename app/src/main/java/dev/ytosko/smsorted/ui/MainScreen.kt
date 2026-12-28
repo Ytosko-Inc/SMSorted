@@ -62,12 +62,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.ListRow
 import dev.ytosko.smsorted.data.MessageRow
 import dev.ytosko.smsorted.data.ThreadRow
+import dev.ytosko.smsorted.sms.pickSim
 import dev.ytosko.smsorted.data.isGroup
 import dev.ytosko.smsorted.notify.copyCode
 import dev.ytosko.smsorted.sorting.Label
@@ -185,16 +188,23 @@ fun MainScreen(vm: MainViewModel, isDefault: Boolean, outside: Outside) {
     }
 }
 
-private fun pageKey(page: Page): Any = if (page is Page.Conversation) page.threadId else page::class
+private fun pageKey(page: Page): Any = when (page) {
+    is Page.Conversation -> page.threadId
+    is Page.NewMessage -> "new ${page.id}"
+    else -> page::class
+}
 
 @Composable
 private fun ListsPane(
     vm: MainViewModel, isDefault: Boolean, rail: Boolean, selection: Set<Long>, openThread: Long?, outside: Outside,
     copy: (String) -> Unit, ask: (Prompt) -> Unit, confirmDelete: (List<Long>) -> Unit,
 ) {
-    val area by vm.area.collectAsStateWithLifecycle()
-    val tab by vm.tab.collectAsStateWithLifecycle()
-    val rows by vm.rows.collectAsStateWithLifecycle()
+    val wantedArea by vm.area.collectAsStateWithLifecycle()
+    val wantedTab by vm.tab.collectAsStateWithLifecycle()
+    val shown by vm.shown.collectAsStateWithLifecycle()
+    val area = shown?.area ?: wantedArea
+    val tab = shown?.tab ?: wantedTab
+    val rows = shown?.rows
     val labels by vm.userLabels.collectAsStateWithLifecycle()
     val personal by vm.unreadPersonal.collectAsStateWithLifecycle()
     val business by vm.unreadBusiness.collectAsStateWithLifecycle()
@@ -257,8 +267,9 @@ private val areas = listOf(Triple(Area.PERSONAL, Icons.person, R.string.personal
 private fun AreaButton(icon: ImageVector, name: Int, on: Boolean, unread: Int, modifier: Modifier, onClick: () -> Unit) {
     val c = Sms.colors
     val back by animateColorAsState(if (on) c.selected else c.floating, label = "area")
+    val news = if (unread > 0) pluralStringResource(R.plurals.unread_messages, unread, unread) else ""
     Column(
-        modifier.clip(CircleShape).background(back).selectable(on, role = Role.Tab, onClick = onClick).padding(horizontal = 10.dp, vertical = 4.dp),
+        modifier.clip(CircleShape).background(back).selectable(on, role = Role.Tab, onClick = onClick).semantics { if (news.isNotEmpty()) stateDescription = news }.padding(horizontal = 10.dp, vertical = 4.dp),
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         Box {
@@ -341,21 +352,25 @@ private fun DetailPane(
             LaunchedEffect(page.messageId, messages.size) {
                 if (page.messageId != null && messages.isNotEmpty() && messages.size == limit && limit < 5000 && messages.none { it.id == page.messageId }) limit *= 2
             }
+            var wasThere by remember(page.threadId) { mutableStateOf(false) }
+            LaunchedEffect(thread == null) { if (thread != null) wasThere = true else if (wasThere) vm.close(page) }
             thread?.let { t ->
+                val sim = if (sims.size > 1) pickSim(sims, t.sim, usualSim()) else null
                 ConversationScreen(
                     t, messages, page.messageId, choices.cleanupSince != null,
                     ConversationActions(
-                        back = if (showBack) vm::back else null, menu = { ask(Prompt.Thread(t)) }, send = { vm.send(t.address, it) { used -> if (used != t.threadId) vm.open(Page.Conversation(used)) } }, retry = { vm.retry(it.id) },
+                        back = if (showBack) vm::back else null, menu = { ask(Prompt.Thread(t)) }, send = { vm.send(t.address, it, sim = sim) { used -> if (used != t.threadId) vm.open(Page.Conversation(used)) } }, retry = { vm.retry(it.id) },
                         copy = { copy(it, true) }, hold = { ask(Prompt.Message(it)) },
                         openLink = { url, risky -> if (risky) ask(Prompt.Confirm(R.string.open_link_q, context.getString(R.string.open_link_text, url), R.string.open_anyway) { outside.link(url) }) else outside.link(url) },
                         block = { confirmBlock(t) }, trust = { vm.trust(t.threadId) }, loadMore = { if (messages.size >= limit) limit += 120 }, draft = { vm.saveDraft(t.threadId, it) },
-                        sim = if (sims.size > 1) ({ SimButton(sims, t.sim ?: usualSim()) { vm.useSim(t.threadId, it) } }) else null,
-                        sendPhoto = { text, photo -> vm.send(t.address, text, photo) },
+                        sim = if (sim != null) ({ SimButton(sims, sim) { vm.useSim(t.threadId, it) } }) else null,
+                        sendPhoto = { text, photo -> vm.send(t.address, text, photo, sim) },
+                        notDefault = if (vm.app.isDefault) null else outside.makeDefault,
                     ),
                 )
             }
         }
-        is Page.NewMessage -> NewMessagePage(page, vm::back) { to, text, photo, sim -> vm.send(to, text, photo, sim) { vm.back(); vm.open(Page.Conversation(it)) } }
+        is Page.NewMessage -> NewMessagePage(page, vm::back) { out -> vm.send(out.to, out.text, out.photo, out.sim, out.simByUser, out.failed) { vm.close(page); vm.open(Page.Conversation(it)) } }
         Page.Search -> {
             val query by vm.query.collectAsStateWithLifecycle()
             val found by vm.found.collectAsStateWithLifecycle()

@@ -1,6 +1,7 @@
 package dev.ytosko.smsorted.data
 
 import android.content.Context
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -32,6 +33,9 @@ class Settings(context: Context) {
         ),
     )
     val choices: StateFlow<Choices> = state
+
+    /** Proves that a request to open a conversation came from our own notification. */
+    val key: String by lazy { file.getString("key", null) ?: UUID.randomUUID().toString().also { file.edit().putString("key", it).apply() } }
 
     @Synchronized
     fun change(edit: (Choices) -> Choices) {

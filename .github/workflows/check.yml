@@ -42,3 +42,7 @@ jobs:
 
       - name: Build the app
         run: ./gradlew :app:assembleDebug
+
+      # Unsigned, and only to prove that the optimized version still builds.
+      - name: Build the release version
+        run: ./gradlew :app:assembleRelease

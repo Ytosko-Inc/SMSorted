@@ -8,9 +8,7 @@ class CodeCleanup(private val organizer: Organizer) {
     /** Deletes used codes that arrived after cleanup was turned on. Returns how many. */
     suspend fun run(enabledSince: Long?, now: Long): Int {
         if (enabledSince == null) return 0
-        val codes = organizer.deletableCodes(enabledSince, now - CODE_LIFETIME)
-        if (codes.isNotEmpty()) organizer.deleteMessages(codes)
-        return codes.size
+        return organizer.deleteCodes(organizer.deletableCodes(enabledSince, now - CODE_LIFETIME))
     }
 
     /** What "clear old codes" would delete. The user sees the count and confirms first. */

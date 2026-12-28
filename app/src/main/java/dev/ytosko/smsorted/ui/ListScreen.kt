@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -121,9 +122,10 @@ fun ListScreen(state: ListState, actions: ListActions, scroll: LazyListState, mo
                 ) { if (state.cleanupOn) actions.settings() else actions.cleanup(true) }
             }
         }
-        val rows = state.rows
+        // A key may appear only once, or the list would crash.
+        val rows = state.rows?.distinctBy { rowKey(it, state.tab) }
         if (rows != null && rows.isEmpty() && state.progress == null) item(key = "empty") { Empty(state.tab, state.area) }
-        itemsIndexed(rows.orEmpty(), key = { _, r -> "${r.thread.threadId}:${if (codes || state.tab is Tab.Mine) r.message.id else 0}" }) { i, row ->
+        itemsIndexed(rows.orEmpty(), key = { _, r -> rowKey(r, state.tab) }) { i, row ->
             val shape = RoundedCornerShape(
                 topStart = if (i == 0) 24.dp else 0.dp, topEnd = if (i == 0) 24.dp else 0.dp,
                 bottomStart = if (i == rows!!.lastIndex) 24.dp else 0.dp, bottomEnd = if (i == rows.lastIndex) 24.dp else 0.dp,
@@ -142,6 +144,9 @@ fun ListScreen(state: ListState, actions: ListActions, scroll: LazyListState, mo
         }
     }
 }
+
+private fun rowKey(row: ListRow, tab: Tab) =
+    if (tab is Tab.Mine || tab == Tab.Kind(Label.OTP)) "message ${row.message.id}" else "thread ${row.thread.threadId}"
 
 @Composable
 private fun SwipeToArchive(row: ListRow, archive: (ListRow) -> Unit, content: @Composable () -> Unit) = key(row.thread.threadId, row.thread.archived) {
@@ -265,8 +270,9 @@ fun Badge(count: Int) {
 @Composable
 private fun CodeRow(row: ListRow, actions: ListActions) {
     val c = Sms.colors
+    val news = if (row.unread > 0) pluralStringResource(R.plurals.unread_messages, row.unread, row.unread) else null
     Row(
-        Modifier.fillMaxWidth().combinedClickable(onClickLabel = stringResource(R.string.open)) { actions.open(row) }.heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 6.dp),
+        Modifier.fillMaxWidth().combinedClickable(onClickLabel = stringResource(R.string.open)) { actions.open(row) }.semantics { if (news != null) stateDescription = news }.heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 6.dp),
         Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
         Avatar(row.thread)

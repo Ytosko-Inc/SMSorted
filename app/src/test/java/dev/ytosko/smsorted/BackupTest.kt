@@ -126,6 +126,11 @@ class BackupTest {
         assertEquals(old.dao.choices().first(), new.dao.choices().first())
     }
 
+    @Test fun `a backup that would miss messages is refused`() = runTest {
+        old.store.add(mom, "hi", 1); old.store.pagesLeft = 0
+        try { old.save(); throw AssertionError("should have been refused") } catch (_: StorageUnavailable) { }
+    }
+
     @Test fun `restoring twice adds nothing`() = runTest {
         old.store.add(mom, "hi", 1); old.store.add(mom, "hi", 2); old.organizer.indexAll()
         old.organizer.labelThreads(listOf(1), old.dao.add(UserLabel(name = "Family", color = 1)))

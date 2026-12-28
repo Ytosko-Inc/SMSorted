@@ -8,6 +8,7 @@ import android.content.ComponentName
 import android.content.Context
 import dev.ytosko.smsorted.app
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
 /** Looks for used codes about once an hour, using Android's own scheduler. */
@@ -17,7 +18,13 @@ class CleanupJob : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         if (!app.isDefault) return false
         work = app.scope.launch {
-            CodeCleanup(app.organizer).run(app.settings.choices.value.cleanupSince, System.currentTimeMillis())
+            try {
+                // First see what other apps changed, so nothing is judged by what it used to say.
+                app.organizer.indexChanges()
+                CodeCleanup(app.organizer).run(app.settings.choices.value.cleanupSince, System.currentTimeMillis())
+            } catch (_: Exception) {
+                ensureActive() // Next time, then. Keeping a code too long harms nobody.
+            }
             jobFinished(params, false)
         }
         return true

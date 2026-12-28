@@ -38,12 +38,21 @@ data class Sms(
     val group: String? = null,
 )
 
+/** The phone's storage did not answer. That is never the same as having no messages. */
+class StorageUnavailable : java.io.IOException("The phone's message storage did not answer")
+
 /** The phone's own message storage, shared by every default SMS app. It is the source of truth. */
 interface MessageStore {
     /** Newest first, strictly older than the given message. */
     fun page(beforeDate: Long, beforeId: Long, limit: Int): List<Sms>
     fun count(): Int
     fun ids(): Set<Long>
+    /** False once the app may no longer read messages, when Android starts answering with empty lists. */
+    fun readable(): Boolean = true
+    /** What these messages say right now, leaving out those that are gone. */
+    fun bodies(ids: List<Long>): Map<Long, String>
+    fun idsIn(threadId: Long): List<Long>
+    fun markMessageRead(id: Long)
     fun insertIncoming(address: String, body: String, date: Long): Sms
     fun insertOutgoing(address: String, body: String, date: Long): Sms
     fun setStatus(id: Long, status: SendStatus)

@@ -1,6 +1,7 @@
 package dev.ytosko.smsorted.data
 
 import android.Manifest
+import android.app.role.RoleManager
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -15,7 +16,7 @@ import java.util.concurrent.ConcurrentHashMap
 class AndroidMessageStore(private val context: Context, private val mms: MmsStore) : MessageStore {
     private val resolver = context.contentResolver
     private val columns = arrayOf(Table._ID, Table.THREAD_ID, Table.ADDRESS, Table.BODY, Table.DATE, Table.TYPE, Table.READ, Table.STATUS)
-    private val notDraft = "${Table.TYPE} != ${Table.MESSAGE_TYPE_DRAFT}"
+    private val notDraft = "${Table.TYPE} != ${Table.MESSAGE_TYPE_DRAFT} AND ${Table.DATE} IS NOT NULL"
 
     @Volatile private var groups = emptyMap<Long, String>()
 
@@ -47,14 +48,33 @@ class AndroidMessageStore(private val context: Context, private val mms: MmsStor
                     )
                 }
             }
-        }.orEmpty()
+        } ?: throw StorageUnavailable()
     }
 
-    override fun count(): Int = resolver.query(Table.CONTENT_URI, arrayOf(Table._ID), notDraft, null, null)?.use { it.count }.let { (it ?: 0) + mms.count() }
+    override fun count(): Int = resolver.query(Table.CONTENT_URI, arrayOf(Table._ID), notDraft, null, null)?.use { it.count }?.plus(mms.count()) ?: throw StorageUnavailable()
 
     override fun ids(): Set<Long> = resolver.query(Table.CONTENT_URI, arrayOf(Table._ID), notDraft, null, null)?.use { c ->
         buildSet(c.count) { while (c.moveToNext()) add(c.getLong(0)) }
-    }.orEmpty() + mms.ids()
+    }?.plus(mms.ids()) ?: throw StorageUnavailable()
+
+    override fun readable() = context.checkSelfPermission(Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED &&
+        context.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_SMS)
+
+    override fun bodies(ids: List<Long>): Map<Long, String> = ids.filterNot { it.isMms }.chunked(200).flatMap { part ->
+        resolver.query(Table.CONTENT_URI, arrayOf(Table._ID, Table.BODY), "${Table._ID} IN (${part.joinToString()})", null, null)?.use { c ->
+            buildList<Pair<Long, String>> { while (c.moveToNext()) add(c.getLong(0) to c.getString(1).orEmpty()) }
+        } ?: throw StorageUnavailable()
+    }.toMap()
+
+    override fun idsIn(threadId: Long): List<Long> =
+        (resolver.query(Table.CONTENT_URI, arrayOf(Table._ID), "${Table.THREAD_ID} = ?", arrayOf("$threadId"), null)?.use { c ->
+            buildList<Long> { while (c.moveToNext()) add(c.getLong(0)) }
+        } ?: throw StorageUnavailable()) + mms.idsIn(threadId)
+
+    override fun markMessageRead(id: Long) {
+        if (id.isMms) return
+        resolver.update(ContentUris.withAppendedId(Table.CONTENT_URI, id), ContentValues().apply { put(Table.READ, 1); put(Table.SEEN, 1) }, null, null)
+    }
 
     override fun insertIncoming(address: String, body: String, date: Long) = insert(address, body, date, incoming = true)
     override fun insertOutgoing(address: String, body: String, date: Long) = insert(address, body, date, incoming = false)

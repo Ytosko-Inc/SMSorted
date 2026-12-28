@@ -16,6 +16,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 private const val BATCH = 500
+private const val PATIENCE = 10 * 60 * 1000L
 
 /** Sorts messages, remembers what the user decided, and keeps our copy in step with the phone's. */
 class Organizer(private val store: MessageStore, private val db: AppDatabase, private val contacts: Contacts) {
@@ -27,9 +28,13 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
     /** [wake] brings an archived conversation back. [replaces] is a message this one takes the place of. */
     suspend fun index(sms: Sms, wake: Boolean = sms.incoming, replaces: Long? = null): MessageRow = lock.withLock {
         db.withTransaction {
-            val row = rowFor(sms, dao.message(sms.id), contacts.find(sms.address) != null, dao.choice(sms.address), dao.thread(sms.threadId))
+            val before = dao.message(sms.id)
+            val known = sameAs(sms, before)
+            if (known == null) dao.deleteLabelsOf(listOf(sms.id))
+            val row = rowFor(sms, known, contacts.find(sms.address) != null, dao.choice(sms.address), dao.thread(sms.threadId))
             dao.save(listOf(row))
             refreshThread(sms.threadId, wake, sms.group)
+            if (before != null && before.threadId != sms.threadId) refreshThread(before.threadId)
             if (replaces != null) forget(listOf(replaces))
             row
         }
@@ -43,7 +48,7 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
         val missing = (store.ids() - dao.messageIds().toSet()).toMutableSet()
         index({ _, _ -> }, enough = { done -> done >= 2 * BATCH && missing.isEmpty() }) { sms, known ->
             missing -= sms.id
-            known == null || known.read != (sms.read || !sms.incoming) || known.status != sms.status
+            sameAs(sms, known) == null || known!!.read != (sms.read || !sms.incoming) || known.status != sms.status
         }
     }
 
@@ -67,9 +72,11 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
             if (whole.isEmpty()) break
             lock.withLock {
                 db.withTransaction {
-                    val known = dao.messages(whole.map { it.id }).associateBy { it.id }
-                    val page = whole.filter { wanted(it, known[it.id]) }
+                    val found = dao.messages(whole.map { it.id }).associateBy { it.id }
+                    val page = whole.filter { wanted(it, found[it.id]) }
+                    val known = page.mapNotNull { sms -> sameAs(sms, found[sms.id])?.let { sms.id to it } }.toMap()
                     if (page.isEmpty()) return@withTransaction
+                    dao.deleteLabelsOf(page.map { it.id }.filter { it in found && it !in known })
                     val threads = page.map { it.threadId }.distinct().associateWith { dao.thread(it) }
                     val choices = page.map { it.address }.distinct().associateWith { dao.choice(it) }
                     dao.save(page.map { sms ->
@@ -78,14 +85,27 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
                     })
                     val groups = page.mapNotNull { sms -> sms.group?.let { sms.threadId to it } }.toMap()
                     threads.keys.forEach { refreshThread(it, group = groups[it]) }
+                    page.mapNotNull { found[it.id]?.threadId }.distinct().filterNot { it in threads }.forEach { refreshThread(it) }
                 }
             }
             done += whole.size
             whole.last().let { date = it.date; id = it.id }
             progress(done, maxOf(total, done))
         }
-        lock.withLock { forget(dao.messageIds() - store.ids()) }
+        lock.withLock {
+            val here = store.ids()
+            // An empty answer usually means Android stopped letting us read, not that everything is gone.
+            if (here.isNotEmpty() && store.readable()) forget(dao.messageIds() - here)
+        }
     }
+
+    /** Android gives the number of a deleted newest message to the next one. Then it is not the message we knew. */
+    private fun sameAs(sms: Sms, known: MessageRow?): MessageRow? =
+        known?.takeIf { sms.id.isMms || it.date == sms.date || it.body == sms.body }
+
+    /** Texts whose answer never came, because the app or the phone stopped. They can then be sent again. */
+    suspend fun failStuck(now: Long) =
+        dao.stuck(now - PATIENCE, MMS_IDS).forEach { setStatus(it.id, SendStatus.FAILED, it.partsLeft) }
 
     private fun rowFor(sms: Sms, known: MessageRow?, contact: Boolean, choice: SenderChoice?, thread: ThreadRow?): MessageRow {
         val message = Incoming(sms.address, sms.body, contact)
@@ -101,7 +121,7 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
             id = sms.id, threadId = sms.threadId, address = sms.address, body = sms.body, date = sms.date,
             incoming = sms.incoming, read = sms.read || !sms.incoming, status = sms.status, label = label, suspicious = suspicious,
             code = if (label == Label.OTP && !suspicious) findOtp(sms.body, packs) else null,
-            labelByUser = known?.labelByUser == true, partsLeft = known?.partsLeft ?: 0,
+            labelByUser = known?.labelByUser == true, partsLeft = known?.partsLeft ?: 0, reportsLeft = known?.reportsLeft ?: 0,
             attachments = sms.attachments,
         )
     }
@@ -216,7 +236,20 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
         refreshThread(threadId)
     }
 
-    suspend fun deleteThreads(threadIds: List<Long>) = threadIds.forEach { deleteMessages(dao.idsIn(it)) }
+    /** Asks the phone too, since the first sorting may not have reached a conversation's oldest messages. */
+    suspend fun deleteThreads(threadIds: List<Long>) {
+        if (!store.readable()) throw StorageUnavailable()
+        threadIds.forEach { deleteMessages((dao.idsIn(it) + store.idsIn(it)).distinct()) }
+    }
+
+    /** Deletes codes for good, but only where the phone still holds exactly what we judged. */
+    suspend fun deleteCodes(ids: List<Long>): Int {
+        if (ids.isEmpty() || !store.readable()) return 0
+        val now = ids.chunked(BATCH).flatMap { store.bodies(it).entries }.associate { it.toPair() }
+        val same = ids.filter { id -> now[id] != null && dao.message(id)?.body == now[id] }
+        deleteMessages(same)
+        return same.size
+    }
 
     suspend fun deleteMessages(ids: List<Long>) = lock.withLock {
         store.delete(ids)
@@ -239,6 +272,15 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
         dao.markRead(threadId)
         store.markRead(threadId)
     }
+
+    suspend fun markMessageRead(id: Long) {
+        dao.markMessageRead(id)
+        store.markMessageRead(id)
+    }
+
+    /** True for the first of several taps on "retry". */
+    suspend fun claimRetry(id: Long): Boolean = dao.claimRetry(id) == 1
+    suspend fun setReports(id: Long, left: Int) = dao.setReports(id, left)
 
     suspend fun setStatus(id: Long, status: SendStatus, partsLeft: Int = 0) {
         dao.setStatus(id, status, partsLeft)

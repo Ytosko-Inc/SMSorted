@@ -13,6 +13,7 @@ import dev.ytosko.smsorted.data.GROUP_SEPARATOR
 import dev.ytosko.smsorted.data.MMS_IDS
 import dev.ytosko.smsorted.data.SendStatus
 import dev.ytosko.smsorted.data.Sms
+import dev.ytosko.smsorted.data.StorageUnavailable
 import dev.ytosko.smsorted.data.samePerson
 import java.util.concurrent.ConcurrentHashMap
 
@@ -32,17 +33,18 @@ private const val HOUR = 60 * 60 * 1000L
 class MmsStore(private val context: Context, private val ownNumbers: (subId: Int) -> List<String>, private val now: () -> Long = System::currentTimeMillis) {
     private val resolver = context.contentResolver
     private val columns = arrayOf(Mms._ID, Mms.THREAD_ID, Mms.DATE, Mms.MESSAGE_BOX, Mms.MESSAGE_TYPE, Mms.READ, Mms.SUBJECT, Mms.SUBJECT_CHARSET, Mms.STATUS)
-    private val shown = "${Mms.MESSAGE_BOX} != ${Mms.MESSAGE_BOX_DRAFTS} AND ${Mms.MESSAGE_TYPE} IN (${MessageType.SEND_REQUEST}, ${MessageType.NOTIFICATION}, ${MessageType.RETRIEVED})"
+    private val shown = "${Mms.DATE} IS NOT NULL AND ${Mms.MESSAGE_BOX} != ${Mms.MESSAGE_BOX_DRAFTS} AND ${Mms.MESSAGE_TYPE} IN (${MessageType.SEND_REQUEST}, ${MessageType.NOTIFICATION}, ${MessageType.RETRIEVED})"
 
     /** Being sent or fetched right now. After a restart nothing is, so those become retryable again. */
     private val busy: MutableSet<Long> = ConcurrentHashMap.newKeySet()
 
     private fun uri(id: Long): Uri = ContentUris.withAppendedId(Mms.CONTENT_URI, id - MMS_IDS)
     private fun <T> query(uri: Uri, columns: Array<String>, where: String? = null, args: Array<String>? = null, order: String? = null, read: (Cursor) -> T): List<T> =
-        resolver.query(uri, columns, where, args, order)?.use { c -> buildList(c.count) { while (c.moveToNext()) add(read(c)) } }.orEmpty()
+        resolver.query(uri, columns, where, args, order)?.use { c -> buildList(c.count) { while (c.moveToNext()) add(read(c)) } } ?: throw StorageUnavailable()
 
-    fun count(): Int = resolver.query(Mms.CONTENT_URI, arrayOf(Mms._ID), shown, null, null)?.use { it.count } ?: 0
+    fun count(): Int = resolver.query(Mms.CONTENT_URI, arrayOf(Mms._ID), shown, null, null)?.use { it.count } ?: throw StorageUnavailable()
     fun ids(): Set<Long> = query(Mms.CONTENT_URI, arrayOf(Mms._ID), shown) { it.getLong(0) + MMS_IDS }.toSet()
+    fun idsIn(threadId: Long): List<Long> = query(Mms.CONTENT_URI, arrayOf(Mms._ID), "${Mms.THREAD_ID} = ?", arrayOf("$threadId")) { it.getLong(0) + MMS_IDS }
 
     fun page(beforeDate: Long, beforeId: Long, limit: Int, groups: Map<Long, String>): List<Sms> {
         val seconds = beforeDate / 1000

@@ -35,6 +35,8 @@ data class MessageRow(
     val labelByUser: Boolean = false,
     /** Parts of a long text still waiting for the network's answer. */
     val partsLeft: Int = 0,
+    /** Delivery reports still to come. The text has arrived only when every part has. */
+    val reportsLeft: Int = 0,
     val attachments: List<Attachment> = emptyList(),
 )
 
@@ -94,7 +96,7 @@ private const val COLUMNS = """
     t.blocked t_blocked, t.trusted t_trusted, t.draft t_draft, t.sim t_sim, t.simByUser t_simByUser,
     m.id m_id, m.threadId m_threadId, m.address m_address, m.body m_body, m.date m_date, m.incoming m_incoming,
     m.read m_read, m.status m_status, m.label m_label, m.suspicious m_suspicious, m.code m_code,
-    m.labelByUser m_labelByUser, m.partsLeft m_partsLeft, m.attachments m_attachments"""
+    m.labelByUser m_labelByUser, m.partsLeft m_partsLeft, m.reportsLeft m_reportsLeft, m.attachments m_attachments"""
 private const val NEWEST = "SELECT id FROM message WHERE threadId = t.threadId"
 private const val UNREAD = "SELECT COUNT(*) FROM message u WHERE u.threadId = t.threadId AND u.incoming = 1 AND u.read = 0"
 private const val NOT_IN_FOLDER =
@@ -115,6 +117,11 @@ interface MessageDao {
     @Query("SELECT DISTINCT threadId FROM message") suspend fun threadIds(): List<Long>
     @Query("UPDATE message SET read = 1 WHERE threadId = :threadId") suspend fun markRead(threadId: Long)
     @Query("UPDATE message SET status = :status, partsLeft = :partsLeft WHERE id = :id") suspend fun setStatus(id: Long, status: SendStatus, partsLeft: Int)
+    /** One tap, one attempt: only the first of two taps changes anything. */
+    @Query("UPDATE message SET status = 'SENDING' WHERE id = :id AND status = 'FAILED'") suspend fun claimRetry(id: Long): Int
+    @Query("SELECT * FROM message WHERE status = 'SENDING' AND incoming = 0 AND date < :before AND id < :limit") suspend fun stuck(before: Long, limit: Long): List<MessageRow>
+    @Query("UPDATE message SET reportsLeft = :left WHERE id = :id") suspend fun setReports(id: Long, left: Int)
+    @Query("UPDATE message SET read = 1 WHERE id = :id") suspend fun markMessageRead(id: Long)
     @Query("DELETE FROM message WHERE id IN (:ids)") suspend fun deleteMessages(ids: List<Long>)
     @Query("DELETE FROM message_label WHERE messageId IN (:ids)") suspend fun deleteLabelsOf(ids: List<Long>)
     @Query("SELECT * FROM message WHERE label = 'OTP' AND incoming = 1 AND date >= :from AND date <= :to") suspend fun codes(from: Long, to: Long): List<MessageRow>

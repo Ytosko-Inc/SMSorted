@@ -93,6 +93,7 @@ class IncomingMms(
         val row = attempt { organizer.index(sms, replaces = id) }
         attempt { store.delete(listOf(id)) }
         attempt { gateway.acknowledge(pending) }
+        if (pending.subId >= 0) attempt { organizer.useSim(sms.threadId, pending.subId, byUser = false) }
         val thread = attempt { organizer.thread(sms.threadId) }
         if (thread?.blocked == true) return@withLock
         val words = describe(context, sms.body, sms.attachments)

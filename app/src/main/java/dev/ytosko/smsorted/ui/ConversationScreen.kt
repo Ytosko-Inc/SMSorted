@@ -63,6 +63,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -99,6 +100,8 @@ class ConversationActions(
     val loadMore: () -> Unit,
     val draft: (String) -> Unit,
     val sendPhoto: (String, Photo) -> Unit = { _, _ -> },
+    /** Set when another app is the SMS app, which makes sending impossible. */
+    val notDefault: (() -> Unit)? = null,
     /** The SIM button, on phones with two. */
     val sim: (@Composable () -> Unit)? = null,
 )
@@ -123,10 +126,16 @@ fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Lon
     val newest = messages.firstOrNull()?.id
     // Messages that were already here when the screen opened do not animate in.
     val opened = remember(thread.threadId) { System.currentTimeMillis() }
-    LaunchedEffect(newest) { if (list.firstVisibleItemIndex < 3) list.animateScrollToItem(0) }
-    LaunchedEffect(focus, messages.isEmpty()) {
-        val at = messages.indexOfFirst { it.id == focus }
-        if (at > 0) list.scrollToItem(at)
+    var before by remember(thread.threadId) { mutableStateOf<Long?>(null) }
+    LaunchedEffect(newest) {
+        if (before != null && list.firstVisibleItemIndex < 3) list.animateScrollToItem(0)
+        before = newest
+    }
+    // The message someone searched for may only be loaded after a while. Go there once, then leave the scrolling to them.
+    var arrived by remember(focus) { mutableStateOf(focus == null) }
+    LaunchedEffect(focus, messages) {
+        val at = if (arrived) -1 else messages.indexOfFirst { it.id == focus }
+        if (at >= 0) { arrived = true; if (at > 0) list.scrollToItem(at) }
     }
     LaunchedEffect(list.canScrollForward, messages.size) { if (!list.canScrollForward && messages.size >= 60) actions.loadMore() }
 
@@ -145,7 +154,7 @@ fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Lon
                         val showTime = newer == null || newer.incoming != m.incoming || newer.date - m.date >= DateUtils.MINUTE_IN_MILLIS || m.status == SendStatus.FAILED
                         if (m.incoming && isGroup(thread.address)) SenderName(m.address)
                         Box(Modifier.padding(top = if (joined) 3.dp else 8.dp)) {
-                            Bubble(m, animate = m.date > opened, highlight = m.id == focus && i > 0, showTime, cleanupOn, actions)
+                            Bubble(m, if (isGroup(thread.address)) null else thread.title, animate = m.date > opened, highlight = m.id == focus && i > 0, showTime, cleanupOn, actions)
                         }
                     }
                 }
@@ -155,7 +164,8 @@ fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Lon
             }
         }
         AnimatedVisibility(messages.any { it.suspicious }, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) { ScamCard(actions) }
-        if (canReply(thread.address)) Composer(thread, actions)
+        if (actions.notDefault != null) NotDefault(actions.notDefault)
+        else if (canReply(thread.address)) Composer(thread, actions)
         else Box(Modifier.padding(12.dp, 6.dp, 12.dp, 14.dp).fillMaxWidth().heightIn(min = 46.dp).clip(CircleShape).background(c.card), Alignment.Center) {
             Text(stringResource(R.string.no_replies), style = Sms.preview, color = c.mute)
         }
@@ -199,11 +209,13 @@ fun linked(text: String, color: androidx.compose.ui.graphics.Color, open: (Strin
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Bubble(m: MessageRow, animate: Boolean, highlight: Boolean, showTime: Boolean, cleanupOn: Boolean, actions: ConversationActions) {
+private fun Bubble(m: MessageRow, sender: String?, animate: Boolean, highlight: Boolean, showTime: Boolean, cleanupOn: Boolean, actions: ConversationActions) {
     val c = Sms.colors
     val still = LocalStill.current
     val haptics = LocalHapticFeedback.current
     val out = !m.incoming
+    // Colour and side say who wrote it. A screen reader needs the name. In groups it already stands above.
+    val who = if (out) stringResource(R.string.you) else sender
     val grow = remember { Animatable(if (animate && !still) 0f else 1f) }
     LaunchedEffect(Unit) { grow.animateTo(1f, spring(0.72f, Spring.StiffnessMediumLow)) }
     val nudge = remember { Animatable(1f) }
@@ -231,6 +243,7 @@ private fun Bubble(m: MessageRow, animate: Boolean, highlight: Boolean, showTime
                     onLongClickLabel = stringResource(R.string.message_options),
                     onLongClick = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); actions.hold(m) },
                 ) { if (m.status == SendStatus.FAILED) actions.retry(m) }
+                .semantics { if (who != null) stateDescription = who }
                 .padding(horizontal = 14.dp, vertical = 9.dp),
         ) {
             val ink = if (out) c.onBubble else c.ink
@@ -278,6 +291,13 @@ private fun ScamCard(actions: ConversationActions) {
         }
     }
 }
+
+@Composable
+private fun NotDefault(fix: () -> Unit) =
+    Row(Modifier.padding(12.dp, 6.dp, 12.dp, 14.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Sms.colors.warn).padding(start = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.not_default), Modifier.weight(1f).padding(vertical = 12.dp), style = Sms.preview, color = Sms.colors.onWarn)
+        SmallButton(stringResource(R.string.fix_this), modifier = Modifier.padding(horizontal = 10.dp), onClick = fix)
+    }
 
 @Composable
 private fun Composer(thread: ThreadRow, actions: ConversationActions) {

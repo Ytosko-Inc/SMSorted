@@ -23,13 +23,17 @@ fun activeSims(context: Context): List<Sim> {
 fun simOf(intent: Intent): Int? =
     intent.getIntExtra(SubscriptionManager.EXTRA_SUBSCRIPTION_INDEX, intent.getIntExtra("subscription", -1)).takeIf { it >= 0 }
 
-/** The wanted SIM, or the usual one if that SIM has since been taken out. */
+/** The one rule for which SIM is used, so the button can never promise something else. */
+fun pickSim(sims: List<Sim>, wanted: Int?, usual: Int): Int? = when {
+    sims.isEmpty() -> wanted
+    sims.any { it.id == wanted } -> wanted
+    sims.any { it.id == usual } -> usual
+    else -> sims.first().id
+}
+
 @Suppress("DEPRECATION")
 fun managerFor(context: Context, sim: Int?): SmsManager {
     val usual = context.getSystemService(SmsManager::class.java) ?: SmsManager.getDefault()
-    val sims = activeSims(context)
-    // With two SIMs and no usual one, Android would fail or ask each time, so take the first.
-    val wanted = sim?.takeIf { id -> sims.isEmpty() || sims.any { it.id == id } }
-        ?: if (sims.size > 1 && SubscriptionManager.getDefaultSmsSubscriptionId() < 0) sims.first().id else return usual
-    return if (Build.VERSION.SDK_INT >= 31) usual.createForSubscriptionId(wanted) else SmsManager.getSmsManagerForSubscriptionId(wanted)
+    val id = pickSim(activeSims(context), sim, SubscriptionManager.getDefaultSmsSubscriptionId()) ?: return usual
+    return if (Build.VERSION.SDK_INT >= 31) usual.createForSubscriptionId(id) else SmsManager.getSmsManagerForSubscriptionId(id)
 }

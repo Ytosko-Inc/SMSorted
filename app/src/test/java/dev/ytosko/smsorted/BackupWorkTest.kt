@@ -63,9 +63,21 @@ class BackupWorkTest {
         override fun getType(uri: Uri): String? = null
     }
 
+    /** A phone with texts only. */
+    class NoPhotos : ContentProvider() {
+        override fun onCreate() = true
+        override fun query(uri: Uri, columns: Array<String>?, where: String?, args: Array<String>?, order: String?): Cursor = MatrixCursor(columns ?: arrayOf("_id"))
+        override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+        override fun update(uri: Uri, values: ContentValues?, where: String?, args: Array<String>?) = 0
+        override fun delete(uri: Uri, where: String?, args: Array<String>?) = 0
+        override fun getType(uri: Uri): String? = null
+    }
+
     @Before fun setUp() {
         phone = Robolectric.setupContentProvider(FakeSmsProvider::class.java, "sms")
         Robolectric.setupContentProvider(FakeThreadProvider::class.java, "mms-sms")
+        Robolectric.setupContentProvider(NoPhotos::class.java, "mms")
+        shadowOf(app).grantPermissions(android.Manifest.permission.READ_SMS)
         shadowOf(app.getSystemService(RoleManager::class.java)).addHeldRole(RoleManager.ROLE_SMS)
     }
 

@@ -33,7 +33,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,6 +67,7 @@ import dev.ytosko.smsorted.data.UserLabel
 import dev.ytosko.smsorted.data.members
 import dev.ytosko.smsorted.sms.mms.Photo
 import dev.ytosko.smsorted.sms.mms.words
+import dev.ytosko.smsorted.sms.pickSim
 import dev.ytosko.smsorted.sorting.Section
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -129,22 +133,34 @@ fun SearchPage(query: String, found: List<ListRow>, search: (String) -> Unit, op
     }
 }
 
+class NewText(val to: String, val text: String, val photo: Photo?, val sim: Int?, val simByUser: Boolean, val failed: () -> Unit)
+
+private val entrySaver = listSaver<List<PhoneEntry>, String>({ all -> all.flatMap { listOf(it.name, it.number, it.photo.orEmpty()) } }) { saved ->
+    saved.chunked(3).map { (name, number, photo) -> PhoneEntry(name, number, photo.ifEmpty { null }) }
+}
+
 @Composable
-fun NewMessagePage(start: Page.NewMessage, back: () -> Unit, send: (String, String, Photo?, Int?) -> Unit) {
+fun NewMessagePage(start: Page.NewMessage, back: () -> Unit, send: (NewText) -> Unit) = key(start.id) {
     val sims = rememberSims()
-    var sim by remember { mutableStateOf<Int?>(null) }
-    var to by remember { mutableStateOf(members(start.to).map { PhoneEntry(it, it, null) }) }
-    var text by remember { mutableStateOf(start.text) }
+    var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
+    val sim = if (sims.size > 1) pickSim(sims, chosen, usualSim()) else null
+    var to by rememberSaveable(stateSaver = entrySaver) { mutableStateOf(members(start.to).map { PhoneEntry(it, it, null) }) }
+    var text by rememberSaveable { mutableStateOf(start.text) }
+    // One tap sends once. The page closes when the message is on its way.
+    var sending by remember { mutableStateOf(false) }
     val photo = rememberPhotoChoice(Unit, start.photo)
     Column(Modifier.fillMaxSize().background(Sms.colors.ground).navigationBarsPadding().imePadding()) {
         Box(Modifier.weight(1f)) {
             PageFrame(stringResource(R.string.new_message), back) { Recipients(to) { to = it } }
         }
         TextBox(
-            text, { text = it }, stringResource(R.string.text_message), enabled = to.isNotEmpty(), photo = photo, mms = to.size > 1,
-            sim = if (sims.size > 1) ({ SimButton(sims, sim ?: usualSim()) { sim = it } }) else null,
+            text, { text = it }, stringResource(R.string.text_message), enabled = to.isNotEmpty() && !sending, photo = photo, mms = to.size > 1,
+            sim = if (sim != null) ({ SimButton(sims, sim) { chosen = it } }) else null,
         ) {
-            send(to.joinToString(GROUP_SEPARATOR) { it.number }, text, photo.ready, sim)
+            if (!sending) {
+                sending = true
+                send(NewText(to.joinToString(GROUP_SEPARATOR) { it.number }, text, photo.ready, sim, chosen != null) { sending = false })
+            }
         }
     }
 }

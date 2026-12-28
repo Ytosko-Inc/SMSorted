@@ -118,17 +118,16 @@ class MainActivity : ComponentActivity() {
     private fun follow(intent: Intent) {
         val thread = intent.getLongExtra(THREAD, -1)
         when {
-            thread >= 0 -> vm.open(Page.Conversation(thread, intent.getLongExtra(MESSAGE, -1).takeIf { it >= 0 }))
+            // Other apps may start this screen too, so a conversation opens only with our own key.
+            thread >= 0 && intent.getStringExtra(KEY) == app.settings.key -> vm.open(Page.Conversation(thread, intent.getLongExtra(MESSAGE, -1).takeIf { it >= 0 }))
             intent.action == Intent.ACTION_SENDTO || intent.action == Intent.ACTION_VIEW -> {
                 val data = intent.data ?: return
                 if (data.scheme !in listOf("sms", "smsto", "mms", "mmsto")) return
-                val raw = data.schemeSpecificPart.orEmpty()
-                val to = Uri.decode(raw.substringBefore('?')).trimStart('/').split(',', ';').map(String::trim).filter(String::isNotEmpty).joinToString(GROUP_SEPARATOR)
-                val body = intent.getStringExtra("sms_body") ?: intent.getStringExtra(Intent.EXTRA_TEXT)
-                    ?: Uri.parse("sms:?" + raw.substringAfter('?', "")).encodedSchemeSpecificPart.substringAfter("body=", "").substringBefore('&').let(Uri::decode)
+                val (to, written) = readSmsLink(data)
+                val body = intent.getCharSequenceExtra("sms_body")?.toString() ?: intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString() ?: written
                 vm.open(Page.NewMessage(to, body))
             }
-            intent.action == Intent.ACTION_SEND -> vm.open(Page.NewMessage(text = intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty()))
+            intent.action == Intent.ACTION_SEND -> vm.open(Page.NewMessage(text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString().orEmpty()))
         }
     }
 
@@ -160,5 +159,14 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val THREAD = "thread"
         const val MESSAGE = "message"
+        const val KEY = "key"
     }
+}
+
+/** Who and what an "sms:" link asks for. Split first and decoded once, so "Tom & Jerry" stays whole. */
+fun readSmsLink(link: Uri): Pair<String, String> {
+    val raw = link.encodedSchemeSpecificPart.orEmpty() + link.encodedFragment?.let { "#$it" }.orEmpty()
+    val to = raw.substringBefore('?').split(',', ';').map { Uri.decode(it).trim('/', ' ') }.filter(String::isNotEmpty)
+    val body = raw.substringAfter('?', "").split('&').firstOrNull { it.startsWith("body=", ignoreCase = true) }?.substringAfter('=')
+    return to.joinToString(GROUP_SEPARATOR) to Uri.decode(body.orEmpty())
 }

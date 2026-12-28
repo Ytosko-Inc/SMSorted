@@ -73,6 +73,24 @@ class OrganizerTest {
         assertEquals("Nadia", row.thread.name); assertNull(row.message.label)
     }
 
+    @Test fun `an empty answer from the phone does not wipe what the user organized`() = runTest {
+        val m = store.add(mom, "hi", 1); store.add(stranger, "hello", 2); organizer.indexAll()
+        organizer.pin(listOf(m.threadId), true)
+        val all = store.messages.toList()
+        store.messages.clear(); organizer.indexChanges()
+        store.messages += all[1]; store.allowed = false; organizer.indexChanges()
+        store.messages.clear(); store.messages += all; store.allowed = true; organizer.indexChanges()
+        assertTrue(dao.thread(m.threadId)!!.pinned)
+    }
+
+    @Test fun `deleting a conversation also deletes what was not sorted yet, and refuses when it cannot`() = runTest {
+        val m = store.add(mom, "hi", 5); organizer.index(m); store.add(mom, "older, not sorted yet", 1)
+        store.allowed = false
+        try { organizer.deleteThreads(listOf(m.threadId)); fail("should refuse") } catch (_: StorageUnavailable) { }
+        store.allowed = true; organizer.deleteThreads(listOf(m.threadId))
+        assertTrue(store.messages.isEmpty())
+    }
+
     @Test fun `messages deleted by another app disappear`() = runTest {
         val gone = store.add(mom, "hi", 1); store.add(mom, "there", 2)
         organizer.indexAll(); store.delete(listOf(gone.id)); organizer.indexAll()

@@ -11,6 +11,8 @@ import dev.ytosko.smsorted.sms.mms.MmsGateway
 import dev.ytosko.smsorted.sms.mms.Pending
 import java.io.File
 import org.robolectric.Robolectric
+import org.robolectric.Shadows.shadowOf
+import androidx.test.core.app.ApplicationProvider
 
 /** The phone's shared storage with Android's real table columns, so a misspelled column fails the test. */
 class FakePhone : ContentProvider() {
@@ -81,6 +83,10 @@ class FakePhone : ContentProvider() {
 
         fun install() {
             refuse = null
+            // On this phone, SMSorted is the SMS app.
+            val app = ApplicationProvider.getApplicationContext<android.app.Application>()
+            shadowOf(app).grantPermissions(android.Manifest.permission.READ_SMS)
+            shadowOf(app.getSystemService(android.app.role.RoleManager::class.java)).addHeldRole(android.app.role.RoleManager.ROLE_SMS)
             db = SQLiteDatabase.create(null)
             db.execSQL("CREATE TABLE sms (_id INTEGER PRIMARY KEY, thread_id INTEGER, address TEXT, person INTEGER, date INTEGER, date_sent INTEGER DEFAULT 0, protocol INTEGER, read INTEGER DEFAULT 0, status INTEGER DEFAULT -1, type INTEGER, subject TEXT, body TEXT, service_center TEXT, locked INTEGER DEFAULT 0, sub_id INTEGER DEFAULT -1, error_code INTEGER DEFAULT 0, creator TEXT, seen INTEGER DEFAULT 0)")
             db.execSQL("CREATE TABLE pdu (_id INTEGER PRIMARY KEY AUTOINCREMENT, thread_id INTEGER, date INTEGER, date_sent INTEGER DEFAULT 0, msg_box INTEGER, read INTEGER DEFAULT 0, m_id TEXT, sub TEXT, sub_cs INTEGER, ct_t TEXT, ct_l TEXT, exp INTEGER, m_cls TEXT, m_type INTEGER, v INTEGER, m_size INTEGER, pri INTEGER, rr INTEGER, rpt_a INTEGER, resp_st INTEGER, st INTEGER, tr_id TEXT, retr_st INTEGER, retr_txt TEXT, retr_txt_cs INTEGER, read_status INTEGER, ct_cls INTEGER, resp_txt TEXT, d_tm INTEGER, d_rpt INTEGER, locked INTEGER DEFAULT 0, sub_id INTEGER DEFAULT -1, seen INTEGER DEFAULT 0, creator TEXT, text_only INTEGER DEFAULT 0)")

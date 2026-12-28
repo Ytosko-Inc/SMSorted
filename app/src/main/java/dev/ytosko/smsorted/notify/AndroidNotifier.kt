@@ -43,7 +43,7 @@ class AndroidNotifier(private val context: Context) : Notifier {
     override fun show(alert: Alert) {
         val hidden = context.app.settings.choices.value.hidePreviews
         val open = Intent(context, MainActivity::class.java).setData(Uri.parse("smsorted://thread/${alert.threadId}"))
-            .putExtra(MainActivity.THREAD, alert.threadId).putExtra(MainActivity.MESSAGE, alert.messageId)
+            .putExtra(MainActivity.THREAD, alert.threadId).putExtra(MainActivity.MESSAGE, alert.messageId).putExtra(MainActivity.KEY, context.app.settings.key)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val shownText = when {
             hidden -> context.getString(R.string.new_message)
@@ -65,14 +65,17 @@ class AndroidNotifier(private val context: Context) : Notifier {
             )
             .setContentIntent(PendingIntent.getActivity(context, 0, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         if (alert.channel == Channel.PERSONAL && !hidden && !alert.possibleScam) {
+            // Several quick texts from one person stay readable together.
+            val earlier = context.getSystemService(NotificationManager::class.java).activeNotifications.firstOrNull { it.tag == tag(alert) }
+                ?.let { NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(it.notification) }
             builder.setStyle(
-                NotificationCompat.MessagingStyle(Person.Builder().setName(context.getString(R.string.you)).build())
+                (earlier ?: NotificationCompat.MessagingStyle(Person.Builder().setName(context.getString(R.string.you)).build()))
                     .addMessage(alert.text, System.currentTimeMillis(), Person.Builder().setName(alert.title).build()),
             )
         } else {
             builder.setStyle(NotificationCompat.BigTextStyle().bigText(shownText))
         }
-        if (alert.code != null) builder.addAction(0, context.getString(R.string.copy_code, alert.code), action(COPY, alert) { putExtra(CODE, alert.code) })
+        if (alert.code != null) builder.addAction(0, if (hidden) context.getString(R.string.copy_hidden_code) else context.getString(R.string.copy_code, alert.code), action(COPY, alert) { putExtra(CODE, alert.code) })
         if (alert.threadId >= 0) {
             if (alert.channel == Channel.PERSONAL && !alert.possibleScam && (isGroup(alert.address) || senderType(alert.address) != SenderType.NAME)) {
                 builder.addAction(
@@ -84,7 +87,7 @@ class AndroidNotifier(private val context: Context) : Notifier {
             builder.addAction(0, context.getString(R.string.mark_read), action(READ, alert) {})
         }
         try {
-            NotificationManagerCompat.from(context).notify(tag(alert.threadId), 1, builder.build())
+            NotificationManagerCompat.from(context).notify(tag(alert), 1, builder.build())
         } catch (_: SecurityException) {
             // The user turned notifications off.
         }
@@ -93,7 +96,7 @@ class AndroidNotifier(private val context: Context) : Notifier {
     private fun action(name: String, alert: Alert, mutable: Boolean = false, extras: Intent.() -> Unit) = PendingIntent.getBroadcast(
         context, 0,
         Intent(name, Uri.parse("smsorted://${alert.threadId}/${alert.messageId}"), context, NotificationActions::class.java)
-            .putExtra(MainActivity.THREAD, alert.threadId).apply(extras),
+            .putExtra(MainActivity.THREAD, alert.threadId).putExtra(MainActivity.MESSAGE, alert.messageId).apply(extras),
         PendingIntent.FLAG_UPDATE_CURRENT or if (mutable && Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else if (mutable) 0 else PendingIntent.FLAG_IMMUTABLE,
     )
 
@@ -104,8 +107,18 @@ class AndroidNotifier(private val context: Context) : Notifier {
         const val CODE = "code"
         const val ADDRESS = "address"
         const val TEXT = "text"
-        fun tag(threadId: Long) = "thread-$threadId"
-        fun clear(context: Context, threadId: Long) = NotificationManagerCompat.from(context).cancel(tag(threadId), 1)
+
+        /** Codes get their own notification, so one never covers a bank alert from the same sender. */
+        private fun tag(alert: Alert) = when {
+            alert.threadId < 0 -> "unsaved${alert.messageId}"
+            alert.channel == Channel.CODES -> "code-${alert.threadId}"
+            else -> "thread-${alert.threadId}"
+        }
+        fun clearCode(context: Context, threadId: Long) = NotificationManagerCompat.from(context).cancel("code-$threadId", 1)
+        fun clear(context: Context, threadId: Long) {
+            clearCode(context, threadId)
+            NotificationManagerCompat.from(context).cancel("thread-$threadId", 1)
+        }
     }
 }
 
@@ -121,20 +134,29 @@ fun copyCode(context: Context, code: String) {
 class NotificationActions : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val thread = intent.getLongExtra(MainActivity.THREAD, -1)
+        val organizer = context.app.organizer
         when (intent.action) {
             AndroidNotifier.COPY -> {
                 copyCode(context, intent.getStringExtra(AndroidNotifier.CODE) ?: return)
                 Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+                AndroidNotifier.clearCode(context, thread)
+                // Only the code has been dealt with, not everything else this sender wrote.
+                val message = intent.getLongExtra(MainActivity.MESSAGE, -1)
+                if (message >= 0) finishLater(context) { organizer.markMessageRead(message) }
             }
             AndroidNotifier.REPLY -> {
                 val text = RemoteInput.getResultsFromIntent(intent)?.getCharSequence(AndroidNotifier.TEXT)?.toString()
                 val address = intent.getStringExtra(AndroidNotifier.ADDRESS)
-                if (text != null && address != null) finishLater(context) { context.app.outgoing.send(address, text) }
+                AndroidNotifier.clear(context, thread)
+                finishLater(context) {
+                    if (text != null && address != null) context.app.outgoing.send(address, text)
+                    organizer.markRead(thread)
+                }
+            }
+            AndroidNotifier.READ -> {
+                AndroidNotifier.clear(context, thread)
+                finishLater(context) { organizer.markRead(thread) }
             }
         }
-        if (thread >= 0) {
-            finishLater(context) { context.app.organizer.markRead(thread) }
-        }
-        AndroidNotifier.clear(context, thread)
     }
 }
