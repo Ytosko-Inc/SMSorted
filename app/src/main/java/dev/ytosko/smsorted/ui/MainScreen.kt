@@ -257,7 +257,7 @@ private fun AreaButton(icon: ImageVector, name: Int, on: Boolean, unread: Int, m
     val c = Sms.colors
     val back by animateColorAsState(if (on) c.selected else c.floating, label = "area")
     Column(
-        modifier.clip(CircleShape).background(back).selectable(on, role = Role.Tab, onClick = onClick),
+        modifier.clip(CircleShape).background(back).selectable(on, role = Role.Tab, onClick = onClick).padding(horizontal = 10.dp, vertical = 4.dp),
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         Box {
@@ -273,7 +273,7 @@ private fun BottomBar(area: Area, personal: Int, business: Int, show: (Area) -> 
     Modifier.navigationBarsPadding().padding(bottom = 14.dp).shadow(8.dp, CircleShape).clip(CircleShape).background(Sms.colors.floating).padding(4.dp),
 ) {
     areas.forEach { (a, icon, name) ->
-        AreaButton(icon, name, a == area, when (a) { Area.PERSONAL -> personal; Area.BUSINESS -> business; Area.ALL -> 0 }, Modifier.width(88.dp).heightIn(min = 50.dp)) { show(a) }
+        AreaButton(icon, name, a == area, when (a) { Area.PERSONAL -> personal; Area.BUSINESS -> business; Area.ALL -> 0 }, Modifier.widthIn(min = 88.dp).heightIn(min = 50.dp)) { show(a) }
     }
 }
 
@@ -282,9 +282,9 @@ private fun Rail(vm: MainViewModel) {
     val area by vm.area.collectAsStateWithLifecycle()
     val personal by vm.unreadPersonal.collectAsStateWithLifecycle()
     val business by vm.unreadBusiness.collectAsStateWithLifecycle()
-    Column(Modifier.fillMaxHeight().safeDrawingPadding().width(92.dp).padding(start = 8.dp, top = 22.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxHeight().safeDrawingPadding().widthIn(min = 92.dp).padding(start = 8.dp, end = 4.dp, top = 22.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
         areas.forEach { (a, icon, name) ->
-            AreaButton(icon, name, a == area, when (a) { Area.PERSONAL -> personal; Area.BUSINESS -> business; Area.ALL -> 0 }, Modifier.width(80.dp).heightIn(min = 60.dp)) { vm.show(a) }
+            AreaButton(icon, name, a == area, when (a) { Area.PERSONAL -> personal; Area.BUSINESS -> business; Area.ALL -> 0 }, Modifier.widthIn(min = 80.dp).heightIn(min = 60.dp)) { vm.show(a) }
         }
     }
 }
@@ -372,7 +372,7 @@ private fun DetailPane(
                             )
                         }
                     },
-                    sortAgain = { vm.app.sync(contactsChanged = true) }, change = vm.app.settings::change, notifications = outside.notifications, emergency = outside.emergency, link = outside.link,
+                    sortAgain = { vm.app.sync(contactsChanged = true, everything = true) }, change = vm.app.settings::change, notifications = outside.notifications, emergency = outside.emergency, link = outside.link,
                 ),
             )
         }

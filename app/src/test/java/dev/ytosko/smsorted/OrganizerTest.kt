@@ -49,6 +49,30 @@ class OrganizerTest {
         assertTrue("reports along the way", seen.size > 1)
     }
 
+    @Test fun `a quick check finds new, read and deleted messages without sorting everything again`() = runTest {
+        repeat(1500) { store.add("S$it", "Hello $it", it.toLong()) }
+        organizer.indexAll()
+        val untouched = dao.message(5)!!.copy(label = Label.PROMO) // would be lost if everything were sorted again
+        dao.save(listOf(untouched))
+        val old = store.add("LATE", "482913 is your login code", 2)
+        store.markRead(store.messages[1499].threadId)
+        store.delete(listOf(9))
+        organizer.indexChanges()
+        assertEquals("482913", dao.message(old.id)!!.code)
+        assertTrue(dao.message(1500)!!.read)
+        assertNull(dao.message(9))
+        assertEquals(Label.PROMO, dao.message(5)!!.label)
+    }
+
+    @Test fun `saving a stranger as a contact updates names and sorting`() = runTest {
+        store.add(stranger, "50% off today. Reply STOP to opt out", 1); organizer.indexAll()
+        assertEquals(1, recent(Section.BUSINESS).size)
+        people[stranger] = Person("Nadia", null)
+        organizer.refreshContacts()
+        val row = recent(Section.PERSONAL).single()
+        assertEquals("Nadia", row.thread.name); assertNull(row.message.label)
+    }
+
     @Test fun `messages deleted by another app disappear`() = runTest {
         val gone = store.add(mom, "hi", 1); store.add(mom, "there", 2)
         organizer.indexAll(); store.delete(listOf(gone.id)); organizer.indexAll()

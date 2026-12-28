@@ -33,18 +33,40 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
     }
 
     /** Newest first, in batches, so the app is useful before this finishes. */
-    suspend fun indexAll(progress: (done: Int, total: Int) -> Unit = { _, _ -> }) {
+    suspend fun indexAll(progress: (done: Int, total: Int) -> Unit = { _, _ -> }) = index(progress) { _, _ -> true }
+
+    /** What other apps added, read or removed since last time. Cheap enough for every start. */
+    suspend fun indexChanges() {
+        val missing = (store.ids() - dao.messageIds().toSet()).toMutableSet()
+        index({ _, _ -> }, enough = { done -> done >= 2 * BATCH && missing.isEmpty() }) { sms, known ->
+            missing -= sms.id
+            known == null || known.read != (sms.read || !sms.incoming) || known.status != sms.status
+        }
+    }
+
+    /** Names and sorting follow the contacts. Only conversations that changed are touched. */
+    suspend fun refreshContacts() = dao.threadIds().forEach { id ->
+        val thread = dao.thread(id) ?: return@forEach
+        val person = contacts.find(thread.address)
+        if ((person == null) != (thread.name == null)) resort(id)
+        else if (person?.name != thread.name || person?.photo != thread.photo) lock.withLock { refreshThread(id) }
+    }
+
+    private suspend fun index(progress: (Int, Int) -> Unit, enough: (Int) -> Boolean = { false }, wanted: (Sms, MessageRow?) -> Boolean) {
         val total = store.count()
         val saved = mutableMapOf<String, Boolean>()
         var date = Long.MAX_VALUE
         var id = Long.MAX_VALUE
         var done = 0
         while (true) {
-            val page = store.page(date, id, BATCH)
-            if (page.isEmpty()) break
+            if (enough(done)) break
+            val whole = store.page(date, id, BATCH)
+            if (whole.isEmpty()) break
             lock.withLock {
                 db.withTransaction {
-                    val known = dao.messages(page.map { it.id }).associateBy { it.id }
+                    val known = dao.messages(whole.map { it.id }).associateBy { it.id }
+                    val page = whole.filter { wanted(it, known[it.id]) }
+                    if (page.isEmpty()) return@withTransaction
                     val threads = page.map { it.threadId }.distinct().associateWith { dao.thread(it) }
                     val choices = page.map { it.address }.distinct().associateWith { dao.choice(it) }
                     dao.save(page.map { sms ->
@@ -54,8 +76,8 @@ class Organizer(private val store: MessageStore, private val db: AppDatabase, pr
                     threads.keys.forEach { refreshThread(it) }
                 }
             }
-            done += page.size
-            page.last().let { date = it.date; id = it.id }
+            done += whole.size
+            whole.last().let { date = it.date; id = it.id }
             progress(done, maxOf(total, done))
         }
         lock.withLock { forget(dao.messageIds() - store.ids()) }

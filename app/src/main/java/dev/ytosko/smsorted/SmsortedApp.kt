@@ -27,6 +27,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
+/** Raise this when the sorting rules change, so everyone's messages are sorted again once. */
+private const val RULES = 1
+
 /** How far the first sorting has come, or null when nothing is running. */
 data class SortingProgress(val done: Int, val total: Int)
 
@@ -52,7 +55,7 @@ class SmsortedApp : Application() {
 
     /** Brings our copy in step with the phone's messages. Safe to call often. */
     @Synchronized
-    fun sync(contactsChanged: Boolean = false) {
+    fun sync(contactsChanged: Boolean = false, everything: Boolean = false) {
         if (!isDefault || !canRead) return
         watchContacts()
         if (contactsChanged) contacts.clear()
@@ -60,7 +63,13 @@ class SmsortedApp : Application() {
         CleanupJob.update(this, settings.choices.value.cleanupSince != null)
         sync = scope.launch {
             try {
-                organizer.indexAll { done, total -> progress.value = SortingProgress(done, total) }
+                if (everything || settings.choices.value.sortedWith != RULES) {
+                    organizer.indexAll { done, total -> progress.value = SortingProgress(done, total) }
+                    settings.change { it.copy(sortedWith = RULES) }
+                } else {
+                    organizer.indexChanges()
+                }
+                if (contactsChanged) organizer.refreshContacts()
             } finally {
                 progress.value = null
             }
