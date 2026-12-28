@@ -1,5 +1,6 @@
 package dev.ytosko.smsorted.ui
 
+import android.app.Activity
 import android.provider.Settings
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalContentColor
@@ -10,10 +11,12 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -22,6 +25,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.Look
 import dev.ytosko.smsorted.sorting.Label
@@ -118,6 +122,13 @@ fun SmsTheme(look: Look = Look.SYSTEM, content: @Composable () -> Unit) {
         surfaceContainerHighest = p.selected, outline = p.mute, outlineVariant = p.line, error = p.error,
         secondaryContainer = p.soft, onSecondaryContainer = p.onSoft, inverseSurface = p.ink, inverseOnSurface = p.card, inversePrimary = if (dark) Color(0xFF0A6C80) else Color(0xFF7FD6E6),
     )
+    // The app can be dark while the phone is light, so the clock and battery icons follow the app.
+    val view = LocalView.current
+    if (!view.isInEditMode) SideEffect {
+        (context as? Activity)?.window?.let { window ->
+            WindowCompat.getInsetsController(window, view).run { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark }
+        }
+    }
     MaterialTheme(colorScheme = scheme) {
         CompositionLocalProvider(
             LocalPalette provides p, LocalStill provides still, LocalContentColor provides p.ink, LocalTextStyle provides Sms.message, content = content,

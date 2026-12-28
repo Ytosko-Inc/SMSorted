@@ -149,7 +149,7 @@
     <string name="hide_previews_detail">Notifications only say that a message arrived</string>
     <string name="set_places">Put away</string>
     <string name="set_look">Appearance</string>
-    <string name="look_system">Phone</string>
+    <string name="look_system">Auto</string>
     <string name="look_light">Light</string>
     <string name="look_dark">Dark</string>
     <string name="set_advanced">Advanced</string>

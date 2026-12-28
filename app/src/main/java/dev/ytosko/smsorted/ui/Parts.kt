@@ -43,6 +43,8 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -152,9 +154,9 @@ fun BigButton(text: String, modifier: Modifier = Modifier, tone: Tone = Tone.MAI
 /** Small to look at, full size to touch. */
 @Composable
 fun SmallButton(text: String, description: String = text, modifier: Modifier = Modifier, onClick: () -> Unit) =
-    Box(modifier.defaultMinSize(minWidth = 52.dp, minHeight = 48.dp).press(label = description, onClick = onClick), Alignment.Center) {
+    Box(modifier.defaultMinSize(minWidth = 52.dp, minHeight = 48.dp).press(onClick = onClick).semantics { contentDescription = description }, Alignment.Center) {
         Text(
-            text, Modifier.clip(CircleShape).background(Sms.colors.soft).padding(horizontal = 12.dp, vertical = 5.dp),
+            text, Modifier.clearAndSetSemantics {}.clip(CircleShape).background(Sms.colors.soft).padding(horizontal = 12.dp, vertical = 5.dp),
             style = Sms.preview.strong(), color = Sms.colors.onSoft, maxLines = 1,
         )
     }
