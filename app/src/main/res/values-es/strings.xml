@@ -206,7 +206,7 @@
     <string name="setup_title">Vamos a prepararlo todo</string>
     <string name="setup_text">Tus mensajes de siempre ya están aquí. No se pierde nada.</string>
     <string name="step_default">Usa SMSorted como tu app de SMS</string>
-    <string name="step_default_why">Elige SMSorted en la lista y toca Establecer como predeterminada</string>
+    <string name="step_default_why">Elige SMSorted en la lista y toca Establecer como predeterminado</string>
     <string name="step_contacts">Mostrar nombres</string>
     <string name="step_contacts_why">Para que veas Mamá y no un número</string>
     <string name="step_notifications">Activar notificaciones</string>

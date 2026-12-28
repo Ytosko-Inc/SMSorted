@@ -205,7 +205,7 @@
     <string name="welcome_private_more">SMSorted ইন্টারনেটে যুক্ত হতে পারে না। আপনি যাকে পাঠান, মেসেজ শুধু তার কাছেই যায়।</string>
     <string name="setup_title">চলুন শুরু করি</string>
     <string name="setup_text">আপনার পুরোনো মেসেজ আগে থেকেই আছে। কিছুই হারাবে না।</string>
-    <string name="step_default_why">তালিকায় SMSorted বেছে নিন, তারপর ডিফল্ট হিসেবে সেট করুন</string>
+    <string name="step_default_why">তালিকায় SMSorted বেছে নিন, তারপর ডিফল্ট হিসেবে রাখুন চাপুন</string>
     <string name="step_default">SMSorted কে আপনার এসএমএস অ্যাপ বানান</string>
     <string name="step_contacts">নাম দেখান</string>
     <string name="step_contacts_why">যাতে নম্বর নয়, মা লেখা দেখেন</string>
