@@ -46,3 +46,77 @@ NONE|CLINICA|Su cita está confirmada para el 4 de enero a las 10:30
 SCAM|Su cuenta bancaria ha sido bloqueada. Verifique aquí: http://example.test
 SCAM|Tu paquete está retenido, paga los gastos de aduana www.example.test
 SCAM|Hola, te mandé un código por error, ¿me lo pasas? Envíame el código por favor
+P|¿Me pasas tu número de cuenta? Te hago la transferencia hoy
+P|Tu pedido de la frutería está en mi casa, pásate cuando quieras
+P|Tu código para entrar al piso es 4417, la llave está en el buzón
+P|El código de la alarma es 7731, acuérdate de ponerla
+P|Tu cita con el dentista es mañana a las 5, que no se te olvide. Mamá
+P|¿Has recibido la transferencia que te hice ayer?
+P|He conseguido entradas gratis para el viernes, mira https://example.test/entradas
+P|Mi cuenta bancaria está bloqueada, ¿puedes pagar tú la cena?
+P|¿Tu tarjeta sigue bloqueada? Si quieres pago yo
+P|¿Te han dado de baja al final? Que te mejores
+P|Te paso las condiciones en un rato, el piso son 700 al mes
+P|El abogado dice que la multa pendiente no es urgente, tranquila
+P|Última oportunidad: ¿vienes al viaje o busco a otro?
+P|El envío son 6 €, te lo mando mañana por mensajería
+P|No respondas a ese número, es una estafa
+P|Dice entregado, pero aquí no ha llegado ningún paquete
+P|Haz clic en el enlace que te mandé, es el vídeo del cumple
+OTP|MIBANCO|Para firmar la operación introduce la clave 204417 en la app. No la facilites a nadie
+OTP|SEGUROS|Introduce este código para confirmar tu identidad: 88213
+OTP|22801|Código 5830 para verificar tu teléfono. Caduca en 10 minutos
+OTP|MIBANCO|Firma con la clave SMS 640012 la compra de 129,99 € en ELECTRO. Si no has sido tú, llámanos
+OTP|SALUD|Tu PIN de acceso es 7391
+OTP|VIAJES|773120 es tu código. Nunca te lo pediremos por teléfono
+BANK|MIBANCO|Compra aprobada con tu tarjeta *0000 por 32,10 € en Café Central
+BANK|MIBANCO|Has pagado 12,00 € con tu tarjeta en Kiosco Norte
+BANK|MIBANCO|Se ha cargado en tu cuenta el pago de 45,10 €
+BANK|MIBANCO|Nómina ingresada: 1.450,00 €. Ya la tienes en tu cuenta
+BANK|MIBANCO|Tu cuenta está en números rojos: -14,20 €
+BILL|LUZ|Tu factura de diciembre ya está disponible: 61,80 €
+BILL|GAS|Tienes un importe pendiente de 38,20 €. Págalo antes del día 10 para evitar recargos
+BILL|TELCO|Recarga realizada: 10 €. Tu saldo es de 12,40 €
+BILL|SEGURO|El próximo cobro de tu póliza será el 14 de enero
+DELIVERY|ENVIOS|Hoy pasaremos por tu casa entre las 10 y las 12. Ten listo tu DNI para el mensajero
+DELIVERY|TIENDA|Tu compra ya va de camino. Síguela en https://example.test/t/20391
+DELIVERY|MODA|Ya puedes recoger tu pedido en tienda
+PROMO|MODA|2ª unidad al 50% en toda la colección. Solo hasta el domingo
+PROMO|OPTICA|Tienes 20 € de regalo en tu próxima compra
+PROMO|GIMNASIO|Apúntate en enero y no pagues matrícula
+PROMO|HOGAR|Todo a mitad de precio este fin de semana
+PROMO|+34555010951|Precios especiales en ventanas, -30%. Si no quieres más SMS entra en www.example.test
+NONE|CLINICA|Le recordamos su cita de fisioterapia el 12/01 a las 17:45. Si no puede acudir, llame al 555010100
+NONE|COLEGIO|Mañana no hay clase por aviso de nieve
+NONE|TREN|Su tren sale de la vía 4 a las 18:20
+SCAM|Su tarjeta ha sido limitada por seguridad. Actualice sus datos: https://example.test/acceso
+SCAM|Hemos detectado un acceso extraño en su cuenta. Si no ha sido usted, llame ya a este número
+SCAM|Tiene una multa sin pagar. Abónela hoy para evitar recargos: www.example.test/multa
+SCAM|No pudimos entregar su paquete por falta de dirección, complétela en example.test/dir
+SCAM|Soy del banco. Léame el código de 6 cifras que le acaba de llegar para anular el cargo
+P|Me queda un 5% de batería, te llamo luego
+P|Mira esta oferta de trabajo https://example.test/empleo
+P|Dile a papá que no responda si llaman
+DELIVERY|ENVIOS|Código para recoger tu paquete: 482113. Tienes 7 días
+P|He dejado las llaves donde siempre, el código del trastero es 2290
+P|Mi hermano ha ganado el sorteo del colegio, ¡qué suerte!
+P|¿A qué hora sale tu tren? Yo salgo del curro a las 7
+P|He leído que suben los recibos en enero, qué bien...
+P|Tu paquete pesa un montón, he tenido que subirlo en ascensor
+OTP|GESTOR|Su código de un solo uso es 7731. Caduca en 5 minutos
+OTP|MIBANCO|Para autorizar la transferencia de 300,00 € usa el código 552 013
+BANK|MIBANCO|Pago con tarjeta de 8,40 € en Panadería Sol
+BANK|MIBANCO|Has enviado 25,00 € a Ana
+BILL|COMUNIDAD|Le recordamos que tiene una cuota sin pagar de 55,00 €
+DELIVERY|FLORES|Tu ramo llegará hoy antes de las 14 h
+PROMO|ZAPATOS|Solo hoy: segundo par a mitad de precio
+PROMO|SUPER|Este sábado te devolvemos el IVA en toda la tienda
+SCAM|Su tarjeta será bloqueada hoy. Para evitarlo entre en www.example.test
+SCAM|Le escribimos de su banco: hay un cargo raro de 900 €. Llame ya si no lo reconoce
+P|Me han regalado el libro, aquí lo tienes gratis https://example.test/libro
+P|He sacado un 9, el 90% de la clase ha aprobado
+PROMO|BURGER|Hoy patatas gratis con cualquier menú
+PROMO|TELCO|Oferta para ti: 100 GB por 10 € al mes
+PROMO|MUEBLES|Aprovecha: sofás desde 199 €
+PROMO|CINE|Gana dos entradas para el estreno
+PROMO|LIBROS|10% dto. en tu próxima visita

@@ -46,3 +46,81 @@ NONE|CLINIQUE|Votre rendez-vous est confirmé le 4 janvier à 10h30
 SCAM|Votre compte bancaire est suspendu. Vérifiez ici : http://example.test
 SCAM|Votre colis est en attente, réglez les frais de douane www.example.test
 SCAM|Salut, j'ai envoyé un code par erreur, envoie-moi le code stp
+P|Ton colis est chez moi, passe le prendre après 18h
+P|Tu peux me faire un virement de 35 € pour le cadeau ?
+P|Ton code pour le garage c'est 4417, ferme bien derrière toi
+P|Le code de l'alarme c'est 7731, pense à l'activer
+P|Votre rendez-vous avec la maîtresse est à 17h, j'ai vérifié
+P|Bonjour, votre voisine du 3e. J'ai votre colis, c'est urgent car je pars demain
+P|J'ai eu des places gratuites pour samedi, regarde https://example.test/places
+P|Dernière chance : tu viens au ski ou je donne ta place ?
+P|Stop au premier feu, je t'attends devant la pharmacie
+P|Rappelle le service client, ils ne m'ont jamais répondu
+P|Mon compte bancaire est bloqué, tu peux avancer le resto ?
+P|Ton solde de congés, c'est combien ? Je pose vendredi
+P|Ils ont débité deux fois ma carte, je suis furieuse
+P|Clique sur le lien que je t'ai envoyé, c'est l'album photo
+P|Livraison du canapé demain, tu peux être là à 8h ?
+P|Votre fils a oublié son livre, je le garde à l'école
+P|Je te rembourse la facture du plombier dès que je suis payé
+OTP|MABANQUE|Saisissez le code 204417 pour confirmer votre virement. Ne le communiquez à personne
+OTP|36180|Code de validation : 88213. Valable 10 minutes
+OTP|SANTE|Votre mot de passe temporaire est 44120981
+OTP|VOYAGE|773120 est ton code de connexion
+OTP|COURRIEL|Pour vérifier votre numéro, entrez 5830
+OTP|MABANQUE|Achat en ligne de 129,99 € : votre code est le 640 012. Pas vous ? Appelez-nous
+BANK|MABANQUE|Votre salaire de 1 850,00 € est arrivé sur votre compte
+BANK|MABANQUE|Achat de 32,10 € chez Café Central avec votre carte **0000
+BANK|CARTE|Vous avez payé 45,10 € chez Station 24
+BANK|MABANQUE|Votre relevé de décembre est disponible dans votre espace
+BANK|MABANQUE|Paiement refusé : le plafond de votre carte est atteint
+BILL|ELEC|Votre facture de décembre est disponible
+BILL|EAU|Rappel : il vous reste 38,20 € à payer avant le 10 janvier
+BILL|TELCO|Votre recharge de 10 € est active. Valable 30 jours
+BILL|ASSUR|Votre cotisation de janvier sera prélevée le 5
+BILL|CANTINE|Relance : nous n'avons pas reçu votre règlement
+DELIVERY|COLIS|Le livreur passera demain entre 9h et 12h
+DELIVERY|POSTE|Nous n'avons pas pu vous remettre votre paquet. Retirez-le au bureau de poste
+DELIVERY|BOUTIQUE|Votre achat est en route ! Suivez-le : https://example.test/t/20391
+DELIVERY|RESTO|Votre repas arrive dans 10 minutes
+PROMO|MODE|Ventes privées : découvrez la collection d'hiver en avant-première
+PROMO|OPTIQUE|La 2e paire à 1 € jusqu'au 31 janvier
+PROMO|SPORT|Pas de frais d'inscription en janvier. Rejoignez-nous !
+PROMO|MAISON|Tout à moitié prix dans votre magasin
+PROMO|36222|10 € offerts dès 50 € d'achat avec le code NOEL. STOP 36222
+PROMO|+33555010951|Déstockage matelas, -60% ce samedi. STOP 36333
+NONE|CLINIQUE|Rappel : rendez-vous le 12/01 à 17h45 avec votre médecin. En cas d'empêchement, appelez le 0555010100
+NONE|ECOLE|L'école sera fermée demain en raison de la neige
+NONE|TRAIN|Votre train partira voie 4 à 18h20
+SCAM|Votre nouvelle carte vitale est prête, remplissez le formulaire : http://example.test
+SCAM|Vous avez une amende non réglée. Payez avant majoration sur www.example.test/pv
+SCAM|Bonjour c'est le livreur, votre colis ne rentre pas dans la boîte aux lettres. Choisissez un créneau : https://example.test
+SCAM|Une connexion inhabituelle a été détectée sur votre compte. Appelez ce numéro sans attendre
+SCAM|Ici votre banque. Lisez-moi le code reçu par SMS pour annuler le paiement
+SCAM|Vos droits à la formation expirent ce soir, cliquez ici example.test/droits
+P|Regarde cette offre d'emploi https://example.test/job
+P|Profitez de vos vacances, on garde le chat
+P|Il m'a demandé de ne pas répondre avant lundi
+DELIVERY|COLIS|Votre code de retrait est 482113. Votre colis vous attend 7 jours
+P|J'ai laissé les clés sous le pot, le code du local c'est 2290
+P|Votre fille est super, elle a gagné le concours de dessin
+P|Tu peux payer le loyer ? Je te fais un virement ce soir
+P|Ta commande du marché est dans mon frigo, viens quand tu veux
+P|Regarde, on a livré le mauvais canapé https://example.test/photo
+OTP|TRESOR|Votre code à usage unique est le 7731. Il expire dans 5 minutes
+OTP|MABANQUE|Pour autoriser le virement de 300,00 €, tapez le code 552 013
+BANK|MABANQUE|Vous avez envoyé 25,00 € à Anne
+BANK|MABANQUE|Dépôt de chèque de 120,00 € pris en compte
+BILL|SYNDIC|Vos charges de 55,00 € n'ont pas encore été payées
+DELIVERY|FLEURS|Votre bouquet sera livré aujourd'hui avant 14h
+PROMO|CHAUSSURES|Seulement aujourd'hui : la deuxième paire à moitié prix
+PROMO|MARCHE|Ce samedi, on vous rembourse la TVA sur tout le magasin
+SCAM|Votre carte sera bloquée ce soir. Pour l'éviter : www.example.test
+SCAM|Votre abonnement santé expire, mettez à jour votre paiement sur example.test/maj
+P|C'est gratuit ce soir au musée, regarde https://example.test/musee
+P|On m'a offert ce livre, 90% des pages sont des photos
+PROMO|BURGER|Aujourd'hui, une boisson gratuite pour tout menu acheté
+PROMO|TELCO|Offre pour vous : 100 Go à 10 € par mois
+PROMO|MEUBLES|Canapés dès 199 € cette semaine seulement
+PROMO|CINE|Deux places offertes pour une achetée
+PROMO|LIBRAIRIE|Une remise de 10% vous attend en caisse
