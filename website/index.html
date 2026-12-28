@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMSorted: your texts, sorted by themselves</title>
+  <meta name="description" content="An SMS app for Android that puts people first and moves codes, bank alerts, bills, deliveries and offers to their own place. It cannot connect to the internet.">
+  <link rel="canonical" href="https://smsorted.ytosko.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SMSorted">
+  <meta property="og:title" content="SMSorted: your texts, sorted by themselves">
+  <meta property="og:description" content="An SMS app for Android that puts people first and moves codes, bank alerts, bills, deliveries and offers to their own place. It cannot connect to the internet.">
+  <meta property="og:url" content="https://smsorted.ytosko.dev/">
+  <meta property="og:image" content="https://smsorted.ytosko.dev/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The SMSorted logo, a chat bubble holding three sorted lines, with the words: Your texts, sorted by themselves">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/images/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/figtree.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main text</a>
+  <header class="wrap top">
+    <a class="brand" href="/"><img src="/images/logo.svg" alt="" width="32" height="32">SMSorted</a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/support/">Help</a></li>
+        <li><a href="https://github.com/Ytosko-Inc/smsorted">Source code</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <h1>Your texts, sorted by themselves</h1>
+      <p>SMSorted is an SMS app for Android. People come first. Codes, bank alerts, bills, deliveries and offers move to their own place. It all happens on your phone.</p>
+      <p class="soon">Coming to Google Play, for Android 10 and newer.</p>
+    </div>
+
+    <figure class="picture">
+      <div class="groups">
+        <div class="group personal">
+          <h2>Personal</h2>
+          <ul class="texts">
+            <li class="text">
+              <span class="face teal" aria-hidden="true">M</span>
+              <div>
+                <p class="who">Mom</p>
+                <p class="what">Are you coming for dinner tonight?</p>
+              </div>
+            </li>
+            <li class="text">
+              <span class="face teal" aria-hidden="true">S</span>
+              <div>
+                <p class="who">Sofía</p>
+                <p class="what"><span lang="es">Ya llegué a la estación. ¿Dónde estás?</span></p>
+              </div>
+            </li>
+            <li class="text">
+              <span class="face" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c.8-3.4 3.3-5 6.5-5s5.7 1.6 6.5 5"/></svg></span>
+              <div>
+                <p class="who">+1 555 0142 <span class="tag plain">Unknown</span></p>
+                <p class="what">Hi, is this still your number?</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="group business">
+          <h2>Business</h2>
+          <ul class="texts">
+            <li class="text">
+              <span class="face" aria-hidden="true">M</span>
+              <div>
+                <p class="who">MYBANK <span class="tag otp">OTP</span></p>
+                <p class="what">482913 is your login code. Do not share it.</p>
+              </div>
+            </li>
+            <li class="text">
+              <span class="face" aria-hidden="true">P</span>
+              <div>
+                <p class="who">PARCEL <span class="tag delivery">Delivery</span></p>
+                <p class="what">Your parcel is arriving today between 2 and 5.</p>
+              </div>
+            </li>
+            <li class="text">
+              <span class="face" aria-hidden="true">P</span>
+              <div>
+                <p class="who">POWERCO <span class="tag bill">Bill</span></p>
+                <p class="what">Your bill of $61.80 is due January 5.</p>
+              </div>
+            </li>
+            <li class="text">
+              <span class="face" aria-hidden="true">S</span>
+              <div>
+                <p class="who">SHOPNOW <span class="tag promo">Promo</span></p>
+                <p class="what">New Year sale: up to 30% off until Sunday.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <figcaption>Seven example texts. An unknown number stays with your people, so nobody real gets hidden.</figcaption>
+    </figure>
+
+    <section aria-labelledby="bank">
+      <h2 id="bank">One bank, two kinds of text</h2>
+      <p>A bank often sends login codes and payment alerts from the same name. SMSorted reads each text by itself, so both end up where you would look for them.</p>
+      <figure class="bank">
+        <table>
+          <thead><tr><th scope="col">Text from MYBANK</th><th scope="col">Label</th></tr></thead>
+          <tbody>
+            <tr><td>Your account was credited $1,200.00.</td><td><span class="tag bankish">Bank</span></td></tr>
+            <tr><td>482913 is your login code. Do not share it.</td><td><span class="tag otp">OTP</span></td></tr>
+            <tr><td>Your account was debited $40.00 at Daily Mart.</td><td><span class="tag bankish">Bank</span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>OTP lists the code, ready to copy. Bank shows the latest payment, never covered up by a code. Open MYBANK and you see everything in order.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="day">
+      <h2 id="day">Small things that help every day</h2>
+      <ul class="cards three">
+        <li><h3>Copy a code in one tap</h3><p>From the notification, the list or the conversation.</p></li>
+        <li><h3>Codes that clean up</h3><p>Turn it on, and new one-time codes are deleted after 24 hours. Payment records stay.</p></li>
+        <li><h3>You have the last word</h3><p>Move a sender or change a label, and SMSorted can remember it for next time.</p></li>
+        <li><h3>Your own labels</h3><p>Family, travel, anything you like. A label can also work as a folder.</p></li>
+        <li><h3>Careful with strangers</h3><p>When an ordinary number acts like a bank or asks for a code, you see a warning.</p></li>
+        <li><h3>Five languages</h3><p>Sorting works for texts in English, Bangla, Spanish, French and Hindi.</p></li>
+      </ul>
+      <p>And the things any SMS app needs: photo and group messages, search, pinned chats, archive, blocking, dark mode, a tablet layout, and a password-protected backup of your texts in a file that you keep.</p>
+    </section>
+
+    <section aria-labelledby="offline">
+      <h2 id="offline">It cannot connect to the internet</h2>
+      <p>Android only lets an app go online if it asks for internet permission. SMSorted does not ask. There is no account, no ads and no tracking, and your messages only go to the people you send them to.</p>
+      <p>You do not have to take our word for it:</p>
+      <ol class="steps">
+        <li>On your phone, open the app info page for SMSorted, then Permissions, then the menu, then All permissions. Full network access is not in the list.</li>
+        <li>Read the <a href="https://github.com/Ytosko-Inc/smsorted">source code</a>. An automatic check fails if internet permission ever appears.</li>
+      </ol>
+      <p>The <a href="/privacy/">privacy policy</a> explains every permission in plain words.</p>
+    </section>
+
+    <section aria-labelledby="know">
+      <h2 id="know">Good to know first</h2>
+      <ul class="cards">
+        <li><h3>It has to be your SMS app</h3><p>Android only lets your chosen default SMS app receive and manage texts. You can switch back at any time.</p></li>
+        <li><h3>No RCS or iMessage</h3><p>Android gives other apps no way to use them. Turn off RCS in your old app before you switch.</p></li>
+        <li><h3>Your carrier still charges</h3><p>Texts and photo messages go through your mobile carrier, at its normal prices.</p></li>
+        <li><h3>It will sometimes be wrong</h3><p>When SMSorted is not sure, it adds no label. Press and hold a text to correct it.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>SMSorted is made by Ytosko Inc.</p>
+      <ul class="links">
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/support/">Help</a></li>
+        <li><a href="mailto:ytosko@ytosko.dev">ytosko@ytosko.dev</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
