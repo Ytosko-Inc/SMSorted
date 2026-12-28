@@ -53,7 +53,7 @@ class BackupWorkTest {
         private val known = mutableListOf<String>()
         override fun onCreate() = true
         override fun query(uri: Uri, columns: Array<String>?, where: String?, args: Array<String>?, order: String?): Cursor {
-            val who = uri.getQueryParameter("recipient")!!
+            val who = uri.getQueryParameter("recipient") ?: return MatrixCursor(columns ?: arrayOf("_id")) // no group conversations
             if (who !in known) known += who
             return MatrixCursor(arrayOf("_id")).apply { addRow(arrayOf(known.indexOf(who) + 1L)) }
         }

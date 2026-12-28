@@ -72,6 +72,15 @@ class BackupTest {
         assertEquals("sorted right away", "482913", new.dao.codeList().first().single().message.code)
     }
 
+    @Test fun `photo and group messages are left out, and the count says so`() = runTest {
+        val text = old.store.add(mom, "hi", 10)
+        old.store.messages += text.copy(id = MMS_IDS + 7, body = "look at this", date = 20)
+        val saved = old.backup.save(ByteArrayOutputStream(), PASSWORD.toCharArray(), 1_000_000)
+        assertEquals(1, saved.messages)
+        new.restore(old.save())
+        assertEquals(listOf("hi"), new.store.messages.map { it.body })
+    }
+
     @Test fun `a text that was still being sent comes back as not sent`() = runTest {
         old.store.insertOutgoing(mom, "on my way", 5); old.organizer.indexAll()
         new.restore(old.save())

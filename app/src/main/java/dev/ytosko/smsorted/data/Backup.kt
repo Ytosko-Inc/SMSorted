@@ -232,14 +232,14 @@ class Backup(
     }
 }
 
-/** Every message, newest first, a page at a time. */
+/** Every plain text, newest first, a page at a time. Photos and groups are not part of a backup. */
 private inline fun MessageStore.pages(use: (List<Sms>) -> Unit) {
     var date = Long.MAX_VALUE
     var id = Long.MAX_VALUE
     while (true) {
         val page = page(date, id, PAGE)
         if (page.isEmpty()) return
-        use(page)
+        use(page.filterNot { it.id.isMms })
         page.last().let { date = it.date; id = it.id }
     }
 }
