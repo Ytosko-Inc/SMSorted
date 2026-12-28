@@ -18,3 +18,8 @@ docs/store/
 docs/design/
 .impeccable/
 .netlify/
+
+# Signing key and its password. Never commit these.
+SecuredKeys/
+keys/
+*.env
