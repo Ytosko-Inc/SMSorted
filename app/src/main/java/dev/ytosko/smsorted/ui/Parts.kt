@@ -39,10 +39,12 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.ytosko.smsorted.R
@@ -149,13 +151,20 @@ fun BigButton(text: String, modifier: Modifier = Modifier, tone: Tone = Tone.MAI
 
 /** Small to look at, full size to touch. */
 @Composable
-fun SmallButton(text: String, description: String = text, onClick: () -> Unit) =
-    Box(Modifier.defaultMinSize(minWidth = 52.dp, minHeight = 48.dp).press(label = description, onClick = onClick), Alignment.Center) {
+fun SmallButton(text: String, description: String = text, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    Box(modifier.defaultMinSize(minWidth = 52.dp, minHeight = 48.dp).press(label = description, onClick = onClick), Alignment.Center) {
         Text(
             text, Modifier.clip(CircleShape).background(Sms.colors.soft).padding(horizontal = 12.dp, vertical = 5.dp),
             style = Sms.preview.strong(), color = Sms.colors.onSoft, maxLines = 1,
         )
     }
+
+/** Takes less room in the layout than it offers to the finger, so a button does not stretch its row. */
+fun Modifier.slim(height: Dp): Modifier = layout { measurable, constraints ->
+    val placed = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+    val wanted = height.roundToPx()
+    layout(placed.width, wanted) { placed.place(0, (wanted - placed.height) / 2) }
+}
 
 /** One tappable line in a menu or settings card. */
 @Composable

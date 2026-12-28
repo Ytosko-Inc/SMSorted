@@ -56,6 +56,7 @@ class AndroidNotifier(private val context: Context) : Notifier {
             .setContentText(shownText)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+            .setAllowSystemGeneratedContextualActions(false) // One copy button is enough.
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(
                 NotificationCompat.Builder(context, alert.channel.name).setSmallIcon(R.drawable.ic_notification)

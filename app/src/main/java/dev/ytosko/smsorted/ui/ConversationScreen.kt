@@ -235,7 +235,7 @@ private fun Bubble(m: MessageRow, animate: Boolean, highlight: Boolean, showTime
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(code, style = Sms.code)
                     Text(if (cleanupOn) stringResource(R.string.deleted_in_a_day) else "", Modifier.weight(1f, fill = false), style = Sms.small, color = c.mute)
-                    SmallButton(stringResource(R.string.copy), stringResource(R.string.copy_code, code)) { actions.copy(code) }
+                    SmallButton(stringResource(R.string.copy), stringResource(R.string.copy_code, code), Modifier.slim(36.dp)) { actions.copy(code) }
                 }
             }
         }

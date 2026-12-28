@@ -27,6 +27,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -65,7 +66,7 @@ sealed interface Prompt {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun Sheet(close: () -> Unit, content: @Composable () -> Unit) =
-    ModalBottomSheet(close, containerColor = Sms.colors.card, contentColor = Sms.colors.ink) {
+    ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Sms.colors.card, contentColor = Sms.colors.ink) {
         Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 10.dp)) { content() }
     }
 

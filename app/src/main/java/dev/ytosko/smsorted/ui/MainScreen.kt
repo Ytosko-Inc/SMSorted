@@ -56,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -215,6 +216,9 @@ private fun ListsPane(
     }
     Box(Modifier.fillMaxSize()) {
         ListScreen(state, actions, scroll)
+        // Rows fade out before they reach the floating bar.
+        val ground = Sms.colors.ground
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(if (rail) 40.dp else 112.dp).background(Brush.verticalGradient(0f to ground.copy(alpha = 0f), 0.75f to ground)))
         val rising = spring<androidx.compose.ui.unit.IntOffset>(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow)
         AnimatedVisibility(selection.isNotEmpty(), Modifier.align(Alignment.BottomCenter), slideInVertically(rising) { it } + fadeIn(), slideOutVertically { it } + fadeOut()) {
             SelectionBar(
@@ -238,11 +242,11 @@ private fun ComposeButton(expanded: Boolean, onClick: () -> Unit) {
     val c = Sms.colors
     val words = stringResource(R.string.new_message)
     Row(
-        Modifier.shadow(8.dp, CircleShape).clip(CircleShape).background(c.floating).press(label = words, onClick = onClick).height(54.dp).padding(horizontal = 16.dp),
+        Modifier.shadow(6.dp, CircleShape).clip(CircleShape).background(c.soft).press(label = words, onClick = onClick).height(52.dp).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.compose, words, Modifier.size(22.dp), c.accent)
-        AnimatedVisibility(expanded) { Text(words, Modifier.padding(start = 10.dp, end = 4.dp), style = Sms.message.strong(), maxLines = 1) }
+        Icon(Icons.compose, words, Modifier.size(22.dp), c.onSoft)
+        AnimatedVisibility(expanded) { Text(words, Modifier.padding(start = 10.dp, end = 4.dp), style = Sms.message.strong(), color = c.onSoft, maxLines = 1) }
     }
 }
 
@@ -339,7 +343,7 @@ private fun DetailPane(
                 ConversationScreen(
                     t, messages, page.messageId, choices.cleanupSince != null,
                     ConversationActions(
-                        back = if (showBack) vm::back else null, menu = { ask(Prompt.Thread(t)) }, send = { vm.send(t.address, it) }, retry = { vm.retry(it.id) },
+                        back = if (showBack) vm::back else null, menu = { ask(Prompt.Thread(t)) }, send = { vm.send(t.address, it) { used -> if (used != t.threadId) vm.open(Page.Conversation(used)) } }, retry = { vm.retry(it.id) },
                         copy = { copy(it, true) }, hold = { ask(Prompt.Message(it)) },
                         openLink = { url, risky -> if (risky) ask(Prompt.Confirm(R.string.open_link_q, context.getString(R.string.open_link_text, url), R.string.open_anyway) { outside.link(url) }) else outside.link(url) },
                         block = { confirmBlock(t) }, trust = { vm.trust(t.threadId) }, loadMore = { if (messages.size >= limit) limit += 120 }, draft = { vm.saveDraft(t.threadId, it) },

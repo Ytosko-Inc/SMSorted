@@ -242,9 +242,9 @@ fun MessageRowView(row: ListRow, selected: Boolean, isOpen: Boolean, selecting: 
                         message.incoming -> message.body
                         else -> stringResource(R.string.you_preview, message.body)
                     }.replace('\n', ' '),
-                    Modifier.weight(1f).align(Alignment.Top), style = Sms.preview, color = if (failed) c.error else c.mute, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    Modifier.weight(1f).align(Alignment.Top).heightIn(min = 34.dp), style = Sms.preview, color = if (failed) c.error else c.mute, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )
-                if (message.code != null && !selecting) SmallButton(stringResource(R.string.copy), stringResource(R.string.copy_code, message.code)) { actions.copy(message.code) }
+                if (message.code != null && !selecting) SmallButton(stringResource(R.string.copy), stringResource(R.string.copy_code, message.code), Modifier.slim(28.dp)) { actions.copy(message.code) }
                 else if (unread) Badge(row.unread)
             }
         }
