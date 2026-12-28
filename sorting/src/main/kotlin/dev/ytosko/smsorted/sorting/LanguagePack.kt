@@ -8,7 +8,7 @@ import kotlinx.serialization.json.Json
 /**
  * Words that give a message away, for one language. In a phrase, `~` stands for up to three words
  * and a trailing `*` for any word ending. A leading `^` means within the first three words.
- * Accents and case are ignored.
+ * A final `#` means a number comes right after. Accents and case are ignored.
  */
 @Serializable
 data class LanguagePack(
@@ -69,7 +69,7 @@ internal class Phrases(phrases: List<String>) {
         val early = phrase.startsWith("^")
         val body = phrase.removeSuffix("*").removePrefix("^")
         val middle = body.split(" ~ ").joinToString("(?:\\s+\\S+){0,3}?\\s+") { part ->
-            part.split(" ").joinToString("\\s+") { Regex.escape(it) }
+            part.split(" ").joinToString("\\s+") { if (it == "#") "(?=\\d)" else Regex.escape(it) }
         }
         val before = if (body.first().isLetterOrDigit()) "(?<![\\p{L}\\p{M}\\p{N}])" else ""
         // Bangla and Hindi join endings to the word, so only Latin words need a clean end.

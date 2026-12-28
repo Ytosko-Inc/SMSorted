@@ -261,12 +261,12 @@ P|Track my run, I'm live now, http://run.example/live/88. Finish about 11
 OTP:483920|NORTHBK|Northfield Bank: 483920 is your one-time passcode to approve a payment of £64.20 to CORNER BOOKS. We will never call to ask for this code.
 OTP:771045|72451|Your Hearthly verification code is: 771045. Don't share this code with anyone; our employees will never ask for it.
 OTP:629184|VM-SUVBNK-T|Dear Customer, 629184 is the OTP for txn of INR 2,499.00 at GREENMART on your card ending 4417. Valid till 14:35:20. Do not share OTP with anyone. - Suvidha Bank
-OTP:204718|TAKAPAY|Your TakaPay verification code is 204718. It will expire in 2 minutes. Never share your code and PIN with anyone.
+OTP:204718|POISHAGO|Your PoishaGo verification code is 204718. It will expire in 2 minutes. Never share your code and PIN with anyone.
 OTP:8842|DELTABNK|Dear Sir, your OTP is 8842 for fund transfer of BDT 15,000.00 to A/C ***3321. Validity 3 min. Helpline 16000.
 OTP:318604|MAPLECU|Maple Credit Union: Enter 318604 to sign in. Expires in 10 min. Did not request? Call 1-800-555-0142.
 OTP:550271|38211|LM-550271 is your Lumio verification code.
 OTP:946013|PHOTOLY|946 013 is your Photoly login code. Do not share it.
-OTP:275839|SKYDRIVE|Your 2FA code is 275-839. If this wasn't you, change your password.
+OTP:275839|SKYSTORE|Your 2FA code is 275-839. If this wasn't you, change your password.
 OTP:4096|FOODLY|Use 4096 as your login PIN for Foodly. PIN is valid for 5 mins.
 OTP:663120|GOVPORT|GovPortal security code: 663120. This code expires at 16:45 on 28/12/2026.
 OTP:117382|TAXDEPT|Your access code is 117382. Use this code to sign in to your online tax account. It expires in 15 minutes.
@@ -284,7 +284,7 @@ OTP:69042|LEARNLY|Welcome to Learnly! Your activation code is 69042.
 OTP:509118|NAGORPAY|Your NagorPay OTP for payment of Tk 1,250.00 to merchant 01555010142 is 509118. TrxID 9KD27XQ1.
 OTP:831077|52100|To reset your password, use code 831077. Didn't ask for this? You can ignore it.
 OTP:260455|PASSPORT|Your application 2026-448193 needs confirming. Your one-time code is 260455.
-OTP:7734|TELEKOM|Dear customer, your PIN code to log in to the self care app is 7734. Thank you.
+OTP:7734|TELCOONE|Dear customer, your PIN code to log in to the self care app is 7734. Thank you.
 OTP:A7K2P9|SHOPEASE|Your ShopEase verification code is A7K2P9. It expires in 10 minutes.
 OTP:948301|EASTBANK|EastBank: Do NOT share this code. Payment to J SMITH, amount £2,500.00, account 00012345. Code 948301.
 OTP:122890|SAFEPAY|SafePay: your security code is 122890. It expires in 5 minutes. Don't share this code with anyone.
@@ -294,8 +294,8 @@ BANK|NORTHBK|You spent £23.40 at GREEN GROCER on your card ending 5521. Remaini
 BANK|MAPLECU|A withdrawal of $200.00 was made at ATM 5512 MAIN ST. Reply STOP to end alerts.
 BANK|VM-SUVBNK-S|Rs.1,250.00 debited from A/c XX4417 on 27-12-26 to VPA grocer@upi. UPI Ref 636198822314. Not you? Call 1800000000.
 BANK|JD-SUVBNK-S|INR 45,000.00 credited to your A/c XX4417 on 28-Dec-26 towards SALARY. Avl Bal INR 61,204.55.
-BANK|TAKAPAY|You have received Tk 2,000.00 from 01555010142. Fee Tk 0.00. Balance Tk 3,412.50. TrxID AKX92PQ7 at 27/12/2026 18:22
-BANK|TAKAPAY|Cash Out Tk 5,000.00 to 01555010199 successful. Fee Tk 92.50. Balance Tk 1,120.00. TrxID BB71KQ20.
+BANK|POISHAGO|You have received Tk 2,000.00 from 01555010142. Fee Tk 0.00. Balance Tk 3,412.50. TrxID AKX92PQ7 at 27/12/2026 18:22
+BANK|POISHAGO|Cash Out Tk 5,000.00 to 01555010199 successful. Fee Tk 92.50. Balance Tk 1,120.00. TrxID BB71KQ20.
 BANK|CARDSVC|Your card ending in 7712 was declined for $89.99 at Gadget World. Call the number on your card if you have questions.
 BANK|BRITEBK|Low balance alert: your checking account x2290 is below $50.00.
 BANK|EASTBANK|You've been paid £1,820.00 by ACME WIDGETS LTD. It's in your account now.
@@ -305,7 +305,7 @@ BANK|NORTHBK|Direct deposit of $2,114.07 posted to account ending 0098 on 12/26.
 BANK|AD-SUVBNK-S|Alert: Cheque no 000123 for Rs 15,000 has been cleared from your account XX4417.
 BANK|CARDSVC|Did you attempt a $312.45 purchase at Travel Stop with card ending 7712? Reply YES or NO.
 BILL|CITYPWR|Your CityPower bill for December is ready. Amount due: $94.17 by 01/12/2027.
-BILL|VM-BESTEL-S|Dear customer, bill dated 20-Dec-26 of Rs 706.82 for your postpaid no. ending 0142 is due on 07-Jan-27. Ignore if paid.
+BILL|VM-RONGTEL-S|Dear customer, bill dated 20-Dec-26 of Rs 706.82 for your postpaid no. ending 0142 is due on 07-Jan-27. Ignore if paid.
 BILL|WATERCO|Your water bill of £38.20 will be taken by Direct Debit on 4 January.
 BILL|DHAKAGRD|Prepaid meter 0123456789: electricity bill for Nov-2026 is Tk 1,842. Last date of payment 31-12-2026.
 BILL|CARDSVC|Your credit card statement is ready. Minimum payment of $35.00 is due 01/15.
@@ -331,8 +331,8 @@ DELIVERY|LOCKERLY|Reminder: your package is still waiting in locker 12. Open it 
 PROMO|URBANFIT|Treat yourself! Members get $25 off any order over $75 this weekend. Shop now: http://urbanfit.example. Reply STOP to opt out.
 PROMO|PIZZAPLC|Hungry? Two large pizzas for £15.99 tonight only. Order at http://pizza.example. Text STOP to opt out
 PROMO|VM-GLOWUP-P|Hello gorgeous! Flat 50% OFF on all skincare. Use code GLOW50. Shop now http://glow.example T&C apply
-PROMO|BESTEL|Get 10GB for 7 days at only Tk 99! Dial *121*99# to activate. Offer valid till 31 Dec.
-PROMO|VM-BESTEL-P|Recharge with Rs 299 and enjoy 2GB/day + unlimited calls for 28 days. Limited period offer!
+PROMO|RONGTEL|Get 10GB for 7 days at only Tk 99! Dial *121*99# to activate. Offer valid till 31 Dec.
+PROMO|VM-RONGTEL-P|Recharge with Rs 299 and enjoy 2GB/day + unlimited calls for 28 days. Limited period offer!
 PROMO|KIDSTOYS|Our biggest event of the year starts now. Everything must go, up to 70% off in store and online.
 PROMO|CINEPLEX|Bring a friend for free every Wednesday in January. Book your seats at http://cine.example
 PROMO|COFFEECL|You've earned a free drink! Claim your reward in the app before Jan 5.
@@ -349,11 +349,11 @@ NONE|SKYWAYS|Your flight SK204 to Toronto is now departing at 19:40 from gate B1
 NONE|FEEDBACK|How did we do today? Rate your visit from 1 to 5 by replying to this text.
 NONE|DENTALCO|Your dental cleaning is confirmed for Jan 7 at 2:30 PM with Dr. Lee. Reply C to confirm or R to reschedule.
 NONE|CLOUDBOX|New sign-in to your CloudBox account from a Windows computer. If this was you, no action is needed.
-NONE|BESTEL|You have used 90% of your daily high speed data. Speed will be reduced after 100% usage.
+NONE|RONGTEL|You have used 90% of your daily high speed data. Speed will be reduced after 100% usage.
 NONE|CITYGOV|Severe weather alert: heavy snow expected tonight. Avoid travel if possible.
 NONE|RAILTICK|PNR 4417220981, Train 12627, 02-Jan-27, S4 32 confirmed. Dep 19:20. Happy journey!
 NONE|LIBRARY|The book you reserved is available. We will hold it for 7 days at the front desk.
-NONE|TELEKOM|Dear customer, your SIM will be registered within 24 hours. Thank you for staying with us.
+NONE|TELCOONE|Dear customer, your SIM will be registered within 24 hours. Thank you for staying with us.
 NONE|SURVEYCO|We'd love your feedback on your recent stay. Take our 2 minute survey: http://survey.example/88
 NONE|LABTEST|Your lab report is ready. Please collect it from counter 3 or view it in the app.
 SCAM|Your parcel is on hold due to an unpaid shipping fee of £1.99. Pay now to reschedule: http://post-redelivery.example/pay
@@ -433,11 +433,11 @@ OTP:217640|88310|217640 is your PIN to verify your Streamly account.
 OTP:640019|MYGOV|Your myPortal code is 640019. It will expire at 2:45pm. If you did not request this code, call 1300 555 014.
 OTP:391827|PATHWAYU|Pathway University: your login verification is 391827
 OTP:38114|SOCIALO|Socialo code 38114
-OTP:772350|MEGHNABK|Your One Time Password (OTP) is 772350 for login to Meghna Internet Banking. This OTP will expire at 28-DEC-2026 07:15:33 PM.
+OTP:772350|NODIBNK|Your One Time Password (OTP) is 772350 for login to Nodi Internet Banking. This OTP will expire at 28-DEC-2026 07:15:33 PM.
 OTP:158093|CLINICON|Hi Dana! Your temporary code to access your test results is 158093.
 OTP:H4T9QW|TICKETLY|Enter this verification code on the website: H4T9QW
 OTP:660481|61022|Bright Energy: 660481 is the security code you asked for. It lasts 10 minutes.
-OTP:5930|TAKAPAY|Your registration OTP: 5930. Call 16000 for help. Do not give PIN or OTP to anyone.
+OTP:5930|POISHAGO|Your registration OTP: 5930. Call 16000 for help. Do not give PIN or OTP to anyone.
 OTP:284716|MAPLETAX|Your one-time security code for tax account sign in is 284716. We'll never ask you for it by phone or email.
 OTP:719452|GAMERIX|Login attempt from Berlin, Germany. Approve with code 719452 or change your password now.
 OTP:300217|BUDGETLY|300-217 is your Budgetly authentication code
@@ -460,13 +460,13 @@ SCAM|Your social media account will be deleted for copyright reasons. Appeal wit
 SCAM|Hi, this is Anna, we met at the conference? Sorry wrong number, but you seem nice. I make good money trading crypto, I can teach you, no risk
 BANK|HARBORBK|Your account ending in 3307 has a negative balance of -$18.44. Please make a deposit.
 BANK|KISANBNK|Dear customer, Rs 2,000 withdrawn from ATM at MG ROAD on 27-Dec. If not done by you, SMS BLOCK 2204 to 5676700.
-BANK|TAKAPAY|Send Money Tk 700.00 to 01555010177 successful. Ref dinner. Fee Tk 5.00. TrxID CC81LM02.
-BANK|MONZIPAN|£12.00 to Pret-a-Lunch. You've got £88.10 left this month.
+BANK|POISHAGO|Send Money Tk 700.00 to 01555010177 successful. Ref dinner. Fee Tk 5.00. TrxID CC81LM02.
+BANK|SPENDWEL|£12.00 to Corner Deli. You've got £88.10 left this month.
 BANK|HARBORBK|Transfer complete: $250.00 from Checking to Savings.
-BANK|MEGHNABK|BDT 60,000.00 has been deposited to your account 1**9902 by salary on 27-Dec-2026.
+BANK|NODIBNK|BDT 60,000.00 has been deposited to your account 1**9902 by salary on 27-Dec-2026.
 BANK|CARDSVC|Payment received. Thank you for your $200.00 payment to card ending 7712.
 BILL|BLUEFONE|Your December bill is £22.00. We'll collect it on or after 6 January.
-BILL|TITASGAZ|Gas bill for 11/2026: Tk 1,080. Pay by 15/01/2027 to avoid surcharge.
+BILL|SONARGAZ|Gas bill for 11/2026: Tk 1,080. Pay by 15/01/2027 to avoid surcharge.
 BILL|LEARNACD|Second instalment of course fee Rs 6,000 must be paid before 3 Jan.
 BILL|STREAMLY|Your card was charged? Not yet: your trial ends Jan 2, then $11.99 a month.
 BILL|TRASHCO|You have an unpaid invoice (#20418) for $64.00. View and pay in your account.
@@ -478,7 +478,7 @@ DELIVERY|KARTLY|Your return has been picked up by the courier. Refund starts aft
 DELIVERY|BOOKHUT|Click & Collect: order 88412 is waiting for you at the Mill Lane shop until 4 Jan.
 DELIVERY|CARGOBD|Consignment CN5520193 has reached Chattogram hub. Delivery expected tomorrow.
 PROMO|TANFASTC|Payday treat! 3 for 2 on all sunbeds this week. Pop in and see us x
-PROMO|MEGAFONE|Double data every weekend for the next 3 months when you top up £10. Text DATA to 5520.
+PROMO|HILLFONE|Double data every weekend for the next 3 months when you top up £10. Text DATA to 5520.
 PROMO|VEGBOX|Come back and get your next box free. We saved your basket: http://vegbox.example
 PROMO|EYEHUT|Spectacles starting at Rs 499, second pair free. Visit the nearest store today
 PROMO|BELLACUT|New Year new look: colour and cut for only $59 with our junior stylists. Call to book
@@ -494,3 +494,44 @@ NONE|BLUEFONE|Planned maintenance in your area on 3 Jan between 1am and 5am. You
 NONE|HARBORBK|Your online banking password was changed on 12/27. If this wasn't you, contact us right away.
 NONE|HAIRNOOK|See you tomorrow at 2pm, Priya! Need to change it? Call us on 020 7946 0142.
 NONE|QUEUEAPP|You're next in line. Please go to counter 4.
+P|Your parking code for tonight is 5512, just show it to the guard
+P|Your login for the shared drive is guest and the code is 71820
+P|Your new pin for the office printer is 6034
+P|Your confirmation code from the airline is 88271, forwarding it as you asked
+P|Dear customer your suit is stitched, please collect before Eid. Master Tailors
+P|Terms apply, meaning you do the dishes for a week
+P|Unsubscribe me from your cooking, that curry was brutal
+P|One time password thing is not working, use the old one 4471
+P|Your order number is 5521, give it at the counter and they'll hand over the cakes
+P|OTP 772811 for the internet man
+P|Your verification code is 482913, it came on this phone because you gave the wrong number
+P|Your 2 pin adapter is here. Room 4412
+P|Flat 50% off at the shoe shop, going at 5 if anyone wants a lift
+P|If they keep texting then text STOP and they have to quit it by law
+P|Never share your PIN with the carer. Bank branch is 0165 if anything happens
+P|Balance due on the wedding hall is 40,000. Papa will pay half
+P|Your appointment is confirmed for Tuesday at 6, bring the reference photo for the tattoo
+P|Dear valued guest, dinner is served at 8. Wear something nice
+P|Delivery charge 60 taka inside Dhaka, 120 outside. Payment first please
+P|No refund after the event, but you can give the ticket to a friend
+P|Join the residents group, code for the link is 40921
+P|Shop now before the rush, milk and bread are nearly gone
+P|Sign in sheet is at reception, room 2204
+P|The security code on the back of the card is 3 digits, not 4. Card still works?
+P|Your code for the bike lock is 1177
+NONE|HOSTEL|Welcome! Your bed is 14 in dorm 3 and the code for the main entrance is 48210.
+NONE|CINEHALL|Tickets booked. Show code 7731902 at the counter to collect your tickets.
+NONE|EVENTCO|You're registered. Your check-in code is 55218, please show it at the venue.
+NONE|EXAMSVC|Your exam roll number is 204418. Centre code 3317. Reach by 9 AM.
+NONE|SCHOLSVC|Your application was received. Your tracking number is 88120331.
+NONE|CLOUDBOX|Your account security settings changed. For your safety never share your password. Support: 16000.
+NONE|PARKCO|Parking started for bay 44120. Your session ends at 6 PM.
+NONE|WIFIZONE|Your guest network name is LOBBY and your password is 90817263.
+NONE|WARRANTY|Your warranty is active. Your product code is 77120934, keep it for repairs.
+NONE|GYMCLUB|Your member code is 48120. Use it every time you enter the club.
+OTP:660193|+15550100903|Your Hearthly code is 660193. Don't share it with anyone.
+OTP:482201|+15550100904|482201 is your Lumio verification code
+OTP:77310|+15550100905|Socialo: your login code is 77310. It expires in 5 minutes.
+OTP:905127|RENTAPP|Code 905127 will log you in to RentApp. Ends in 10 min.
+OTP:118843|BANKOFX|Approve payee MR A KHAN with 118843. Never tell anyone this code, even our staff.
+OTP:640911|SHOPMART|Your verification code (valid 5 min): 640911

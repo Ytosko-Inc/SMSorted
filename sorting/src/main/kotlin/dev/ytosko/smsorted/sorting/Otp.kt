@@ -20,7 +20,7 @@ private val monthBefore = Regex(
 
 /** A code that mixes letters and digits, such as A7K2P9 or K7P-4QX. Only read right next to the words for a code. */
 private const val MIXED = "(?=[a-z0-9-]*(?:[a-z]\\d|\\d[a-z]))(?!x+\\d+(?![a-z0-9]))(?:[a-z0-9]{5,8}|[a-z0-9]{3,4}-[a-z0-9]{3,4})(?![\\p{L}\\p{N}-])"
-private val mixedAfter = Regex("^(?:\\s+(?:is|es|est))?[\\s:]+($MIXED)")
+private val mixedAfter = Regex("^(?:(?:\\s+(?:is|es|est))?[\\s:]+|(?:\\s+[a-z]+){1,4}:\\s*)($MIXED)")
 private val mixedFirst = Regex("^\\W*($MIXED)(?= is your )")
 private val amountOrTime = Regex("(?:$money)\\d+|\\d+(?:mins?|minutes|hrs?|hours|days?|secs?)|\\d+[a-z]{3}\\d+")
 
