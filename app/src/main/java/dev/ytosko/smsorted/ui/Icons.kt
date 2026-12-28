@@ -41,5 +41,6 @@ object Icons {
     val gear = line("M12 15a3 3 0 1 0 0-6a3 3 0 0 0 0 6M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M5.600 18.400l2.200-2.200M16.200 7.800l2.200-2.200")
     val forward = line("M13 6l6 6l-6 6M19 12H9a5 5 0 0 0-5 5v1", mirror = true)
     val folder = line("M4 6h6l2 2.500h8V19H4z")
+    val picture = line("M4 5h16v14H4zM8.500 10.500v.01M4 16l4.500-4l3.500 3l3.500-3.500L20 16")
     val next = line("M9 5l7 7l-7 7", mirror = true)
 }

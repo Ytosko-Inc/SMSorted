@@ -61,6 +61,7 @@ import dev.ytosko.smsorted.SortingProgress
 import dev.ytosko.smsorted.data.ListRow
 import dev.ytosko.smsorted.data.SendStatus
 import dev.ytosko.smsorted.data.UserLabel
+import dev.ytosko.smsorted.sms.mms.words
 import dev.ytosko.smsorted.sorting.Label
 
 class ListActions(
@@ -234,13 +235,14 @@ fun MessageRowView(row: ListRow, selected: Boolean, isOpen: Boolean, selecting: 
             }
             Row(Modifier.padding(top = 1.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
                 val draft = thread.draft.isNotBlank()
-                val failed = message.status == SendStatus.FAILED
+                val failed = message.status == SendStatus.FAILED && !message.incoming
+                val words = message.words(context)
                 Text(
                     when {
                         draft -> stringResource(R.string.draft_preview, thread.draft)
-                        failed -> stringResource(R.string.failed_preview, message.body)
-                        message.incoming -> message.body
-                        else -> stringResource(R.string.you_preview, message.body)
+                        failed -> stringResource(R.string.failed_preview, words)
+                        message.incoming -> words
+                        else -> stringResource(R.string.you_preview, words)
                     }.replace('\n', ' '),
                     Modifier.weight(1f).align(Alignment.Top), style = Sms.preview, color = if (failed) c.error else c.mute, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )

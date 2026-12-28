@@ -77,6 +77,9 @@ import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.MessageRow
 import dev.ytosko.smsorted.data.SendStatus
 import dev.ytosko.smsorted.data.ThreadRow
+import dev.ytosko.smsorted.data.isGroup
+import dev.ytosko.smsorted.data.isMms
+import dev.ytosko.smsorted.sms.mms.Photo
 import dev.ytosko.smsorted.sorting.SenderType
 import dev.ytosko.smsorted.sorting.senderType
 import java.text.DateFormat
@@ -95,9 +98,10 @@ class ConversationActions(
     val trust: () -> Unit,
     val loadMore: () -> Unit,
     val draft: (String) -> Unit,
+    val sendPhoto: (String, Photo) -> Unit = { _, _ -> },
 )
 
-fun canReply(address: String) = senderType(address) != SenderType.NAME
+fun canReply(address: String) = isGroup(address) || senderType(address) != SenderType.NAME
 
 private fun day(date: Long) = Calendar.getInstance().run { timeInMillis = date; get(Calendar.YEAR) * 1000 + get(Calendar.DAY_OF_YEAR) }
 
@@ -137,6 +141,7 @@ fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Lon
                         }
                         val joined = older != null && older.incoming == m.incoming && m.date - older.date < 5 * DateUtils.MINUTE_IN_MILLIS
                         val showTime = newer == null || newer.incoming != m.incoming || newer.date - m.date >= DateUtils.MINUTE_IN_MILLIS || m.status == SendStatus.FAILED
+                        if (m.incoming && isGroup(thread.address)) SenderName(m.address)
                         Box(Modifier.padding(top = if (joined) 3.dp else 8.dp)) {
                             Bubble(m, animate = m.date > opened, highlight = m.id == focus && i > 0, showTime, cleanupOn, actions)
                         }
@@ -228,8 +233,9 @@ private fun Bubble(m: MessageRow, animate: Boolean, highlight: Boolean, showTime
         ) {
             val ink = if (out) c.onBubble else c.ink
             val linkColor = if (out) c.onBubble else c.accent
+            if (m.id.isMms) MmsContent(m, ink) { haptics.performHapticFeedback(HapticFeedbackType.LongPress); actions.hold(m) }
             val text = remember(m.body, m.suspicious, linkColor) { linked(m.body, linkColor) { actions.openLink(it, m.suspicious) } }
-            Text(text, style = Sms.message, color = ink)
+            if (m.body.isNotEmpty() || !m.id.isMms) Text(text, style = Sms.message, color = ink)
             m.code?.let { code ->
                 HorizontalDivider(Modifier.padding(top = 8.dp), color = c.line)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -246,7 +252,7 @@ private fun Bubble(m: MessageRow, animate: Boolean, highlight: Boolean, showTime
 @Composable
 private fun Stamp(time: String, status: String?, m: MessageRow, actions: ConversationActions) {
     val c = Sms.colors
-    val failed = m.status == SendStatus.FAILED
+    val failed = m.status == SendStatus.FAILED && !m.incoming
     Column(if (failed) Modifier.press { actions.retry(m) } else Modifier, horizontalAlignment = Alignment.End) {
         if (status != null) Text(status, style = Sms.small, color = if (failed) c.error else c.mute)
         if (!failed) Text(time, style = Sms.small, color = c.mute)
@@ -278,18 +284,24 @@ private fun Composer(thread: ThreadRow, actions: ConversationActions) {
         kotlinx.coroutines.delay(400)
         actions.draft(text)
     }
-    TextBox(text, { text = it }, stringResource(R.string.text_message)) { actions.send(text); text = "" }
+    val photo = rememberPhotoChoice(thread.threadId)
+    TextBox(text, { text = it }, stringResource(R.string.text_message), photo = photo, mms = isGroup(thread.address)) {
+        photo.ready?.let { actions.sendPhoto(text, it) } ?: actions.send(text)
+        photo.remove(); text = ""
+    }
 }
 
 /** Shared by conversations and new messages. Warns before one long text becomes several charged ones. */
 @Composable
-fun TextBox(text: String, change: (String) -> Unit, hint: String, enabled: Boolean = true, send: () -> Unit) {
+fun TextBox(text: String, change: (String) -> Unit, hint: String, enabled: Boolean = true, photo: PhotoChoice? = null, mms: Boolean = false, send: () -> Unit) {
     val c = Sms.colors
     val haptics = LocalHapticFeedback.current
-    val ready = enabled && text.isNotBlank()
+    val ready = enabled && if (photo?.uri != null) photo.ready != null else text.isNotBlank()
     val scale by animateFloatAsState(if (ready) 1f else 0.86f, spring(Spring.DampingRatioMediumBouncy), label = "send")
-    val parts = remember(text) { if (text.length < 60) 1 else SmsMessage.calculateLength(text, false)[0] }
+    val asMms = mms || photo?.uri != null
+    val parts = remember(text, asMms) { if (asMms || text.length < 60) 1 else SmsMessage.calculateLength(text, false)[0] }
     Column(Modifier.padding(12.dp, 6.dp, 12.dp, 14.dp)) {
+        if (photo != null) PhotoPreview(photo)
         AnimatedVisibility(parts > 1) {
             Text(stringResource(R.string.sent_as_parts, parts), Modifier.padding(start = 18.dp, bottom = 5.dp), style = Sms.small, color = c.mute)
         }
@@ -300,9 +312,12 @@ fun TextBox(text: String, change: (String) -> Unit, hint: String, enabled: Boole
                 textStyle = Sms.message.copy(color = c.ink, fontSize = Sms.name.fontSize), cursorBrush = SolidColor(c.accent), maxLines = 6,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 decorationBox = { field ->
-                    Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(c.card).padding(horizontal = 18.dp, vertical = 12.dp), Alignment.CenterStart) {
-                        if (text.isEmpty()) Text(hint, style = Sms.name.copy(fontWeight = FontWeight.Normal), color = c.mute)
-                        field()
+                    Row(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(c.card), verticalAlignment = Alignment.Bottom) {
+                        if (photo != null) RoundIcon(Icons.picture, stringResource(R.string.add_photo), tint = c.mute, onClick = photo.pick)
+                        Box(Modifier.weight(1f).heightIn(min = 48.dp).padding(start = if (photo != null) 2.dp else 18.dp, end = 18.dp, top = 12.dp, bottom = 12.dp), Alignment.CenterStart) {
+                            if (text.isEmpty()) Text(hint, style = Sms.name.copy(fontWeight = FontWeight.Normal), color = c.mute)
+                            field()
+                        }
                     }
                 },
             )
