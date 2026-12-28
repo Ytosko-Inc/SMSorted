@@ -186,7 +186,7 @@ You sign with your own key. An app signed with a different key cannot update an 
 
 In the app, press and hold the text and choose **Report wrong sorting**. Your email app opens with a short draft. The message is not included, and nothing is sent until you send it.
 
-You can also [open an issue](https://github.com/Ytosko-Inc/smsorted/issues/new/choose). Issues are public, so please **never paste a real code, balance, name, number or private message**. Write a made-up text with the same kind of wording instead.
+You can also [open an issue](https://github.com/Ytosko-Inc/SMSorted/issues/new/choose). Issues are public, so please **never paste a real code, balance, name, number or private message**. Write a made-up text with the same kind of wording instead.
 
 ## Add or improve a language
 

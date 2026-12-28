@@ -10,7 +10,7 @@ Thank you for wanting to help. The most useful things are reports of wrong sorti
 
 ## Report a problem
 
-- [Open an issue](https://github.com/Ytosko-Inc/smsorted/issues/new/choose) and choose the form that fits.
+- [Open an issue](https://github.com/Ytosko-Inc/SMSorted/issues/new/choose) and choose the form that fits.
 - For a security problem, do not open an issue. See [SECURITY.md](SECURITY.md).
 
 ## Set up

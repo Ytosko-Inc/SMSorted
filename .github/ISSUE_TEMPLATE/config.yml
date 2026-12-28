@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security problem
-    url: https://github.com/Ytosko-Inc/smsorted/blob/HEAD/SECURITY.md
+    url: https://github.com/Ytosko-Inc/SMSorted/blob/HEAD/SECURITY.md
     about: Please report this privately by email, not in a public issue.
   - name: Help with the app
     url: https://smsorted.ytosko.dev/support/

@@ -24,7 +24,7 @@ We will read your report, reply by email and work with you on a fix. Please give
 - cleanup deleting something that is not a one-time code
 - a problem with how backup files are protected
 
-A scam text that was not flagged, or a text with the wrong label, is a sorting problem. Please use the [wrong-sorting form](https://github.com/Ytosko-Inc/smsorted/issues/new/choose) for those, with a made-up example.
+A scam text that was not flagged, or a text with the wrong label, is a sorting problem. Please use the [wrong-sorting form](https://github.com/Ytosko-Inc/SMSorted/issues/new/choose) for those, with a made-up example.
 
 ## Versions
 
