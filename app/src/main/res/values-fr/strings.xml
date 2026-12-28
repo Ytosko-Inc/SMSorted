@@ -175,7 +175,20 @@
     <string name="reply">Répondre</string>
     <string name="mark_read">Marquer comme lu</string>
     <string name="photo_title">Photo ou message de groupe</string>
-    <string name="photo_text">Vous en avez reçu un, mais cette version de SMSorted ne peut pas encore l\'afficher.</string>
+    <string name="photo_text">Vous en avez reçu un, mais il n\'a pas pu être lu. Demandez à l\'expéditeur de le renvoyer.</string>
+    <string name="photo">Photo</string>
+    <string name="video">Vidéo</string>
+    <string name="audio">Audio</string>
+    <string name="file">Fichier</string>
+    <string name="mms_downloading">Téléchargement du message avec photo</string>
+    <string name="mms_failed">Message avec photo non téléchargé. Touchez pour réessayer</string>
+    <string name="mms_empty">Message vide</string>
+    <string name="group_preview">%1$s\u00A0: %2$s</string>
+    <string name="add_photo">Ajouter une photo</string>
+    <string name="remove_photo">Retirer la photo</string>
+    <string name="photo_unreadable">Impossible d\'ajouter cette photo. Essayez-en une autre.</string>
+    <string name="mms_not_sent">Le message n\'a pas pu être envoyé. Vérifiez que SMSorted est votre appli de SMS et qu\'il reste de la place sur votre téléphone.</string>
+    <string name="add_person">Ajouter une autre personne</string>
     <string name="no_app_for_this">Aucune appli de ce téléphone ne peut ouvrir ça.</string>
     <string name="no_sms_here">Cet appareil ne peut pas servir pour les SMS.</string>
     <string name="permission_later">Pas de souci. Vous pourrez l\'autoriser plus tard dans les paramètres du téléphone.</string>
@@ -193,7 +206,7 @@
     <string name="setup_title">On prépare tout ça</string>
     <string name="setup_text">Vos anciens messages sont déjà là. Rien n\'est perdu.</string>
     <string name="step_default">Choisir SMSorted pour vos SMS</string>
-    <string name="step_default_why">Nécessaire pour recevoir et envoyer des messages</string>
+    <string name="step_default_why">Choisissez SMSorted dans la liste, puis Définir par défaut</string>
     <string name="step_contacts">Afficher les noms</string>
     <string name="step_contacts_why">Pour voir Maman, et pas un numéro</string>
     <string name="step_notifications">Activer les notifications</string>
@@ -227,5 +240,76 @@
         <item quantity="one">%1$d ancien code sera supprimé pour de bon.</item>
         <item quantity="many">%1$d d\'anciens codes seront supprimés pour de bon.</item>
         <item quantity="other">%1$d anciens codes seront supprimés pour de bon.</item>
+    </plurals>
+    <string name="backup">Sauvegarde</string>
+    <string name="backup_line">Faire ou restaurer une sauvegarde</string>
+    <string name="backup_line_detail">Gardez une copie en lieu sûr, ou passez à un nouveau téléphone</string>
+    <string name="backup_save">Faire une sauvegarde</string>
+    <string name="backup_save_text">Met vos messages, vos étiquettes et vos choix dans un seul fichier. Vous choisissez où le garder. Les photos et les messages de groupe ne sont pas inclus.</string>
+    <string name="backup_restore">Restaurer une sauvegarde</string>
+    <string name="backup_restore_text">Remet les messages d\'une sauvegarde sur ce téléphone. Rien n\'est supprimé ici, et les messages que vous avez déjà ne sont pas ajoutés en double.</string>
+    <string name="backup_make_password">Inventez un mot de passe</string>
+    <string name="backup_make_password_text">Il protège le fichier, pour que personne d\'autre ne puisse lire vos messages. Il vous le faudra pour restaurer la sauvegarde.</string>
+    <string name="backup_password">Mot de passe</string>
+    <string name="backup_password_again">Le même mot de passe</string>
+    <string name="backup_password_short">Utilisez au moins %1$d caractères.</string>
+    <string name="backup_password_differs">Les deux mots de passe ne sont pas encore identiques.</string>
+    <string name="backup_warning">Notez ce mot de passe. Si vous l\'oubliez, personne ne pourra ouvrir la sauvegarde, pas même nous.</string>
+    <string name="backup_show">Afficher</string>
+    <string name="backup_hide">Masquer</string>
+    <string name="backup_choose_place">Choisir où l\'enregistrer</string>
+    <string name="backup_choose_file">Choisir le fichier de sauvegarde</string>
+    <string name="backup_other_file">Choisir un autre fichier</string>
+    <string name="backup_enter_password">Entrez le mot de passe</string>
+    <string name="backup_enter_password_text">C\'est celui que vous avez inventé en faisant cette sauvegarde.</string>
+    <string name="backup_file">Fichier\u00A0: %1$s</string>
+    <string name="backup_saving">Sauvegarde en cours</string>
+    <string name="backup_restoring">Restauration en cours</string>
+    <string name="backup_step_preparing">Préparation</string>
+    <string name="backup_step_saving">%1$d messages enregistrés sur %2$d</string>
+    <string name="backup_step_checking">Vérification du fichier</string>
+    <string name="backup_step_adding">%1$d messages parcourus sur %2$d</string>
+    <string name="backup_keep_open">Vous pouvez quitter cette page. Ne fermez simplement pas SMSorted avant la fin.</string>
+    <string name="backup_saved">Votre sauvegarde est prête</string>
+    <string name="backup_saved_more">Gardez le fichier et son mot de passe en lieu sûr.</string>
+    <string name="backup_restored">Votre sauvegarde est restaurée</string>
+    <string name="backup_save_failed">La sauvegarde n\'a pas été faite</string>
+    <string name="backup_save_failed_more">Vérifiez qu\'il reste assez de place, ou choisissez un autre endroit. Puis réessayez.</string>
+    <string name="backup_restore_failed">La restauration n\'est pas allée au bout</string>
+    <string name="backup_restore_failed_more">Vous pouvez réessayer sans risque. Les messages déjà ajoutés ne le seront pas une deuxième fois.</string>
+    <string name="backup_wrong_password">Ce n\'est pas le bon mot de passe</string>
+    <string name="backup_wrong_password_more">Rien n\'a été modifié. Vérifiez les majuscules et les espaces, puis réessayez.</string>
+    <string name="backup_damaged">Ce fichier est abîmé</string>
+    <string name="backup_damaged_more">Il en manque une partie ou il a été modifié, donc rien n\'a été restauré. Copiez à nouveau le fichier, ou utilisez une autre sauvegarde.</string>
+    <string name="backup_not_ours">Ce n\'est pas une sauvegarde SMSorted</string>
+    <string name="backup_not_ours_more">Choisissez le fichier enregistré depuis SMSorted. Son nom se termine en général par .smsorted.</string>
+    <string name="backup_too_new">Cette sauvegarde vient d\'un SMSorted plus récent</string>
+    <string name="backup_too_new_more">Mettez SMSorted à jour sur ce téléphone, puis réessayez.</string>
+    <string name="backup_not_default">SMSorted doit être votre appli de SMS pour pouvoir sauvegarder ou restaurer des messages.</string>
+    <string name="backup_try_again">Réessayer</string>
+    <plurals name="backup_saved_count">
+        <item quantity="one">Le fichier contient %1$d message.</item>
+        <item quantity="many">Le fichier contient %1$d de messages.</item>
+        <item quantity="other">Le fichier contient %1$d messages.</item>
+    </plurals>
+    <plurals name="backup_added">
+        <item quantity="one">%1$d message ajouté.</item>
+        <item quantity="many">%1$d de messages ajoutés.</item>
+        <item quantity="other">%1$d messages ajoutés.</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%1$d était déjà sur ce téléphone.</item>
+        <item quantity="many">%1$d étaient déjà sur ce téléphone.</item>
+        <item quantity="other">%1$d étaient déjà sur ce téléphone.</item>
+    </plurals>
+    <plurals name="backup_labels">
+        <item quantity="one">%1$d étiquette ajoutée.</item>
+        <item quantity="many">%1$d d\'étiquettes ajoutées.</item>
+        <item quantity="other">%1$d étiquettes ajoutées.</item>
+    </plurals>
+    <plurals name="backup_not_added">
+        <item quantity="one">%1$d message n\'a pas pu être ajouté. Vous pouvez réessayer.</item>
+        <item quantity="many">%1$d de messages n\'ont pas pu être ajoutés. Vous pouvez réessayer.</item>
+        <item quantity="other">%1$d messages n\'ont pas pu être ajoutés. Vous pouvez réessayer.</item>
     </plurals>
 </resources>

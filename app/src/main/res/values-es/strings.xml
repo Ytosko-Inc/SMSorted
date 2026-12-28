@@ -175,7 +175,20 @@
     <string name="reply">Responder</string>
     <string name="mark_read">Marcar como leído</string>
     <string name="photo_title">Foto o mensaje de grupo</string>
-    <string name="photo_text">Ha llegado uno, pero esta versión de SMSorted todavía no puede mostrarlo.</string>
+    <string name="photo_text">Ha llegado uno, pero no se pudo leer. Pide que te lo envíen de nuevo.</string>
+    <string name="photo">Foto</string>
+    <string name="video">Vídeo</string>
+    <string name="audio">Audio</string>
+    <string name="file">Archivo</string>
+    <string name="mms_downloading">Descargando mensaje con foto</string>
+    <string name="mms_failed">No se descargó el mensaje con foto. Toca para reintentar</string>
+    <string name="mms_empty">Mensaje vacío</string>
+    <string name="group_preview">%1$s: %2$s</string>
+    <string name="add_photo">Añadir una foto</string>
+    <string name="remove_photo">Quitar la foto</string>
+    <string name="photo_unreadable">No se pudo añadir esa foto. Prueba con otra.</string>
+    <string name="mms_not_sent">No se pudo enviar el mensaje. Comprueba que SMSorted sea tu app de SMS y que quede espacio libre en el teléfono.</string>
+    <string name="add_person">Añadir a otra persona</string>
     <string name="no_app_for_this">Ninguna app de este teléfono puede abrir eso.</string>
     <string name="no_sms_here">Este dispositivo no sirve para enviar SMS.</string>
     <string name="permission_later">No pasa nada. Puedes permitirlo más tarde en los ajustes del teléfono.</string>
@@ -193,7 +206,7 @@
     <string name="setup_title">Vamos a prepararlo todo</string>
     <string name="setup_text">Tus mensajes de siempre ya están aquí. No se pierde nada.</string>
     <string name="step_default">Usa SMSorted como tu app de SMS</string>
-    <string name="step_default_why">Hace falta para recibir y enviar mensajes</string>
+    <string name="step_default_why">Elige SMSorted en la lista y toca Establecer como predeterminada</string>
     <string name="step_contacts">Mostrar nombres</string>
     <string name="step_contacts_why">Para que veas Mamá y no un número</string>
     <string name="step_notifications">Activar notificaciones</string>
@@ -227,5 +240,76 @@
         <item quantity="one">%1$d código antiguo se borrará para siempre.</item>
         <item quantity="many">%1$d de códigos antiguos se borrarán para siempre.</item>
         <item quantity="other">%1$d códigos antiguos se borrarán para siempre.</item>
+    </plurals>
+    <string name="backup">Copia de seguridad</string>
+    <string name="backup_line">Guardar o recuperar una copia</string>
+    <string name="backup_line_detail">Ten una copia segura o pásate a un teléfono nuevo</string>
+    <string name="backup_save">Guardar una copia</string>
+    <string name="backup_save_text">Guarda tus mensajes, etiquetas y cambios en un solo archivo. Tú eliges dónde. No incluye fotos ni mensajes de grupo.</string>
+    <string name="backup_restore">Recuperar una copia</string>
+    <string name="backup_restore_text">Trae de vuelta los mensajes de una copia. No se borra nada de este teléfono, y los mensajes que ya tienes no se repiten.</string>
+    <string name="backup_make_password">Inventa una contraseña</string>
+    <string name="backup_make_password_text">Protege el archivo para que nadie más pueda leer tus mensajes. La necesitarás para recuperar la copia.</string>
+    <string name="backup_password">Contraseña</string>
+    <string name="backup_password_again">Repite la contraseña</string>
+    <string name="backup_password_short">Usa al menos %1$d caracteres.</string>
+    <string name="backup_password_differs">Las dos contraseñas aún no son iguales.</string>
+    <string name="backup_warning">Apunta esta contraseña. Si la olvidas, nadie podrá abrir la copia, ni siquiera nosotros.</string>
+    <string name="backup_show">Mostrar</string>
+    <string name="backup_hide">Ocultar</string>
+    <string name="backup_choose_place">Elegir dónde guardarla</string>
+    <string name="backup_choose_file">Elegir el archivo de la copia</string>
+    <string name="backup_other_file">Elegir otro archivo</string>
+    <string name="backup_enter_password">Escribe la contraseña de la copia</string>
+    <string name="backup_enter_password_text">Es la que inventaste cuando guardaste esta copia.</string>
+    <string name="backup_file">Archivo: %1$s</string>
+    <string name="backup_saving">Guardando tu copia</string>
+    <string name="backup_restoring">Recuperando tu copia</string>
+    <string name="backup_step_preparing">Preparando todo</string>
+    <string name="backup_step_saving">%1$d de %2$d mensajes guardados</string>
+    <string name="backup_step_checking">Comprobando que el archivo esté completo</string>
+    <string name="backup_step_adding">%1$d de %2$d mensajes revisados</string>
+    <string name="backup_keep_open">Puedes salir de esta página. Solo no cierres SMSorted hasta que termine.</string>
+    <string name="backup_saved">Tu copia está guardada</string>
+    <string name="backup_saved_more">Guarda el archivo y su contraseña en un lugar seguro.</string>
+    <string name="backup_restored">Tu copia está recuperada</string>
+    <string name="backup_save_failed">No se guardó la copia</string>
+    <string name="backup_save_failed_more">Comprueba que haya espacio libre suficiente o elige otro lugar. Después, inténtalo de nuevo.</string>
+    <string name="backup_restore_failed">No se terminó de recuperar la copia</string>
+    <string name="backup_restore_failed_more">Puedes intentarlo de nuevo sin problema. Los mensajes que ya se añadieron no se repiten.</string>
+    <string name="backup_wrong_password">Esa contraseña no es correcta</string>
+    <string name="backup_wrong_password_more">No se cambió nada. Revisa las mayúsculas y los espacios, y vuelve a intentarlo.</string>
+    <string name="backup_damaged">Este archivo está dañado</string>
+    <string name="backup_damaged_more">Le falta una parte o ha cambiado, así que no se recuperó nada. Copia el archivo otra vez o usa otra copia de seguridad.</string>
+    <string name="backup_not_ours">Esto no es una copia de SMSorted</string>
+    <string name="backup_not_ours_more">Elige el archivo que guardaste desde SMSorted. Su nombre suele terminar en .smsorted.</string>
+    <string name="backup_too_new">Esta copia es de un SMSorted más nuevo</string>
+    <string name="backup_too_new_more">Actualiza SMSorted en este teléfono y vuelve a intentarlo.</string>
+    <string name="backup_not_default">SMSorted tiene que ser tu app de SMS para poder guardar o recuperar mensajes.</string>
+    <string name="backup_try_again">Reintentar</string>
+    <plurals name="backup_saved_count">
+        <item quantity="one">Hay %1$d mensaje en el archivo.</item>
+        <item quantity="many">Hay %1$d de mensajes en el archivo.</item>
+        <item quantity="other">Hay %1$d mensajes en el archivo.</item>
+    </plurals>
+    <plurals name="backup_added">
+        <item quantity="one">Se añadió %1$d mensaje.</item>
+        <item quantity="many">Se añadieron %1$d de mensajes.</item>
+        <item quantity="other">Se añadieron %1$d mensajes.</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%1$d ya estaba en este teléfono.</item>
+        <item quantity="many">%1$d ya estaban en este teléfono.</item>
+        <item quantity="other">%1$d ya estaban en este teléfono.</item>
+    </plurals>
+    <plurals name="backup_labels">
+        <item quantity="one">Se añadió %1$d etiqueta.</item>
+        <item quantity="many">Se añadieron %1$d de etiquetas.</item>
+        <item quantity="other">Se añadieron %1$d etiquetas.</item>
+    </plurals>
+    <plurals name="backup_not_added">
+        <item quantity="one">No se pudo añadir %1$d mensaje. Puedes intentarlo de nuevo.</item>
+        <item quantity="many">No se pudieron añadir %1$d de mensajes. Puedes intentarlo de nuevo.</item>
+        <item quantity="other">No se pudieron añadir %1$d mensajes. Puedes intentarlo de nuevo.</item>
     </plurals>
 </resources>

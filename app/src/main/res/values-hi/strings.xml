@@ -175,7 +175,20 @@
     <string name="reply">जवाब दें</string>
     <string name="mark_read">पढ़ लिया</string>
     <string name="photo_title">फ़ोटो या ग्रुप मैसेज</string>
-    <string name="photo_text">एक आया है, पर SMSorted का यह वर्शन उसे अभी नहीं दिखा सकता।</string>
+    <string name="photo_text">एक आया है, पर उसे पढ़ा नहीं जा सका। भेजने वाले से दोबारा भेजने को कहें।</string>
+    <string name="photo">फ़ोटो</string>
+    <string name="video">वीडियो</string>
+    <string name="audio">ऑडियो</string>
+    <string name="file">फ़ाइल</string>
+    <string name="mms_downloading">फ़ोटो वाला मैसेज डाउनलोड हो रहा है</string>
+    <string name="mms_failed">फ़ोटो वाला मैसेज डाउनलोड नहीं हुआ। फिर कोशिश के लिए टैप करें</string>
+    <string name="mms_empty">खाली मैसेज</string>
+    <string name="group_preview">%1$s: %2$s</string>
+    <string name="add_photo">फ़ोटो जोड़ें</string>
+    <string name="remove_photo">फ़ोटो हटाएँ</string>
+    <string name="photo_unreadable">यह फ़ोटो नहीं जुड़ पाई। कोई दूसरी चुनकर देखें।</string>
+    <string name="mms_not_sent">मैसेज नहीं जा सका। देख लें कि SMSorted आपका SMS ऐप है और फ़ोन में जगह खाली है।</string>
+    <string name="add_person">किसी और को जोड़ें</string>
     <string name="no_app_for_this">इस फ़ोन में इसे खोलने वाला कोई ऐप नहीं है।</string>
     <string name="no_sms_here">इस डिवाइस से SMS नहीं भेजे जा सकते।</string>
     <string name="permission_later">कोई बात नहीं। आप बाद में फ़ोन की सेटिंग से इजाज़त दे सकते हैं।</string>
@@ -193,7 +206,7 @@
     <string name="setup_title">चलिए, शुरू करते हैं</string>
     <string name="setup_text">आपके पुराने मैसेज पहले से यहाँ हैं। कुछ भी नहीं खोएगा।</string>
     <string name="step_default">SMSorted को अपना SMS ऐप बनाएँ</string>
-    <string name="step_default_why">मैसेज पाने और भेजने के लिए ज़रूरी है</string>
+    <string name="step_default_why">लिस्ट में SMSorted चुनें, फिर डिफ़ॉल्ट के रूप में सेट करें</string>
     <string name="step_contacts">नाम दिखाएँ</string>
     <string name="step_contacts_why">ताकि नंबर नहीं, मम्मी लिखा दिखे</string>
     <string name="step_notifications">नोटिफ़िकेशन चालू करें</string>
@@ -223,5 +236,71 @@
     <plurals name="clear_codes_text">
         <item quantity="one">%1$d पुराना कोड हमेशा के लिए डिलीट हो जाएगा।</item>
         <item quantity="other">%1$d पुराने कोड हमेशा के लिए डिलीट हो जाएँगे।</item>
+    </plurals>
+    <string name="backup">बैकअप</string>
+    <string name="backup_line">बैकअप लें या वापस लाएँ</string>
+    <string name="backup_line_detail">सुरक्षित कॉपी रखें, या नए फ़ोन पर ले जाएँ</string>
+    <string name="backup_save">बैकअप लें</string>
+    <string name="backup_save_text">आपके मैसेज, लेबल और किए हुए बदलाव एक फ़ाइल में रखता है। फ़ाइल कहाँ रहेगी, यह आप चुनते हैं। फ़ोटो और ग्रुप मैसेज इसमें नहीं आते।</string>
+    <string name="backup_restore">बैकअप वापस लाएँ</string>
+    <string name="backup_restore_text">बैकअप फ़ाइल से मैसेज वापस लाता है। इस फ़ोन से कुछ नहीं हटेगा, और जो मैसेज पहले से हैं वे दोबारा नहीं जुड़ेंगे।</string>
+    <string name="backup_make_password">एक पासवर्ड बनाएँ</string>
+    <string name="backup_make_password_text">इससे फ़ाइल लॉक रहती है, ताकि कोई और आपके मैसेज न पढ़ सके। बैकअप वापस लाने के लिए यह ज़रूरी होगा।</string>
+    <string name="backup_password">पासवर्ड</string>
+    <string name="backup_password_again">वही पासवर्ड फिर से</string>
+    <string name="backup_password_short">कम से कम %1$d अक्षर रखें।</string>
+    <string name="backup_password_differs">दोनों पासवर्ड अभी एक जैसे नहीं हैं।</string>
+    <string name="backup_warning">यह पासवर्ड कहीं लिख लें। भूल गए तो बैकअप कोई नहीं खोल पाएगा, हम भी नहीं।</string>
+    <string name="backup_show">दिखाएँ</string>
+    <string name="backup_hide">छिपाएँ</string>
+    <string name="backup_choose_place">कहाँ रखना है, चुनें</string>
+    <string name="backup_choose_file">बैकअप फ़ाइल चुनें</string>
+    <string name="backup_other_file">दूसरी फ़ाइल चुनें</string>
+    <string name="backup_enter_password">बैकअप का पासवर्ड डालें</string>
+    <string name="backup_enter_password_text">वही पासवर्ड जो आपने यह बैकअप लेते समय बनाया था।</string>
+    <string name="backup_file">फ़ाइल: %1$s</string>
+    <string name="backup_saving">बैकअप लिया जा रहा है</string>
+    <string name="backup_restoring">बैकअप वापस लाया जा रहा है</string>
+    <string name="backup_step_preparing">तैयारी हो रही है</string>
+    <string name="backup_step_saving">%2$d में से %1$d मैसेज सेव हुए</string>
+    <string name="backup_step_checking">देखा जा रहा है कि फ़ाइल पूरी है या नहीं</string>
+    <string name="backup_step_adding">%2$d में से %1$d मैसेज देखे गए</string>
+    <string name="backup_keep_open">आप इस पेज से बाहर जा सकते हैं। बस काम पूरा होने तक SMSorted बंद न करें।</string>
+    <string name="backup_saved">आपका बैकअप हो गया</string>
+    <string name="backup_saved_more">फ़ाइल और उसका पासवर्ड, दोनों संभालकर रखें।</string>
+    <string name="backup_restored">आपका बैकअप वापस आ गया</string>
+    <string name="backup_save_failed">बैकअप नहीं हो पाया</string>
+    <string name="backup_save_failed_more">देख लें कि जगह खाली है, या कोई दूसरी जगह चुनें। फिर दोबारा कोशिश करें।</string>
+    <string name="backup_restore_failed">बैकअप पूरा वापस नहीं आया</string>
+    <string name="backup_restore_failed_more">आप बेफ़िक्र होकर फिर कोशिश कर सकते हैं। जो मैसेज जुड़ चुके हैं वे दोबारा नहीं जुड़ेंगे।</string>
+    <string name="backup_wrong_password">यह पासवर्ड सही नहीं है</string>
+    <string name="backup_wrong_password_more">कुछ भी नहीं बदला। बड़े अक्षर और स्पेस देख लें, फिर दोबारा कोशिश करें।</string>
+    <string name="backup_damaged">यह फ़ाइल खराब हो गई है</string>
+    <string name="backup_damaged_more">इसका कुछ हिस्सा गायब है या बदल गया है, इसलिए कुछ भी वापस नहीं लाया गया। फ़ाइल फिर से कॉपी करें, या दूसरा बैकअप इस्तेमाल करें।</string>
+    <string name="backup_not_ours">यह SMSorted का बैकअप नहीं है</string>
+    <string name="backup_not_ours_more">SMSorted से सेव की हुई फ़ाइल चुनें। उसके नाम के आखिर में आम तौर पर .smsorted होता है।</string>
+    <string name="backup_too_new">यह बैकअप नए वर्शन के SMSorted का है</string>
+    <string name="backup_too_new_more">इस फ़ोन पर SMSorted अपडेट करें, फिर दोबारा कोशिश करें।</string>
+    <string name="backup_not_default">मैसेज का बैकअप लेने या वापस लाने के लिए SMSorted का आपका SMS ऐप होना ज़रूरी है।</string>
+    <string name="backup_try_again">फिर कोशिश करें</string>
+    <plurals name="backup_saved_count">
+        <item quantity="one">फ़ाइल में %1$d मैसेज है।</item>
+        <item quantity="other">फ़ाइल में %1$d मैसेज हैं।</item>
+    </plurals>
+    <plurals name="backup_added">
+        <item quantity="one">%1$d मैसेज जुड़ा।</item>
+        <item quantity="other">%1$d मैसेज जुड़े।</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%1$d पहले से इस फ़ोन में था।</item>
+        <item quantity="other">%1$d पहले से इस फ़ोन में थे।</item>
+    </plurals>
+    <plurals name="backup_labels">
+        <item quantity="one">%1$d लेबल जुड़ा।</item>
+        <item quantity="other">%1$d लेबल जुड़े।</item>
+    </plurals>
+    <plurals name="backup_not_added">
+        <item quantity="one">%1$d मैसेज नहीं जुड़ पाया। आप फिर कोशिश कर सकते हैं।</item>
+        <item quantity="other">%1$d मैसेज नहीं जुड़ पाए। आप फिर कोशिश कर सकते हैं।</item>
     </plurals>
 </resources>
