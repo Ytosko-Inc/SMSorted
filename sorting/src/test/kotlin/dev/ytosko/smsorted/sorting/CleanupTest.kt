@@ -21,5 +21,7 @@ class CleanupTest {
     @Test fun `other labels are kept`() = assertFalse(may("Your account was debited", label = Label.BANK))
     @Test fun `completed transactions are kept`() =
         assertFalse(may("Your account was debited \$40.00. Security code 482913 was used."))
+    @Test fun `codes from ordinary phone numbers are kept, since a person may be passing one on`() =
+        assertFalse(may("482913 is your login code", from = "+15550100142"))
     @Test fun `a label without a findable code is kept`() = assertFalse(may("Your code is on its way"))
 }

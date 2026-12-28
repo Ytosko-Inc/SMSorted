@@ -10,6 +10,8 @@ fun maySafelyDelete(
     packs: List<LanguagePack>,
 ): Boolean {
     if (m.savedContact || section != Section.BUSINESS || label != Label.OTP || userLabelled || suspicious) return false
+    // A person may be passing on a code they were sent.
+    if (senderType(m.address) == SenderType.PHONE) return false
     val text = normalize(m.body)
     return findOtp(m.body, packs) != null && !Phrases(packs.flatMap { it.completed }).matches(text)
 }

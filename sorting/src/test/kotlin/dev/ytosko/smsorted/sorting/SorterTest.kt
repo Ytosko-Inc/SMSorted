@@ -51,6 +51,17 @@ class SorterTest {
         assertFalse(sorter.suspicious(Incoming("+15550100142", "I'm at the bank, back in 10", false)))
     }
 
+    @Test fun `people talking about offers are not businesses`() {
+        for (text in listOf("Got 10% off at the shop", "Huge sale at the mall, wanna go? https://example.test", "El tren sale a las 5 https://example.test"))
+            assertFalse(text, sorter.readsAsBusiness(Incoming("+15550100142", text, false)))
+    }
+
+    @Test fun `asking for a door code is not a scam`() =
+        assertFalse(sorter.suspicious(Incoming("+15550100142", "Dime el código del portal", false)))
+
+    @Test fun `a Spanish train is not an English sale`() =
+        assertNull(label("TREN", "Su tren sale de la vía 4 a las 17:20"))
+
     @Test fun `reads as business`() {
         assertTrue(sorter.readsAsBusiness(Incoming("+15550100142", "Winter sale: 40% off. Reply STOP to opt out", false)))
         assertFalse(sorter.readsAsBusiness(Incoming("+15550100142", "Hi, is this still your number?", false)))

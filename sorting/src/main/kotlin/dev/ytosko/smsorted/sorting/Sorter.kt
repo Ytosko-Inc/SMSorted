@@ -15,6 +15,7 @@ class Sorter(packs: List<LanguagePack>) {
     private val completed = Phrases(packs.flatMap { it.completed })
     private val claims = Phrases(packs.flatMap { it.claims })
     private val urgent = Phrases(packs.flatMap { it.urgent })
+    private val notCodes = Phrases(packs.flatMap { it.notOtp })
     private val asksForCode = Phrases(packs.flatMap { it.asksForCode })
     private val link = Regex("https?://|www\\.|(?<![\\w@])[a-z0-9-]+\\.[a-z]{2,6}/")
 
@@ -36,13 +37,13 @@ class Sorter(packs: List<LanguagePack>) {
     fun readsAsBusiness(m: Incoming): Boolean {
         if (suspicious(m)) return false
         val text = normalize(m.body)
-        return otp.find(text) != null || business.matches(text) || (promo.matches(text) && ('%' in text || link.containsMatchIn(text)))
+        return otp.find(text) != null || business.matches(text)
     }
 
     /** An ordinary, unsaved number that acts like a bank or asks for a code. */
     fun suspicious(m: Incoming): Boolean {
         if (m.savedContact || senderType(m.address) != SenderType.PHONE) return false
         val text = normalize(m.body)
-        return asksForCode.matches(text) || (claims.matches(text) && (urgent.matches(text) || link.containsMatchIn(text)))
+        return (asksForCode.matches(text) && !notCodes.matches(text)) || (claims.matches(text) && (urgent.matches(text) || link.containsMatchIn(text)))
     }
 }

@@ -43,3 +43,80 @@ NONE|VM-CLINIC-S|आपकी अपॉइंटमेंट 4 जनवरी �
 SCAM|आपका बैंक खाता बंद हो जाएगा, तुरंत केवाईसी करें http://example.test
 SCAM|Sir aapka account block ho jayega, otp bata do
 SCAM|गलती से कोड चला गया, कोड बताओ प्लीज
+P|आपका कमरे का कोड 4417 है, चाबी अंदर रखी है
+P|बैंक अकाउंट बंद करवाना है, कल साथ चलोगे?
+P|मेरा एटीएम कार्ड ब्लॉक हो गया, कुछ पैसे भेज दो
+P|फ्री में टिकट मिल रहे हैं, देखो https://example.test/ticket
+P|सेल लगी है मार्केट में, शाम को चलोगी?
+P|आपका ऑर्डर मैंने ले लिया है, घर आकर दे दूँगा
+P|स्कूल में पैसे जमा कर दिए, रसीद संभाल कर रखना
+P|वाईफाई का पासवर्ड 88213344 है
+P|आपका कार्ड मिल गया, शादी में ज़रूर आएँगे
+P|हेल्पलाइन पर फोन किया था, कोई उठाता ही नहीं
+P|ग्राहक सेवा वाले बोले कल आना, आज कुछ नहीं होगा
+P|मम्मी का फोन बंद आ रहा है, तुरंत घर जाओ
+P|बिल का बकाया मैं दे दूँगा, तुम चिंता मत करो
+P|exam me 82% aaye, sab khush hain
+P|bhai upi se 500 bhej de, shaam ko wapas karta hoon
+P|aapka parcel mere paas hai, uncle ne rakh liya tha
+P|aapka account number bhej do, rent turant transfer kar deta hoon
+OTP|VM-MYBANK-T|₹1,299 की खरीदारी के लिए OTP 552013 है। बैंक कभी OTP नहीं मांगता
+OTP|AD-WALLET-S|640012 आपका रजिस्ट्रेशन कोड है। 10 मिनट में समाप्त होगा
+OTP|JD-FOODS-S|लॉग इन करने के लिए 7391 डालें
+OTP|VM-MYBANK-S|लेनदेन के लिए गुप्त कोड 204417। किसी को न बताएं
+OTP|AX-SCHOOL-S|अपना मोबाइल नंबर सत्यापित करने के लिए 88213 दर्ज करें
+OTP|JD-RIDES-S|Ride shuru karne ke liye code 5830 driver ko batayein
+BANK|VM-MYBANK-T|आपके खाते में ₹12,000 आए हैं। उपलब्ध राशि ₹14,310
+BANK|VM-MYBANK-T|A/c XX0000 se Rs 750 kate. Aapne nahi kiya to call karein
+BANK|AD-WALLET-S|आपने किराना स्टोर को ₹250 का भुगतान किया
+BANK|AD-WALLET-S|Aapke wallet me Rs 200 aaye hain
+BANK|VM-MYBANK-T|आपके खाते में न्यूनतम राशि नहीं है, शुल्क लग सकता है
+BILL|JD-WATER-S|पानी का बिल ₹420 जमा करने की आखिरी तारीख 10 जनवरी
+BILL|AX-TELCO-S|आपका प्लान कल खत्म हो रहा है। आज ही रिचार्ज करें
+BILL|VM-INSUR-S|पॉलिसी की अगली किस्त ₹2,100, 14 जनवरी तक भरें
+BILL|VM-POWERCO-S|Aapka bijli bill Rs 1,180 hai. Aakhri tarikh 5 January
+BILL|AX-TELCO-S|₹299 का रिचार्ज हो गया। वैधता 28 दिन
+DELIVERY|JD-PARCEL-S|डिलीवरी बॉय आज 11 बजे तक आएगा
+DELIVERY|VM-SHOP-S|आपका सामान रवाना हो गया है, शुक्रवार तक मिलेगा
+DELIVERY|JD-FOODS-S|Aapka khana raste me hai, 15 minute me pahunchega
+DELIVERY|JD-PARCEL-S|हम आज आपके पते पर आए थे, कोई नहीं मिला। कल फिर कोशिश करेंगे
+PROMO|VM-SHOP-S|एक खरीदो एक पाओ! सिर्फ इस रविवार
+PROMO|MITHAI|दिवाली धमाका: हर खरीद पर उपहार
+PROMO|JD-FASHN-S|सबसे कम दाम, सीमित स्टॉक। आज ही आएं
+PROMO|COACHING|एडमिशन शुरू! पहले 50 छात्रों को फीस में 20% की छूट
+PROMO|VM-TRAVEL-S|Dhamaka offer! Goa tour sirf Rs 4,999 me
+PROMO|+915550109511|सभी साड़ियों पर 40% छूट, नियम व शर्तें लागू
+NONE|VM-CLINIC-S|डॉक्टर से आपकी मुलाकात कल शाम 5:45 बजे है
+NONE|JD-RAIL-G|आपकी ट्रेन 40 मिनट देरी से चल रही है
+NONE|GOVIN|आज भारी बारिश की चेतावनी, घर पर रहें
+SCAM|प्रिय ग्राहक, आज रात 9 बजे आपकी बिजली काट दी जाएगी। इस नंबर पर तुरंत संपर्क करें
+SCAM|बधाई हो! आपने 25 लाख की लॉटरी जीती है, यहाँ क्लिक करें http://example.test
+SCAM|आपका चालान बकाया है, इस लिंक से भरें https://example.test/challan
+SCAM|Sir KYC update nahi hai, sim band ho jayegi, link kholein www.example.test
+SCAM|आपके फोन पर जो ओटीपी आया है वो बता दीजिए
+P|हमारी सेल्फी देखो https://example.test/photo
+P|बस छूट गई और फोन में 5% बैटरी है
+P|जॉब ऑफर आया है, देखो https://example.test/job
+DELIVERY|JD-PARCEL-S|पार्सल लेने के लिए आपका पिकअप कोड 482113 है, 7 दिन तक मान्य
+P|चाबी गमले के नीचे है, ताले का कोड 2290
+P|भाई की लॉटरी लग गई, पार्टी तो बनती है
+P|आपका खाना टेबल पर रख दिया है, गरम कर लेना
+P|बैंक वाले बोले खाता दो दिन में चालू होगा
+P|train 5 baje chhootegi, turant nikal jao
+OTP|VM-BIMA-S|आपका वन टाइम पासवर्ड 7731 है, 5 मिनट तक मान्य
+OTP|AD-SHOP-S|भुगतान पूरा करने के लिए यह कोड डालें: 552013
+BANK|VM-MYBANK-T|आपके कार्ड से ₹840 खर्च हुए
+BANK|AD-WALLET-S|आपने आशा को ₹250 भेजे
+BILL|VM-SCHOOL-S|जनवरी की फीस ₹1,500 अभी जमा नहीं हुई है
+DELIVERY|JD-FLOWR-S|आपका गुलदस्ता आज 2 बजे से पहले पहुँचेगा
+PROMO|SHOES|सिर्फ आज: दूसरी जोड़ी आधे दाम पर
+PROMO|SUPERMART|इस शनिवार हर बिल पर पक्का इनाम
+SCAM|आपका एटीएम कार्ड आज बंद हो जाएगा, इस नंबर पर कॉल करें
+SCAM|Aapka bank khata block ho gaya hai, abhi is number par call karein
+P|फ्री हो तो ये देखो https://example.test/video
+P|कौन सा फोन खरीदें? देखो https://example.test/phones
+PROMO|BURGER|आज हर मील पर कोल्ड ड्रिंक फ्री
+PROMO|FURNITURE|फर्नीचर मेला: सोफा सिर्फ ₹9,999 से
+PROMO|CINEMA|दो टिकट खरीदें, एक मुफ्त पाएं
+PROMO|BOOKS|आपके लिए ऑफर: किताबों पर 10% छूट
+PROMO|KAPDA|सर्दी की सेल शुरू, जल्दी आएं
