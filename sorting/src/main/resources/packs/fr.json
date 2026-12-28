@@ -1,0 +1,14 @@
+{
+  "language": "fr",
+  "otp": ["code de verification", "code de securite", "code de confirmation", "code de connexion", "code d'acces", "code d'authentification", "code d'activation", "code a usage unique", "code secret", "mot de passe a usage unique", "votre code", "ton code", "votre ~ code", "code pour valider", "code sms"],
+  "notOtp": ["code postal", "code promo", "code de reduction", "code avantage", "bon de reduction", "code du portail", "code de la porte", "code de l'immeuble", "digicode", "code wifi", "code de la route", "qr code"],
+  "bank": ["debite", "credite", "solde", "virement", "prelevement", "retrait", "transaction", "paiement de", "paiement par carte", "achat de", "releve de compte", "decouvert"],
+  "bill": ["facture", "echeance", "a regler avant", "impaye", "date limite de paiement", "sera renouvele", "abonnement sera"],
+  "delivery": ["colis", "votre commande", "livraison", "livre", "livreur", "expedie", "point relais", "suivi de"],
+  "promo": ["soldes", "promo", "promotion*", "reduction*", "remise", "offre*", "% sur", "-% ", "gratuit*", "derniere chance", "derniers jours", "profitez", "vente privee", "jeu concours", "gagnez"],
+  "business": ["cher client", "chere cliente", "cher(e) client", "stop au", "stop sms", "envoyez stop", "stop pub", "ne pas repondre", "voir conditions", "sous conditions", "service client", "votre rendez-vous", "votre rdv", "profitez de"],
+  "completed": ["a ete debite", "a ete credite", "a ete effectue", "effectue avec succes", "a ete valide", "paiement recu", "a ete accepte", "a bien ete"],
+  "claims": ["compte bancaire", "votre compte", "votre carte", "votre banque", "votre colis", "carte vitale", "amende impayee", "frais de douane", "compte ameli"],
+  "urgent": ["bloque*", "suspendu*", "verifiez", "urgent", "immediatement", "expire*", "en attente", "cliquez", "regularisez", "mettre a jour", "activite inhabituelle"],
+  "asksForCode": ["envoie-moi le code", "envoie moi le code", "envoyez-moi le code", "donne-moi le code", "donne moi le code", "donnez-moi le code", "transmettez-moi le code", "renvoie-moi le code", "communiquez-moi le code"]
+}

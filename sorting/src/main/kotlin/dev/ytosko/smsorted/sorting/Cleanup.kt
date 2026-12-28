@@ -1,0 +1,15 @@
+package dev.ytosko.smsorted.sorting
+
+/** Stricter than the OTP label, because deleting cannot be undone. When in doubt, keep. */
+fun maySafelyDelete(
+    m: Incoming,
+    label: Label?,
+    section: Section,
+    userLabelled: Boolean,
+    suspicious: Boolean,
+    packs: List<LanguagePack>,
+): Boolean {
+    if (m.savedContact || section != Section.BUSINESS || label != Label.OTP || userLabelled || suspicious) return false
+    val text = normalize(m.body)
+    return findOtp(m.body, packs) != null && !Phrases(packs.flatMap { it.completed }).matches(text)
+}

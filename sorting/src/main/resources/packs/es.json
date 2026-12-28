@@ -1,0 +1,14 @@
+{
+  "language": "es",
+  "otp": ["codigo de verificacion", "codigo de seguridad", "codigo de acceso", "codigo de confirmacion", "codigo de autorizacion", "codigo de inicio de sesion", "codigo de un solo uso", "clave de un solo uso", "clave de seguridad", "clave dinamica", "contraseña de un solo uso", "tu ~ codigo", "su ~ codigo", "codigo para"],
+  "notOtp": ["codigo postal", "codigo promocional", "codigo de descuento", "cupon", "codigo del portal", "codigo de la puerta", "codigo qr", "codigo de seguimiento"],
+  "bank": ["cargo de", "cargo por", "abono", "saldo disponible", "su saldo", "tu saldo", "retiro", "retirada", "transferencia", "transaccion", "movimiento en", "compra de", "compra por", "compra con tu tarjeta", "ingreso de", "bizum", "ha recibido", "has recibido", "extracto"],
+  "bill": ["factura", "recibo", "vence el", "vencimiento", "fecha limite de pago", "pago pendiente", "se renovara", "se renueva"],
+  "delivery": ["paquete", "tu pedido", "su pedido", "envio", "en reparto", "entregado", "entrega", "repartidor", "punto de recogida", "mensajeria"],
+  "promo": ["oferta*", "descuento*", "rebajas", "% de", "gratis", "promocion*", "ultima oportunidad", "ultimos dias", "aprovecha", "compra ya", "sorteo", "gana"],
+  "business": ["estimado cliente", "estimada cliente", "estimado/a", "apreciado cliente", "no responda", "no responder", "baja al", "para baja", "darte de baja", "no publi", "publi", "condiciones en", "aplican condiciones", "saldo disponible", "su cita", "tu cita", "atencion al cliente"],
+  "completed": ["se ha realizado", "se realizo", "realizada con exito", "realizado con exito", "ha sido cargado", "ha sido abonado", "pago recibido", "completada", "completado", "has recibido", "ha recibido"],
+  "claims": ["cuenta bancaria", "su cuenta", "tu cuenta", "su tarjeta", "tu tarjeta", "su banco", "tu banco", "su paquete", "tu paquete", "multa pendiente", "gastos de aduana"],
+  "urgent": ["bloqueada", "bloqueado", "suspendida", "suspendido", "verifique", "verifica", "urgente", "inmediatamente", "retenido", "acceso no autorizado", "pulse", "haga clic", "haz clic"],
+  "asksForCode": ["enviame el codigo", "mandame el codigo", "pasame el codigo", "dame el codigo", "dime el codigo", "envieme el codigo", "digame el codigo", "enviame tu clave", "dame tu clave"]
+}

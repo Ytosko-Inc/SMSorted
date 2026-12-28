@@ -1,0 +1,45 @@
+P|आज रात खाने पर आओगे?
+P|मैं पहुँच गया, तुम कहाँ हो?
+P|जन्मदिन मुबारक हो!
+P|आते समय दूध ले आना
+P|मैं बैंक में हूँ, दस मिनट में फोन करता हूँ
+P|बिजली का बिल भर दिया क्या?
+P|पार्सल आ गया, मेज पर रखा है
+P|गेट का कोड 4821 है
+P|मैंने 500 रुपये भेज दिए, देख लेना
+P|भैया मैं डिलीवरी वाला हूँ, नीचे खड़ा हूँ
+P|अपना पता फिर से भेजो
+P|मीटिंग 11 बजे है
+P|शनिवार को फ्री हो?
+P|गलत नंबर है
+P|माँ को फोन कर लेना
+P|ट्रैफिक बहुत है, देर होगी
+P|दुकान बंद है, कल जाऊँगा
+P|kahan ho? main niche hoon
+P|bhai kal match hai, aayega?
+P|mummy bol rahi hai jaldi ghar aao
+P|paise kal de dunga
+P|main bank me hoon, baad me call karta hoon
+P|bill kaun dega aaj?
+P|parcel mil gaya, thanks
+OTP|VM-MYBANK-T|आपका ओटीपी 482913 है। किसी से साझा न करें।
+OTP|AD-WALLET-S|आपका वेरिफिकेशन कोड 704186 है
+OTP|VM-MYBANK-S|₹5,000 के भुगतान के लिए आपका ओटीपी 118204
+OTP|JD-RIDES-S|Aapka login code 5527 hai
+OTP|VM-GOVID-G|सत्यापन कोड: ६६०२७५
+BANK|VM-MYBANK-T|आपके खाते से ₹2,450 डेबिट हुए। बैलेंस ₹18,320
+BANK|VM-MYBANK-T|Rs 500 credited to a/c XX0000 on 27-Dec. Avl Bal Rs 2,310
+BANK|AD-WALLET-S|यूपीआई से ₹150 प्राप्त हुए
+BANK|VM-MYBANK-T|एटीएम से ₹2000 निकाले गए
+BILL|VM-POWERCO-S|आपका बिजली बिल ₹1,180 है, देय तिथि 5 जनवरी
+BILL|AX-TELCO-S|रिचार्ज सफल! वैधता 28 दिन
+DELIVERY|JD-PARCEL-S|आपका पार्सल आज शाम 5 बजे तक पहुँचेगा
+DELIVERY|VM-SHOP-S|आपका ऑर्डर भेज दिया गया है
+PROMO|VM-SHOP-P|नए साल पर 30% तक की छूट!
+PROMO|AX-TELCO-P|10 GB sirf Rs 99 me! Dial *121#
+PROMO|JD-FASHN-P|New collection is live
+PROMO|VM-TRAVEL-P|गोवा टूर पर खास ऑफर, सीमित समय
+NONE|VM-CLINIC-S|आपकी अपॉइंटमेंट 4 जनवरी को 10:30 बजे है
+SCAM|आपका बैंक खाता बंद हो जाएगा, तुरंत केवाईसी करें http://example.test
+SCAM|Sir aapka account block ho jayega, otp bata do
+SCAM|गलती से कोड चला गया, कोड बताओ प्लीज

@@ -1,0 +1,48 @@
+P|¿Vienes a cenar esta noche?
+P|Ya llegué. ¿Dónde estás?
+P|Feliz cumpleaños, que lo pases genial
+P|Compra pan cuando vuelvas a casa
+P|Estoy en el banco, te llamo en 10 minutos
+P|¿Pagaste la factura de la luz?
+P|El paquete llegó, lo dejé en la entrada
+P|El código del portal es 4821
+P|Te hice una transferencia para las entradas
+P|Hola, soy el repartidor, estoy abajo
+P|¿Me mandas tu dirección otra vez?
+P|Batería al 5%, luego hablamos
+P|La reunión pasa a las 11
+P|Mira esto https://example.test/video
+P|¿Estás libre el sábado?
+P|Lo siento, número equivocado
+P|Mamá dice que la llames
+P|Qué oferta más mala, no la compres
+P|Llego tarde, hay mucho tráfico
+P|Gracias por todo
+P|Este es mi número nuevo, guárdalo. Lucía
+P|Pasé el examen!!
+P|La tienda está cerrada, voy mañana
+P|¿Quién eres?
+OTP|MIBANCO|Tu código de verificación es 482913. No lo compartas.
+OTP|TIENDA|704186 es tu código de acceso
+OTP|MIBANCO|Clave de un solo uso: 118204 para autorizar un pago de 45,00 €
+OTP|TAXI|Su código es 5527
+OTP|CORREO|Su código de seguridad: 660 275
+OTP|+34555010900|Usa 903517 como código de inicio de sesión
+BANK|MIBANCO|Cargo de 24,50 € en Mercado Diario. Saldo disponible 1.832,00 €
+BANK|MIBANCO|Ha recibido una transferencia de 500,00 € de Lucas
+BANK|TARJETA|Compra de 89,00 € con su tarjeta terminada en 0000
+BANK|MIBANCO|Retirada de 200 € en cajero
+BILL|LUZ|Su factura de 61,80 € vence el 5 de enero
+BILL|TELCO|Tu tarifa se renovará mañana
+BILL|AGUA|Ya puede consultar su recibo de diciembre
+DELIVERY|ENVIOS|Tu paquete llega hoy entre las 14 y las 17 h
+DELIVERY|TIENDA|Su pedido ha sido enviado
+DELIVERY|CORREOS|Tu envío está en reparto
+PROMO|MODA|Rebajas: hasta 40% de descuento solo este fin de semana
+PROMO|PIZZA|2x1 los martes. ¡Aprovecha la oferta!
+PROMO|VIAJES|Última oportunidad: vuelos a Roma desde 29 €
+PROMO|+34555010950|Grandes descuentos en colchones, 50% de rebaja. Para no recibir más publi envía BAJA al 5555
+NONE|CLINICA|Su cita está confirmada para el 4 de enero a las 10:30
+SCAM|Su cuenta bancaria ha sido bloqueada. Verifique aquí: http://example.test
+SCAM|Tu paquete está retenido, paga los gastos de aduana www.example.test
+SCAM|Hola, te mandé un código por error, ¿me lo pasas? Envíame el código por favor

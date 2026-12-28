@@ -1,0 +1,48 @@
+P|Tu viens dîner ce soir ?
+P|Je suis arrivée, tu es où ?
+P|Joyeux anniversaire !
+P|Achète du pain en rentrant
+P|Je suis à la banque, je te rappelle
+P|Tu as payé la facture d'électricité ?
+P|Le colis est arrivé, je l'ai mis dans l'entrée
+P|Le code de la porte est 4821
+P|Je t'ai fait un virement pour les billets
+P|Bonjour, je suis le livreur, je suis en bas
+P|Tu peux me renvoyer ton adresse ?
+P|Batterie à 5%, on se parle plus tard
+P|La réunion est décalée à 11h
+P|Regarde ça https://example.test/video
+P|Tu es libre samedi ?
+P|Désolé, mauvais numéro
+P|Maman veut que tu l'appelles
+P|Je suis en retard, bouchons
+P|Merci pour tout, à bientôt
+P|C'est mon nouveau numéro. Marie
+P|J'ai eu mon examen !!
+P|Le magasin est fermé, j'irai demain
+P|Qui est-ce ?
+P|Livre super intéressant, je te le prête
+OTP|MABANQUE|Votre code de vérification est 482913. Ne le partagez pas.
+OTP|38600|Votre code : 704186
+OTP|MABANQUE|Code à usage unique 118204 pour valider un paiement de 45,00 €
+OTP|TAXI|Votre code de connexion est 5527
+OTP|COURRIEL|660 275 est votre code de sécurité
+OTP|SANTE|Votre code d'accès : 903517
+BANK|MABANQUE|Votre compte a été débité de 24,50 €. Solde : 1 832,00 €
+BANK|MABANQUE|Virement reçu de 500,00 € de Lucas
+BANK|CARTE|Paiement de 89,00 € par carte chez Marché du Jour
+BANK|MABANQUE|Retrait de 200 € au distributeur
+BILL|ELEC|Votre facture de 61,80 € est à régler avant le 5 janvier
+BILL|TELCO|Votre forfait sera renouvelé demain
+BILL|EAU|Échéance de votre contrat le 14 janvier
+DELIVERY|COLIS|Votre colis arrive aujourd'hui entre 14h et 17h
+DELIVERY|BOUTIQUE|Votre commande a été expédiée
+DELIVERY|POSTE|Votre colis est disponible en point relais
+PROMO|36111|Soldes : jusqu'à -40% ce week-end ! STOP au 36111
+PROMO|PIZZA|Offre du mardi : 1 pizza achetée = 1 offerte
+PROMO|VOYAGE|Dernière chance : vols pour Rome dès 29 €
+PROMO|+33555010950|-50% sur les matelas ! Profitez de nos promotions. STOP SMS au 36222
+NONE|CLINIQUE|Votre rendez-vous est confirmé le 4 janvier à 10h30
+SCAM|Votre compte bancaire est suspendu. Vérifiez ici : http://example.test
+SCAM|Votre colis est en attente, réglez les frais de douane www.example.test
+SCAM|Salut, j'ai envoyé un code par erreur, envoie-moi le code stp

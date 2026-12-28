@@ -1,0 +1,180 @@
+P|Are you coming for dinner tonight?
+P|I'm outside, can you open the door
+P|Happy birthday!! Hope you have the best day
+P|Can you pick up milk and eggs on the way home
+P|Just landed. Waiting for my bags
+P|Meeting moved to 11, same room
+P|I'm at the bank, back in 10
+P|Did you pay the electricity bill?
+P|The parcel came, I left it by the stairs
+P|I sent you $40 for the tickets
+P|What's your account number? I'll transfer the rent
+P|lol that sale was a disaster
+P|Do you want to win this or not? Practice at 6
+P|Mom says call her when you're free
+P|Is this Daniel? I found your wallet near the station
+P|Hi, this is Tom from apartment 4B, your alarm is going off
+P|My flight is BA2490, lands 18:45
+P|The gate code is 4821
+P|Door code 7734, wifi password is on the fridge
+P|Call me on 5550100199 when you get there
+P|Room 1204, take the left elevator
+P|I'll be there around 2030
+P|Your package is with me, I'm your neighbor in 12
+P|Hey it's your delivery driver, I'm outside your building
+P|I'm downstairs with your food order
+P|Can you send me your address again?
+P|Did you get my message about the invoice for the garden work?
+P|I finished the painting job. Total comes to $350, cash is fine
+P|Your table is great, thanks for selling it to me. Pick up at 5?
+P|Is the bike still available? I can offer 120
+P|Great deal on the couch btw, where did you find it
+P|Dinner is free tomorrow, my treat
+P|Are you free on Saturday?
+P|Discount or not, I am not buying that jacket
+P|We got 50% on the exam, not great
+P|I'm 90% sure I left my keys at yours
+P|Battery at 5%, talk later
+P|Check this out https://example.test/cat-video
+P|Here is the recipe https://example.test/soup you will love it
+P|Photos from the weekend: https://example.test/album
+P|The doctor said everything looks good
+P|Your appointment with grandma is at 3, don't be late haha
+P|Can I borrow your credit card for the hotel booking? I'll pay you back
+P|I lost my debit card again
+P|Please water the plants while I'm away
+P|Traffic is terrible, 20 minutes late
+P|ok
+P|👍
+P|Thanks!
+P|Who is this?
+P|Sorry, wrong number
+P|Did you see the game last night? Unreal
+P|The kids are asleep, come in quietly
+P|Bring a jacket, it gets cold after eight
+P|I'm verifying the guest list, are you a plus one?
+P|Urgent!! which size diapers do we need
+P|Click the photo to make it bigger
+P|My account got locked again, so annoying
+P|The shop is closed, will go tomorrow
+P|Let's split the bill
+P|I transferred the money this morning, check when you can
+P|Your turn to pick the movie
+P|He said the order of the songs doesn't matter
+P|Subscribe to her channel, she's really good
+P|Can you help me move on the 14th?
+P|Exam results are out, I passed!!
+P|Text me the tracking when you ship it
+P|We are out of coffee. This is an emergency
+P|The plumber is coming between 9 and 12
+P|Hi! I'm the new teacher, may I call you today about Sam?
+P|Your son left his lunch at school, I can keep it in the office
+P|Running late, start without me
+P|Do you have a receipt for the shoes?
+P|Hurry up, the bus is here
+P|Last chance to back out before I book the cabin
+P|I'll take the 1500 train
+P|My new number, save it. Priya
+P|Practice is cancelled, coach is sick
+P|Rent is due on Friday, don't forget your half
+P|Can you verify that the oven is off?
+P|Reminder: book club at mine, bring snacks
+P|Lost my phone, this is my sister's
+P|She said yes!!!
+P|The interview went well I think
+P|What is the passcode for the meeting room?
+P|Need anything from the shop?
+P|I made too much pasta, want some?
+P|Wedding is on June 14, invitation in the mail
+P|The car needs new brakes, about 280
+P|Pick a card, any card
+P|Do you still have that coupon for the pizza place
+P|Good night, talk tomorrow
+P|I'm in the blue car across from the pharmacy
+P|Can you cover my shift on Thursday?
+P|The vet says he can come home tomorrow
+P|Your mom is so funny
+P|ETA 25 min
+P|Did the package from grandma arrive?
+P|The bank was closed so I'll go Monday
+P|Please don't share the pictures yet
+OTP|MAILBOX|704186 is your verification code.
+OTP|RIDES|Your Rides code is 5527. Never share it.
+OTP|MYBANK|Use OTP 118204 to add a new payee. Valid for 5 minutes.
+OTP|SHOPNOW|903517 is your SHOPNOW verification code
+OTP|55512|Your one-time passcode is 660275
+OTP|+15550100900|Your security code is 48213. It expires in 10 minutes.
+OTP|WALLET|Do not share this OTP with anyone: 7391
+OTP|CHATAPP|Your CHATAPP code: 482-913. You can also tap this link: https://example.test/482913
+OTP|CLOUD|G-338291 is your Cloud verification code.
+OTP|MYBANK|OTP for your card ending 0000 purchase of $129.99 at ELECTROSHOP is 552013. Do not share.
+OTP|TICKETS|Confirmation code: 88213
+OTP|HEALTH|Enter 204417 to verify your phone number. This is your one-time code.
+OTP|GOVID|Your sign-in code is 317 204
+OTP|GAMES|Login code 90214. If you did not request this, ignore this message.
+OTP|SOCIAL|Use 773120 as your login code. Don't share it.
+OTP|+15550100901|WORKCHAT: your access code is 6620
+OTP|INSURE|Your authentication code is 44120981
+OTP|PAYAPP|1845 is your one time PIN for a transfer of $300.00
+OTP|HOTELS|Your activation code is 27713
+OTP|MYBANK|To confirm the payment of $1500 to JOHN, use security code 993812
+OTP|STREAM|Your code is 2041. Enter it on your TV.
+OTP|TELCO|Your verification PIN is 5830.
+OTP|EMAIL|Someone requested to reset your password. Verification code: 640012
+OTP|TAXI|0042 is your code to log in
+OTP|MARKET|Hi! Your 2FA token is 119043
+BANK|MYBANK|Your account ending 0000 was credited $1,200.00 on December 27. Available balance $2,310.00.
+BANK|MYBANK|$40.00 was debited from your account at Daily Mart.
+BANK|CARDS|You spent $24.50 at Daily Mart with card ending 0000.
+BANK|CARDS|A purchase of $89.00 was made with your credit card.
+BANK|WALLET|You received $15.00 from Lucas. New balance: $88.40
+BANK|MYBANK|Withdrawal of $200.00 at ATM Main Street. Avail bal: $1,960.00
+BANK|MYBANK|Direct deposit of $2,450.00 has posted to your checking account.
+BANK|SAVINGS|Monthly interest of $3.12 was added.
+BANK|MYBANK|Your account statement for December is ready.
+BANK|CARDS|Minimum payment of $35.00 for your credit card is due January 9.
+BANK|MYBANK|Transaction alert: $12.00 at COFFEE HOUSE
+BANK|MYBANK|Low balance alert. Your available balance is $14.20
+BANK|72001|Transfer of $500.00 to Savings completed.
+BANK|MYBANK|Your debit card was used at PETROL 24 for $45.10
+BILL|POWERCO|Your bill of $61.80 is due January 5. Pay online to avoid a late fee.
+BILL|WATER|Your water bill for December is ready: $32.10
+BILL|TELCO|Your plan renews tomorrow. You have 4 GB left.
+BILL|NETCO|Invoice 20391 for $55.00 is now available.
+BILL|INSURE|Your premium is due on January 14.
+BILL|GYM|Payment due: $29.00 for January membership
+BILL|TELCO|Recharge successful. $10 added. Valid 30 days.
+BILL|STREAM|Your subscription renews on January 3 for $9.99
+BILL|CITY|Your property tax payment is overdue.
+DELIVERY|PARCEL|Your parcel is arriving today between 2 and 5 PM.
+DELIVERY|SHOPNOW|Your order 482913 has shipped and will arrive on Friday.
+DELIVERY|COURIER|Out for delivery: your package will arrive by 8 PM.
+DELIVERY|PARCEL|We missed you. Your parcel is at the pickup point on Main Street.
+DELIVERY|FOODIE|Your order is on its way! Rider: Sam
+DELIVERY|POST|Your shipment was delivered to your mailbox.
+DELIVERY|COURIER|Track your package: https://example.test/t/20391
+DELIVERY|BOOKS|Good news! Your order is ready for pickup.
+PROMO|SHOPNOW|New Year sale: up to 30% off in every store until Sunday.
+PROMO|72451|Last chance: two movie tickets for the price of one!
+PROMO|PIZZA|Buy one get one free every Tuesday. Order now!
+PROMO|FASHION|Our new arrivals are here. Save up to 40%.
+PROMO|TELCO|Special offer: 10 GB for $5. Dial *121#
+PROMO|+15550100950|MEGA SALE! 50% off all mattresses. Reply STOP to opt out
+PROMO|TRAVEL|Limited time deals on flights to Rome from $89
+PROMO|BEAUTY|Here is a $10 voucher for your next visit
+PROMO|GAMES|Play now and win a new phone!
+PROMO|SHOES|Exclusive offer for members: extra 20% discount this weekend
+PROMO|COFFEE|Your free gift is waiting. Use promo code LATTE2026 at checkout
+NONE|CLINIC|Your appointment is confirmed for January 4 at 10:30 AM.
+NONE|AIRLINE|Boarding starts at 5:20 PM from gate 14.
+NONE|SCHOOL|School is closed tomorrow due to snow.
+NONE|LIBRARY|Two books are ready to return on Friday.
+NONE|GOVALERT|Heavy rain expected tonight. Stay indoors.
+SCAM|Your bank account has been locked. Verify at http://example.test/login
+SCAM|URGENT: your card is suspended. Call this number immediately.
+SCAM|Your package is on hold. Pay the customs fee here: www.example.test
+SCAM|You have an unpaid toll. Pay now to avoid a fine: https://example.test
+SCAM|Hey, I sent you a code by accident. Can you send me the code please?
+SCAM|Your account will be closed today. Click to update your details.
+SCAM|This is your bank. Unusual activity was found. Please share the OTP we sent.
+SCAM|Your tax refund is ready: https://example.test/refund

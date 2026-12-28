@@ -1,0 +1,66 @@
+package dev.ytosko.smsorted.sorting
+
+import java.text.Normalizer
+import java.util.Locale
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/**
+ * Words that give a message away, for one language. In a phrase, `~` stands for up to three words
+ * and a trailing `*` for any word ending. Accents and case are ignored.
+ */
+@Serializable
+data class LanguagePack(
+    val language: String,
+    val otp: List<String>,
+    val notOtp: List<String>,
+    val bank: List<String>,
+    val bill: List<String>,
+    val delivery: List<String>,
+    val promo: List<String>,
+    /** Signs that a message was written by a business, whoever sent it. */
+    val business: List<String>,
+    /** Records of money that has already moved. These are never cleaned up. */
+    val completed: List<String>,
+    /** What scammers pretend to be about, and how they rush people. */
+    val claims: List<String>,
+    val urgent: List<String>,
+    val asksForCode: List<String>,
+)
+
+private val languages = listOf("en", "bn", "es", "fr", "hi")
+private val packs: List<LanguagePack> by lazy {
+    languages.map { code ->
+        val stream = checkNotNull(LanguagePack::class.java.getResourceAsStream("/packs/$code.json")) { "Missing pack $code" }
+        Json.decodeFromString<LanguagePack>(stream.bufferedReader(Charsets.UTF_8).use { it.readText() })
+    }
+}
+
+fun loadPacks(): List<LanguagePack> = packs
+
+/** One form for comparing: lower case, no Latin accents, Western digits. */
+internal fun normalize(text: String): String {
+    val decomposed = Normalizer.normalize(text, Normalizer.Form.NFD).filterNot { it in '\u0300'..'\u036f' }
+    return Normalizer.normalize(decomposed, Normalizer.Form.NFC).lowercase(Locale.ROOT)
+        .map { if (it.isDigit()) '0' + Character.digit(it, 10) else if (it == '’') '\'' else it }
+        .joinToString("")
+}
+
+/** All the phrases of one kind, across languages, as a single pattern. */
+internal class Phrases(phrases: List<String>) {
+    private val regex = Regex(phrases.joinToString("|") { pattern(normalize(it)) })
+    fun find(normalized: String): Sequence<IntRange> = regex.findAll(normalized).map { it.range }
+    fun matches(normalized: String): Boolean = regex.containsMatchIn(normalized)
+
+    private fun pattern(phrase: String): String {
+        val open = phrase.endsWith("*")
+        val body = phrase.removeSuffix("*")
+        val middle = body.split(" ~ ").joinToString("(?:\\s+\\S+){0,3}?\\s+") { part ->
+            part.split(" ").joinToString("\\s+") { Regex.escape(it) }
+        }
+        val before = if (body.first().isLetterOrDigit()) "(?<![\\p{L}\\p{M}\\p{N}])" else ""
+        // Bangla and Hindi join endings to the word, so only Latin words need a clean end.
+        val after = if (!open && body.last() in 'a'..'z') "(?![\\p{L}\\p{M}\\p{N}])" else ""
+        return before + middle + after
+    }
+}
