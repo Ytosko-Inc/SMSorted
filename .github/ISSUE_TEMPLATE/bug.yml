@@ -1,0 +1,46 @@
+name: Something is not working
+description: The app crashes, misses a text, or does something odd.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Never paste real codes, passwords, balances, names, phone numbers or private messages. Please check your screenshots too.
+        For a security problem, email ytosko@ytosko.dev and do not post it here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SMSorted version
+      description: In Settings, at the bottom. If you built it yourself, add the commit.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Pixel 8, Android 16
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you post
+      options:
+        - label: There are no real codes, balances, names, numbers or private messages in this report or its pictures.
+          required: true

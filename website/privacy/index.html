@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy: SMSorted</title>
+  <meta name="description" content="SMSorted works only on your phone and has no internet access. What it reads, why, what it stores, and how to delete it.">
+  <link rel="canonical" href="https://smsorted.ytosko.dev/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SMSorted">
+  <meta property="og:title" content="Privacy policy: SMSorted">
+  <meta property="og:description" content="SMSorted works only on your phone and has no internet access. What it reads, why, what it stores, and how to delete it.">
+  <meta property="og:url" content="https://smsorted.ytosko.dev/privacy/">
+  <meta property="og:image" content="https://smsorted.ytosko.dev/images/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The SMSorted logo, a chat bubble holding three sorted lines, with the words: Your texts, sorted by themselves">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/images/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/figtree.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main text</a>
+  <header class="wrap top">
+    <a class="brand" href="/"><img src="/images/logo.svg" alt="" width="32" height="32">SMSorted</a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="/privacy/" aria-current="page">Privacy</a></li>
+        <li><a href="/support/">Help</a></li>
+        <li><a href="https://github.com/Ytosko-Inc/smsorted">Source code</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="narrow page">
+    <h1>Privacy policy</h1>
+    <p>For the SMSorted app for Android (<code>dev.ytosko.smsorted</code>) and this website. In effect from 28 December 2026.</p>
+
+    <div class="card">
+      <h2>The short version</h2>
+      <p>SMSorted does its work on your phone and cannot connect to the internet. The app does not collect, share or sell your data. We never see your messages, contacts or codes, unless you choose to email us something yourself.</p>
+    </div>
+
+    <h2>Who is responsible</h2>
+    <p>Ytosko Inc. makes SMSorted. For any privacy question, write to <a href="mailto:ytosko@ytosko.dev">ytosko@ytosko.dev</a>.</p>
+
+    <h2>What the app uses, and why</h2>
+    <p>Everything in this list is used only on your phone. The names in small print are the Android permissions, so you can compare them with the app.</p>
+    <dl class="reasons">
+      <div>
+        <dt>Your texts</dt>
+        <dd>To show your conversations, sort them, search them, find one-time codes, warn about possible scams, receive new texts and send the ones you write. The same permission lets SMSorted read your own phone number from the SIM card, only to leave you out of the list of people in a group.<br><code>READ_SMS</code> <code>RECEIVE_SMS</code> <code>SEND_SMS</code></dd>
+      </div>
+      <div>
+        <dt>Photo and group messages</dt>
+        <dd>To receive, show and send MMS messages, including the pictures and the people in the group. Android and your carrier move them, so SMSorted itself needs no internet access. To send a picture, you choose it in Android's own picker. SMSorted sees only the one you choose, not your gallery.<br><code>RECEIVE_MMS</code> <code>RECEIVE_WAP_PUSH</code></dd>
+      </div>
+      <div>
+        <dt>Your contacts</dt>
+        <dd>To show names and pictures in place of numbers, to help you choose who to write to, and to keep people you know in Personal. This is optional. Without it you see numbers. SMSorted does not change your contacts.<br><code>READ_CONTACTS</code></dd>
+      </div>
+      <div>
+        <dt>Notifications</dt>
+        <dd>To tell you about new texts, with buttons to copy a code or reply. This is optional. SMSorted only shows its own notifications and does not read those of other apps. You can hide the message text in Settings.<br><code>POST_NOTIFICATIONS</code></dd>
+      </div>
+      <div>
+        <dt>Starting again after a restart</dt>
+        <dd>So that code cleanup, if you turned it on, keeps working after your phone restarts.<br><code>RECEIVE_BOOT_COMPLETED</code></dd>
+      </div>
+      <div>
+        <dt>Emergency alerts</dt>
+        <dd>Android expects this from an app that wants to be your SMS app. SMSorted does not read emergency alerts. Your phone handles them.<br><code>READ_CELL_BROADCASTS</code></dd>
+      </div>
+      <div>
+        <dt>Being your default SMS app</dt>
+        <dd>Android gives its SMS features to one app that you choose. In that role SMSorted also saves, marks as read and deletes texts in your phone's message storage, and adds or removes numbers in your phone's block list when you ask it to.</dd>
+      </div>
+      <div>
+        <dt>A private lock for the app itself</dt>
+        <dd>A technical permission that Android's own libraries add. It stops other apps from sending signals to SMSorted and gives access to nothing.<br><code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></dd>
+      </div>
+    </dl>
+    <p>SMSorted does not ask for internet access, your location, your camera, your microphone or your call history.</p>
+
+    <h2>What we collect, share and sell</h2>
+    <p>The app collects nothing and sends us nothing. There is no account, no advertising, no analytics and no tracking. Because we receive no data from the app, there is nothing for us to share or sell.</p>
+    <p>If you get the app from Google Play, Google handles your download under its own privacy policy. It may show us totals, such as the number of installs, and crash reports from phones that are set to share them with developers.</p>
+
+    <h2>What is stored on your phone, and for how long</h2>
+    <ul>
+      <li><strong>Your messages</strong> are kept in the message storage that Android shares between SMS apps. They stay until you delete them. Other apps that you have allowed to read SMS can read them there too.</li>
+      <li><strong>SMSorted's own list</strong> is a private copy that makes sorting and search work. It holds message text, numbers, contact names, names of attached files, labels, codes, drafts, and choices such as pinned, archived or blocked. When you delete a message in SMSorted, it is removed from both places. The rest stays until you clear the app's data or uninstall it.</li>
+      <li><strong>Temporary files.</strong> Sending, receiving or opening a photo message can leave a copy in SMSorted's private storage for a while. Old copies are cleared when you use photo messages again, and all of them when you uninstall.</li>
+      <li><strong>Your settings</strong>, such as dark mode, stay until you clear the app's data or uninstall it.</li>
+    </ul>
+    <p>If you choose another SMS app, SMSorted stops reading new messages. The list it already made stays until you uninstall it or clear its data.</p>
+    <p>SMSorted keeps its own list out of Android's automatic backup. Your phone may still back up the texts in its shared message storage, for example to your Google account. That is controlled by your phone's backup settings, not by SMSorted.</p>
+
+    <h2>How it is protected</h2>
+    <p>SMSorted's own list is in private app storage, which Android closes to other apps. Without internet access, the app has no way to upload it. On the lock screen, SMSorted asks Android to hide message text when your phone is set to hide private content. A copied code is marked as sensitive, so newer phones do not show it in the clipboard preview.</p>
+
+    <h2>Automatic deletion of codes</h2>
+    <p>This is off until you turn it on. Then SMSorted checks about once an hour and permanently deletes one-time codes that arrived after you turned it on and are more than 24 hours old. It keeps codes from saved contacts, codes or conversations you labelled yourself, possible scams, and records of completed payments. A separate button, Clear old codes, deletes older ones after showing you how many and asking first. Deleted codes cannot be brought back.</p>
+
+    <h2>Backup files</h2>
+    <p>SMSorted makes a backup only when you ask. The file contains your text messages, labels and saved choices. Photo and group messages are not in it. The file is encrypted with a password you choose. You decide where it is saved. If you pick a folder that belongs to a cloud service, that service stores the file under its own rules. We never receive the file or the password, and cannot recover either. A backup file stays until you delete it, even if you uninstall SMSorted.</p>
+
+    <h2>When something leaves your phone</h2>
+    <p>One thing happens by itself. When a photo message is waiting for you, SMSorted asks Android to fetch it from your carrier, and your carrier is told that it arrived.</p>
+    <p>Everything else happens only when you do it:</p>
+    <ul>
+      <li><strong>Sending a text or photo message.</strong> It travels through your mobile carrier and the carrier of the person you write to. SMS and MMS are not end-to-end encrypted, so carriers can handle them under their own rules. SMSorted makes pictures smaller before sending and removes hidden details, such as where they were taken. Small moving pictures (GIF) are sent unchanged. If you turn on delivery reports, your carrier also tells your phone when a text arrived.</li>
+      <li><strong>Opening a link.</strong> It opens in your browser, and that website can see your visit as usual. For a possible scam, SMSorted asks first. Privacy and Source code in Settings also open your browser.</li>
+      <li><strong>Opening an attached file.</strong> The app you open it with gets a copy of that one file.</li>
+      <li><strong>Calling or adding a contact.</strong> SMSorted passes the number to your phone or contacts app.</li>
+      <li><strong>Copying text.</strong> It goes to your phone's clipboard, where the app you paste into can read it.</li>
+      <li><strong>Reporting wrong sorting.</strong> See below.</li>
+    </ul>
+
+    <h2>The optional email report</h2>
+    <p>If you choose Report wrong sorting, your own email app opens with a draft addressed to us. The draft contains only:</p>
+    <ul>
+      <li>the SMSorted version</li>
+      <li>the country set in your phone's language and region settings</li>
+      <li>the type of sender: ordinary number, short number or name</li>
+      <li>the label that was shown</li>
+      <li>the question "What should it have been?"</li>
+    </ul>
+    <p>It does not contain the message, the number or the sender's name. You can change or delete the draft, and nothing is sent unless you send it. If you do, we receive your email address and whatever you wrote, like any email. We use it only to answer you and improve sorting. We do not sell it or use it for advertising, and we delete it when you ask.</p>
+
+    <h2>How to delete your data</h2>
+    <ul>
+      <li>Delete a message or conversation in SMSorted to remove it from your phone for good.</li>
+      <li>Uninstall SMSorted, or clear its data in your phone's settings, to remove its private list, labels and settings.</li>
+      <li>Your texts stay in your phone's shared message storage after you uninstall, so your next SMS app can show them. To remove them, delete them before you uninstall, or in your next SMS app.</li>
+      <li>Delete any backup files you made from the place where you saved them.</li>
+    </ul>
+    <p>We hold no copy of your app data, so there is nothing for us to delete. If you have emailed us, write to us and we will delete the emails.</p>
+
+    <h2>Children</h2>
+    <p>SMSorted is a general SMS app and is not aimed at children. It does not collect data from anyone, whatever their age.</p>
+
+    <h2>This website</h2>
+    <p>This website sets no cookies, has no analytics and loads nothing from other companies. It is hosted by Netlify. Like most web hosts, Netlify may log technical details of each visit, such as your IP address, browser type, the page you asked for and the time, to deliver the site and keep it secure. See <a href="https://www.netlify.com/privacy/">Netlify's privacy policy</a>. Our source code is on GitHub, which has its own privacy policy.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If the app or this policy changes, we will update this page and the date at the top. Earlier versions can be seen in the history of our <a href="https://github.com/Ytosko-Inc/smsorted">public source code</a>.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>SMSorted is made by Ytosko Inc.</p>
+      <ul class="links">
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/support/">Help</a></li>
+        <li><a href="mailto:ytosko@ytosko.dev">ytosko@ytosko.dev</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
