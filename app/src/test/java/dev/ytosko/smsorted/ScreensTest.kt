@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -25,6 +26,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w390dp-h844dp-xhdpi")
@@ -85,6 +87,28 @@ class ScreensTest {
             thread(1, address), messages, null, messages.map { it.id }.toSet(),
             ConversationActions({}, {}, { events += "send $it" }, {}, {}, {}, { url, risky -> events += "link $url $risky" }, { events += "block" }, { events += "trust" }, {}, {}),
         )
+    }
+
+    private fun at(hour: Int, minute: Int) = java.util.Calendar.getInstance().apply { set(2026, 11, 20, hour, minute, 0) }.timeInMillis
+
+    /** Long bubbles must line up, whatever stands beside them: a short time, a long time, a status or nothing. */
+    private fun widths(incoming: Boolean, vararg texts: Pair<Long, SendStatus>): List<Float> {
+        val rows = texts.mapIndexed { i, (date, status) -> message(i + 1L, "$i $long").copy(date = date, incoming = incoming, status = status) }
+        conversation("+15550100001", rows.reversed())
+        return texts.indices.map { i -> screen.onNode(hasText("$i $long")).getUnclippedBoundsInRoot().run { (right - left).value } }
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // Real letter sizes.
+    @Test fun `long received messages are all equally wide`() {
+        val found = widths(true, at(1, 11) to SendStatus.NONE, at(10, 28) to SendStatus.NONE, at(22, 58) to SendStatus.NONE, at(22, 58) + 5_000 to SendStatus.NONE)
+        assertEquals("$found", 1, found.distinct().size)
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // Real letter sizes.
+    @Test fun `long sent messages are all equally wide, also when one failed`() {
+        val found = widths(false, at(1, 11) to SendStatus.SENT, at(10, 28) to SendStatus.FAILED, at(22, 58) to SendStatus.SENT, at(22, 58) + 5_000 to SendStatus.DELIVERED)
+        assertEquals("$found", 1, found.distinct().size)
+        screen.onNodeWithText("Not sent. Tap to retry").assertIsDisplayed()
     }
 
     @Test fun `five long bank messages fit on one screen, and there is no text box for a sender that cannot reply`() {

@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -57,7 +58,9 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -71,8 +74,10 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.ytosko.smsorted.R
 import dev.ytosko.smsorted.data.MessageRow
@@ -140,6 +145,7 @@ fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Lon
         val at = if (arrived) -1 else messages.indexOfFirst { it.id == focus }
         if (at >= 0) { arrived = true; if (at > 0) list.scrollToItem(at) }
     }
+    val timeWidth = rememberTimeWidth()
     LaunchedEffect(list.canScrollForward, messages.size) { if (!list.canScrollForward && messages.size >= 60) actions.loadMore() }
 
     Column(modifier.fillMaxSize().background(c.ground).statusBarsPadding().navigationBarsPadding().imePadding()) {
@@ -157,7 +163,7 @@ fun ConversationScreen(thread: ThreadRow, messages: List<MessageRow>, focus: Lon
                         val showTime = newer == null || newer.incoming != m.incoming || newer.date - m.date >= DateUtils.MINUTE_IN_MILLIS || m.status == SendStatus.FAILED
                         if (m.incoming && isGroup(thread.address)) SenderName(m.address)
                         Box(Modifier.padding(top = if (joined) 3.dp else 8.dp)) {
-                            Bubble(m, if (isGroup(thread.address)) null else thread.title, animate = m.date > opened, highlight = m.id == focus && i > 0, showTime, m.id in expiring, actions)
+                            Bubble(m, if (isGroup(thread.address)) null else thread.title, animate = m.date > opened, highlight = m.id == focus && i > 0, showTime, timeWidth, m.id in expiring, actions)
                         }
                     }
                 }
@@ -212,7 +218,7 @@ fun linked(text: String, color: androidx.compose.ui.graphics.Color, open: (Strin
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Bubble(m: MessageRow, sender: String?, animate: Boolean, highlight: Boolean, showTime: Boolean, expires: Boolean, actions: ConversationActions) {
+private fun Bubble(m: MessageRow, sender: String?, animate: Boolean, highlight: Boolean, showTime: Boolean, timeWidth: Dp, expires: Boolean, actions: ConversationActions) {
     val c = Sms.colors
     val still = LocalStill.current
     val haptics = LocalHapticFeedback.current
@@ -231,49 +237,69 @@ private fun Bubble(m: MessageRow, sender: String?, animate: Boolean, highlight: 
         SendStatus.DELIVERED -> stringResource(R.string.delivered)
         else -> null
     }
-    Row(Modifier.fillMaxWidth(), if (out) Arrangement.spacedBy(7.dp, Alignment.End) else Arrangement.spacedBy(7.dp), Alignment.Bottom) {
-        if (out && showTime) Stamp(time, status, m, actions)
-        Column(
-            Modifier.weight(1f, fill = false).widthIn(max = 420.dp)
-                .graphicsLayer {
-                    val s = (0.7f + 0.3f * grow.value) * nudge.value
-                    scaleX = s; scaleY = s; alpha = grow.value.coerceIn(0f, 1f)
-                    transformOrigin = TransformOrigin(if (out) 1f else 0f, 1f)
-                }
-                .clip(shape).background(if (out) c.bubble else c.card)
-                .then(if (out) Modifier else Modifier.border(BorderStroke(1.dp, c.line), shape))
-                .combinedClickable(
-                    onLongClickLabel = stringResource(R.string.message_options),
-                    onLongClick = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); actions.hold(m) },
-                ) { if (m.status == SendStatus.FAILED) actions.retry(m) }
-                .semantics { if (who != null) stateDescription = who }
-                .padding(horizontal = 14.dp, vertical = 9.dp),
-        ) {
-            val ink = if (out) c.onBubble else c.ink
-            val linkColor = if (out) c.onBubble else c.accent
-            if (m.id.isMms) MmsContent(m, ink) { haptics.performHapticFeedback(HapticFeedbackType.LongPress); actions.hold(m) }
-            val text = remember(m.body, m.suspicious, linkColor) { linked(m.body, linkColor) { actions.openLink(it, m.suspicious) } }
-            if (m.body.isNotEmpty() || !m.id.isMms) Text(text, style = Sms.message, color = ink)
-            m.code?.let { code ->
-                HorizontalDivider(Modifier.padding(top = 8.dp), color = c.line)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(code, style = Sms.code)
-                    Text(if (expires) stringResource(R.string.deleted_in_a_day) else "", Modifier.weight(1f, fill = false), style = Sms.small, color = c.mute)
-                    SmallButton(stringResource(R.string.copy), stringResource(R.string.copy_code, code), Modifier.slim(36.dp)) { actions.copy(code) }
+    // The time always has its place, even when it is not shown, so that all long bubbles end at the same edge.
+    val stamp = @Composable {
+        Box(Modifier.width(timeWidth), if (out) Alignment.CenterEnd else Alignment.CenterStart) { if (showTime) Text(time, style = Sms.small, color = c.mute, maxLines = 1, softWrap = false) }
+    }
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = if (out) Alignment.End else Alignment.Start) {
+        Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.Bottom) {
+            if (out) stamp()
+            Column(
+                Modifier.weight(1f, fill = false).widthIn(max = 420.dp)
+                    .graphicsLayer {
+                        val s = (0.7f + 0.3f * grow.value) * nudge.value
+                        scaleX = s; scaleY = s; alpha = grow.value.coerceIn(0f, 1f)
+                        transformOrigin = TransformOrigin(if (out) 1f else 0f, 1f)
+                    }
+                    .clip(shape).background(if (out) c.bubble else c.card)
+                    .then(if (out) Modifier else Modifier.border(BorderStroke(1.dp, c.line), shape))
+                    .combinedClickable(
+                        onLongClickLabel = stringResource(R.string.message_options),
+                        onLongClick = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); actions.hold(m) },
+                    ) { if (m.status == SendStatus.FAILED) actions.retry(m) }
+                    .semantics { if (who != null) stateDescription = who }
+                    .padding(horizontal = 14.dp, vertical = 9.dp),
+            ) {
+                val ink = if (out) c.onBubble else c.ink
+                val linkColor = if (out) c.onBubble else c.accent
+                if (m.id.isMms) MmsContent(m, ink) { haptics.performHapticFeedback(HapticFeedbackType.LongPress); actions.hold(m) }
+                val text = remember(m.body, m.suspicious, linkColor) { linked(m.body, linkColor) { actions.openLink(it, m.suspicious) } }
+                if (m.body.isNotEmpty() || !m.id.isMms) Text(text, style = Sms.message, color = ink)
+                m.code?.let { code ->
+                    HorizontalDivider(Modifier.padding(top = 8.dp), color = c.line)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(code, style = Sms.code)
+                        Text(if (expires) stringResource(R.string.deleted_in_a_day) else "", Modifier.weight(1f, fill = false), style = Sms.small, color = c.mute)
+                        SmallButton(stringResource(R.string.copy), stringResource(R.string.copy_code, code), Modifier.slim(36.dp)) { actions.copy(code) }
+                    }
                 }
             }
+            if (!out) stamp()
         }
-        if (!out && showTime) Stamp(time, null, m, actions)
+        if (out && showTime && status != null) {
+            val failed = m.status == SendStatus.FAILED
+            Text(
+                status, (if (failed) Modifier.press { actions.retry(m) } else Modifier).padding(horizontal = 4.dp, vertical = 2.dp),
+                style = Sms.small, color = if (failed) c.error else c.mute,
+            )
+        }
     }
 }
 
+/** The room the longest time needs on this phone, such as "10:58 PM", in the user's language and text size. */
 @Composable
-private fun Stamp(time: String, status: String?, m: MessageRow, actions: ConversationActions) {
-    val c = Sms.colors
-    val failed = m.status == SendStatus.FAILED && !m.incoming
-    Column(if (failed) Modifier.press { actions.retry(m) } else Modifier, horizontalAlignment = Alignment.End) {
-        if (status != null) Text(status, style = Sms.small, color = if (failed) c.error else c.mute)
-        if (!failed) Text(time, style = Sms.small, color = c.mute)
+private fun rememberTimeWidth(): Dp {
+    val measurer = rememberTextMeasurer()
+    val style = Sms.small
+    val density = LocalDensity.current
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(measurer, style, density, locale) {
+        val format = DateFormat.getTimeInstance(DateFormat.SHORT)
+        val morningAndEvening = listOf(10, 22).map { hour -> format.format(Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, hour) }.time) }
+        // Digits are not all equally wide, so every one of them is tried.
+        val widest = morningAndEvening.flatMap { time -> (0..9).map { digit -> time.map { if (it.isDigit()) it - Character.getNumericValue(it) + digit else it }.joinToString("") } }
+            .maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }
+        with(density) { widest.toDp() }
     }
 }
 
