@@ -6,7 +6,7 @@ Everything happens on your phone. SMSorted has no internet permission, no accoun
 
 [Website](https://smsorted.ytosko.dev) · [Privacy policy](https://smsorted.ytosko.dev/privacy/) · [Help](https://smsorted.ytosko.dev/support/)
 
-> **Where to get it:** SMSorted is coming to Google Play. It is not there yet, and there is no ready-made app to download here. For now you can [build it yourself](#build-and-run).
+> **Where to get it:** [SMSorted on Google Play](https://play.google.com/store/apps/details?id=dev.ytosko.smsorted). There is no ready-made app to download here, but you can [build it yourself](#build-and-run).
 
 | Welcome | Personal | Business |
 |---|---|---|
