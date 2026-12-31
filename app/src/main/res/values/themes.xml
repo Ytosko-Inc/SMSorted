@@ -2,6 +2,10 @@
 <resources>
     <style name="Theme.Main" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
+        <!-- The app draws behind the bars. Android 15 and newer do this by themselves. -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
     </style>
     <style name="Theme.Start" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/ground</item>

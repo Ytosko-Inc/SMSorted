@@ -73,6 +73,12 @@ class OrganizerTest {
         assertEquals("Nadia", row.thread.name); assertNull(row.message.label)
     }
 
+    /** People already have this database. If it changes, raise its version and add a migration, or the app crashes after the update. */
+    @Test fun `the database is still the one people have`() {
+        val found = db.openHelper.writableDatabase.query("SELECT identity_hash FROM room_master_table").use { it.moveToFirst(); it.getString(0) }
+        assertEquals("version 1 to dd7743d1aeea54f87751eedb371a0320", 1 to "dd7743d1aeea54f87751eedb371a0320", db.openHelper.writableDatabase.version to found)
+    }
+
     @Test fun `an empty answer from the phone does not wipe what the user organized`() = runTest {
         val m = store.add(mom, "hi", 1); store.add(stranger, "hello", 2); organizer.indexAll()
         organizer.pin(listOf(m.threadId), true)

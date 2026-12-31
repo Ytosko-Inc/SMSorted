@@ -1,5 +1,6 @@
 package dev.ytosko.smsorted
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -143,6 +144,14 @@ class ScreensTest {
 
     private fun setup(isDefault: Boolean) = show {
         WelcomeScreen(SetupState(isDefault, false, false, fromGoogleMessages = !isDefault), SetupActions({ events += "default" }, { events += "contacts" }, {}, { events += "finish" }, { events += "privacy" }), startPage = 3)
+    }
+
+    @Test fun `nothing is under a camera or button bar at the sides`() {
+        val sides = androidx.compose.foundation.layout.WindowInsets(left = 40.dp, top = 30.dp, right = 60.dp, bottom = 20.dp)
+        show { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.clearOfSides(sides)) { androidx.compose.material3.Text("inside", androidx.compose.ui.Modifier.fillMaxSize()) } }
+        val found = screen.onNodeWithText("inside").getUnclippedBoundsInRoot()
+        assertEquals(40.dp, found.left); assertEquals(330.dp, found.right)
+        assertEquals("the top is handled by each page", 0.dp, found.top)
     }
 
     @Test fun `setup asks to be the SMS app first and warns about RCS`() {

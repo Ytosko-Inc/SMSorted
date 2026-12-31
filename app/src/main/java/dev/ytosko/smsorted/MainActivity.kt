@@ -14,7 +14,6 @@ import android.provider.Telephony
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
@@ -23,8 +22,10 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.ytosko.smsorted.data.GROUP_SEPARATOR
 import dev.ytosko.smsorted.data.MessageRow
@@ -37,6 +38,7 @@ import dev.ytosko.smsorted.ui.SetupState
 import dev.ytosko.smsorted.ui.SmsTheme
 import dev.ytosko.smsorted.ui.WEBSITE
 import dev.ytosko.smsorted.ui.WelcomeScreen
+import dev.ytosko.smsorted.ui.clearOfSides
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -58,7 +60,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The bars are see-through by theme. Newer phones ignore anything an app sets here in code.
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         refresh()
         if (savedInstanceState == null) follow(intent)
         val outside = Outside(
@@ -73,7 +76,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val choices by app.settings.choices.collectAsStateWithLifecycle()
             SmsTheme(choices.look) {
-                Crossfade(choices.welcomed, label = "welcome") { welcomed ->
+                Crossfade(choices.welcomed, Modifier.clearOfSides(), label = "welcome") { welcomed ->
                     if (welcomed) MainScreen(vm, setup.isDefault, outside)
                     else WelcomeScreen(
                         setup,
